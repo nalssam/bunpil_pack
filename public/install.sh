@@ -693,6 +693,7 @@ recs_claude() {
     if [ "$HAS_UVX" = 1 ]; then mcp_add claude markitdown "파일 → 텍스트 변환(MCP) · microsoft/markitdown" uvx markitdown-mcp; warm_markitdown
     else skip "파일 → 텍스트 변환(markitdown) — uv가 없어 건너뜀"; fi
     c_plugin revfactory/harness harness@harness-marketplace "하네스 팩토리 · revfactory/harness"
+    skills_add citrolabs/ego-lite claude-code "AI 브라우저 · ego lite (앱·크롬 로그인 가져오기는 처음 쓸 때 안내)"
     c_plugin leeandev/stop-slop-ko stop-slop-ko@stop-slop-ko "한국어 문서 AI 티 걷어내기 · stop-slop-ko"
   fi
   if in_profile creator; then
@@ -746,6 +747,7 @@ recs_codex() {
     if [ "$HAS_UVX" = 1 ]; then mcp_add codex markitdown "파일 → 텍스트 변환(MCP) · microsoft/markitdown" uvx markitdown-mcp; warm_markitdown
     else skip "파일 → 텍스트 변환(markitdown) — uv가 없어 건너뜀"; fi
     skills_add revfactory/harness codex "하네스 팩토리 · revfactory/harness"
+    skills_add citrolabs/ego-lite codex "AI 브라우저 · ego lite (앱·크롬 로그인 가져오기는 처음 쓸 때 안내)"
     x_plugin leeandev/stop-slop-ko stop-slop-ko@stop-slop-ko "한국어 문서 AI 티 걷어내기 · stop-slop-ko"
   fi
   if in_profile creator; then
@@ -846,6 +848,8 @@ if [ "$HAS_CLAUDE" = 1 ]; then
   [ "$GLIF_ON" = 1 ] && say "      Glif(이미지·영상 AI)도 같은 곳에서 glif → 로그인"
   say "   4. 크롬 연결(선택): 크롬 웹스토어에서 'Claude' 확장 설치. Claude Code에서 쓰려면 터미널에서  claude --chrome"
   say "      늘 켜 두려면 대화창에서  /chrome  → Enabled by default  (유료 요금제 필요, WSL은 지원 안 함)"
+  say "   5. AI 브라우저 ego lite(macOS·Windows): 새 대화에서 \"ego lite 설치해줘\" → 앱을 설치하고 첫 화면에서 크롬 데이터 가져오기를 고르면"
+  say "      크롬의 로그인·북마크를 복제한 AI 전용 브라우저를 AI가 /ego-browser 로 씁니다 (내 크롬은 그대로)"
 fi
 if [ "$HAS_CODEX" = 1 ]; then
   say "  Codex (ChatGPT 앱의 Codex가 기본 · 터미널은 다른 방법)"
@@ -856,6 +860,8 @@ if [ "$HAS_CODEX" = 1 ]; then
   say "   4. 서비스 로그인(터미널):  codex mcp login canva  (padlet · playmcp · supabase · vercel 도 같은 방식, GitHub은 아래 안내)"
   say "      Gmail·구글 캘린더·드라이브·문서·시트·슬라이드: ChatGPT 앱 설정 → 앱(커넥터)에서 Google로 로그인"
   [ "$GLIF_ON" = 1 ] && say "      Glif(이미지·영상 AI) 로그인:  codex mcp login glif"
+  say "   5. 크롬 연결(선택): 크롬 웹스토어에서 'ChatGPT' 확장(ChatGPT in Chrome) 설치 → ChatGPT 앱 설정 → Computer Use에서 Google Chrome 켜기"
+  say "   6. AI 브라우저 ego lite(macOS·Windows): 새 대화에서 \"ego lite 설치해줘\" → 앱 설치 뒤 첫 화면에서 크롬 데이터 가져오기"
 fi
 if [ "$recs" = 1 ] && { [ "$HAS_NPX" = 0 ] || [ "$HAS_UVX" = 0 ]; }; then
   if [ "$with_tools" = 1 ]; then say "  Node.js·uv를 준비하지 못해 일부 도구를 건너뛰었습니다. 인터넷 연결을 확인하고 같은 명령을 다시 실행하세요."

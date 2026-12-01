@@ -13,7 +13,8 @@ description: 서비스 연결, 자동 연결, 캔바 연결, 패들렛 연결, �
 | GitHub, Vercel, Supabase, 카카오 PlayMCP | 이 스킬이 승인 뒤 등록(아래 2-2) | 처음 쓸 때 브라우저 창 |
 | Playwright(브라우저 자동화) | 분필팩 추천 묶음(teacher)이 등록 | 로그인 없음 |
 | Gmail, 구글 캘린더, 드라이브, 문서, 스프레드시트, 슬라이드 | 공용 연결 주소가 없어 앱의 커넥터에서 **구글 계정으로 로그인**(아래 2-3) | 구글 로그인 |
-| 크롬 연결 | Claude 앱에서는 Claude in Chrome 확장(아래 2-4) | 확장 설치 후 로그인 |
+| 크롬 연결 | Claude는 Claude in Chrome, Codex는 ChatGPT in Chrome 확장(아래 2-4) | 확장 설치 후 로그인 |
+| AI 브라우저 ego lite | 분필팩 추천 묶음(teacher)이 `ego-browser` 스킬을 설치, 앱은 처음 쓸 때 설치(아래 2-5) | 앱 첫 화면에서 크롬 데이터 가져오기 |
 
 ## 시작할 때
 
@@ -71,7 +72,15 @@ description: 서비스 연결, 자동 연결, 캔바 연결, 패들렛 연결, �
 #### 2-4. 크롬 연결 (선택)
 
 - Claude: 크롬 웹스토어에서 'Claude' 확장을 설치하고, Claude Code에서는 터미널에서 `claude --chrome`으로 시작한다. 늘 켜 두려면 대화창에서 `/chrome` → Enabled by default. 유료 요금제가 필요하다.
-- Codex: ChatGPT 쪽 크롬 연결 방법은 버전에 따라 달라 [확인 필요]이다. 교사가 보는 화면을 알려 달라고 하고 그에 맞춰 안내한다.
+- Codex: 크롬 웹스토어에서 'ChatGPT' 확장(ChatGPT in Chrome)을 설치하고, ChatGPT 앱 설정 → Computer Use에서 Google Chrome을 켠다. 확장이 설치됐는데 앱이 못 찾으면 크롬을 완전히 껐다 켠다. 메뉴 위치는 버전에 따라 다를 수 있어 교사가 보는 화면에 맞춰 안내한다.
+
+#### 2-5. AI 브라우저 ego lite (선택, macOS·Windows)
+
+ego lite는 AI 전용 브라우저다. 처음 열 때 크롬의 로그인·북마크를 가져오기(복제)할 수 있고, AI는 교사의 크롬을 빼앗지 않고 따로 된 공간(Space)에서 일한다.
+1. 분필팩 teacher 묶음이 `ego-browser` 스킬을 이미 설치한다. 없으면 `npx skills add citrolabs/ego-lite`로 설치한다.
+2. 교사가 "ego lite 설치해줘"라고 하면 스킬의 설치 안내(`references/install.md`)를 따라 앱 설치를 **승인받은 뒤** 진행한다. 리눅스는 앱이 없어 쓸 수 없다고 알린다.
+3. 앱이 열리면 첫 화면(온보딩)에서 크롬 데이터 가져오기를 교사가 직접 고른다. 끝났다고 하면 `ego-browser`가 잡히는지 확인한다.
+4. 이후 브라우저 작업은 `/ego-browser`(Codex는 ego-browser 스킬)로 한다. 학생 정보가 있는 사이트(나이스 등)는 AI에게 맡기지 않는다.
 
 ### 3단계. 환경별 로그인 방법
 

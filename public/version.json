@@ -19,23 +19,23 @@
     },
     "app/bunpil-builder.zip": {
       "bytes": 28011,
-      "sha256": "7dbdda305eec3ca085bd0593c21a050fb3d60c3106b50d1b52a4ad323ac3678a"
+      "sha256": "af72bb513a7c3642b4b9dc079fb15020b5d6186b9d661866bede8fd22a9d7862"
     },
     "app/bunpil-class.zip": {
       "bytes": 149434,
-      "sha256": "b239e15881024249c6f2d1a2fcd9ae66153687d69f4366a6b05ff71c672a9882"
+      "sha256": "54b7801e42756d0d1ae3e6273c4fa4057bb86807d29526493a7b0bf879a5a3fa"
     },
     "app/bunpil-connect.zip": {
-      "bytes": 9236,
-      "sha256": "09a1ad60cf5e9268706b01dcf49278ec17cec7155f0e09ff5c818ffaee5a4071"
+      "bytes": 9724,
+      "sha256": "81c8cabec572016dcf9bf05d248fa249b06ff47bcf6e866c80d42d765ae34fa9"
     },
     "app/bunpil-school.zip": {
       "bytes": 41307,
-      "sha256": "42ac1d7df4f7cae58490d6ea0df5e444aa0981a030d86175f1f61205af137eee"
+      "sha256": "3aefae0fd8a4f3eb89be2147281a57adf26328f714de515aa7743050641eb296"
     },
     "app/bunpil-start.zip": {
       "bytes": 16230,
-      "sha256": "fd1441dd0d650d3f39d6b1b1cce5dd1b97e2eb6770d186b0080d38cc21814a20"
+      "sha256": "8360ec1f3933d576b9d3b6fa14014e7891a6549992e65c2bbff2a865a248c512"
     },
     "app/skills/checkup.zip": {
       "bytes": 2925,
@@ -54,8 +54,8 @@
       "sha256": "b5a63e2dd5cb2ad6f5824ca8a9371819ecf8647342bc7e24f6678b8623f58c5c"
     },
     "app/skills/connect.zip": {
-      "bytes": 8204,
-      "sha256": "3cf123ac94589e138f6744b5a4096eff2be8ed3af670d69ae1d6c7c41fcdb420"
+      "bytes": 8692,
+      "sha256": "f23caa32a95ad0f61571e5d68d1e82fb10c4fa1a4c19b22ae511a02baf141b7d"
     },
     "app/skills/eval-run.zip": {
       "bytes": 3696,
@@ -130,36 +130,36 @@
       "sha256": "7ca3d7efb3d45f9ce2380f15363dfcfaafee9a80a58872e00ab5adadecd3f6b6"
     },
     "bunpil-pack.zip": {
-      "bytes": 640151,
-      "sha256": "bf2597e4e44eef6d4544485ad7b6658c5d2fdb3ff182b8b46de57edf56b5bc34"
+      "bytes": 641877,
+      "sha256": "a4a0705ad780dfb2d5109899d94d66991c077fe6bf4ded3c702a9432876e1702"
     },
     "claude.ps1": {
-      "bytes": 69200,
-      "sha256": "5c893ab7d77a23a8bf0ffcfa221501482c0e97f32672ecb3696f6e27cf122f10"
+      "bytes": 70122,
+      "sha256": "40162d74df8089ccc64fdfbb2c0bb24b15e3f07787a7199b7f01310e30068569"
     },
     "claude.sh": {
-      "bytes": 62770,
-      "sha256": "03b3189c37dad140efb1f0a50cbde16c274bd39c6ddda3cfc23f3bd0d571268e"
+      "bytes": 63704,
+      "sha256": "f8b58f3939f1f0fbcde65762c0a785a4cba70978ba260e713ce128f6b2aab2a3"
     },
     "codex.ps1": {
-      "bytes": 69195,
-      "sha256": "21389ec0115b712debcc452748afb24688de2891e30f7afe6aa2e0a4dfaa0696"
+      "bytes": 70117,
+      "sha256": "37f8888a5dd0a50de4811de46e49107860f5afae9718eedc947d0251e8180fa6"
     },
     "codex.sh": {
-      "bytes": 62765,
-      "sha256": "b5b2e02d9940070cd8f129222cd89aaf0469b02d22debc0e4e8e3fd5e392f498"
+      "bytes": 63699,
+      "sha256": "86c9417190a1f2f67e5214a1c430f6ffce4e4eccb007121b6144c6a34d8f015e"
     },
     "favicon.svg": {
       "bytes": 347,
       "sha256": "b75b8def082deb4485201470a9e23b51583b3a9803ce6aef899446d2f0cc58cf"
     },
     "install.ps1": {
-      "bytes": 69079,
-      "sha256": "0f4bf468f64a48aadf72902a16ef91725471334269f985eb5507f1757c8d1379"
+      "bytes": 70001,
+      "sha256": "6c6233cd00e3e0ab25e5c1ca078af75c227e58d36d8b893e394867539729976a"
     },
     "install.sh": {
-      "bytes": 62611,
-      "sha256": "9f920abb7d97e90637df955589fbb2715b98f6fa355a7ecc77f5e33d7a2f6f21"
+      "bytes": 63545,
+      "sha256": "742e4fc643c994323c502d45ce4768fda4a9d9ad68c3db22d43e6e81950ab17d"
     },
     "live-html/app.html": {
       "bytes": 32957,
@@ -206,12 +206,12 @@
       "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
     },
     "uninstall.ps1": {
-      "bytes": 69105,
-      "sha256": "8b169423e4c1d4ac1818b4b09c861dda905446f1010ef0c00a224f6b1afec3e1"
+      "bytes": 70027,
+      "sha256": "15fe09fb2c33faaa0b071109b33e26a56a92d2bb31586fcbb889fc565b268982"
     },
     "uninstall.sh": {
-      "bytes": 62651,
-      "sha256": "7584a607ff9e62cdc23aaaf519c7689d6e1ec1792d5ff438b80ba97b69317ce5"
+      "bytes": 63585,
+      "sha256": "9a61a6dffc0b3ae1222787fedb0d731e11dd5b229185691e2040d6df5931891d"
     }
   }
 }
