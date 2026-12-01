@@ -597,7 +597,8 @@ curl -fsSL {{SITE}}/claude.sh | sh</code><button class="copy" type="button">복�
               <ul>
                 <li><b>점검</b>: "분필 점검해줘"라고 하면 설치된 스킬, 지침 파일, 개인정보 가드, 도구 상태를 표로 보여 줍니다.</li>
                 <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000"을 보내 경고가 뜨면 개인정보 가드가 작동하는 것입니다.</li>
-                <li><b>노션·패들렛·캔바</b>: 입력창 옆 <b>+</b> 버튼 → <b>Connectors(커넥터)</b>에서 서비스를 골라 로그인합니다. 목록에서 찾기 어려우면 왼쪽 <b>사용자 지정(Customize)</b>의 커넥터도 확인하세요.</li>
+                <li><b>캔바·패들렛·GitHub·Vercel·Supabase·카카오 PlayMCP</b>: 설치할 때 "서비스를 자동으로 연결할까요?"에 답하면 등록됩니다. 입력창 옆 <b>+</b> 버튼 → <b>Connectors(커넥터)</b>에서 서비스를 골라 로그인합니다. 목록에서 찾기 어려우면 왼쪽 <b>사용자 지정(Customize)</b>의 커넥터도 확인하세요.</li>
+                <li><b>Gmail·구글 캘린더·드라이브·문서·시트·슬라이드</b>: claude.ai 설정 → 커넥터에서 <b>구글 계정으로 로그인</b>하면 Code 탭에도 나타납니다.</li>
               </ul>
               <div class="prompt-chips">
                 <button class="say" type="button" data-copy="분필 점검해줘">"분필 점검해줘"</button>
@@ -746,7 +747,7 @@ curl -fsSL {{SITE}}/claude.sh | sh</code><button class="copy" type="button">복�
               <ul>
                 <li><b>점검</b>: "분필 점검해줘"라고 하면 설치된 스킬, 지침 파일, 개인정보 가드, 도구 상태를 표로 보여 줍니다.</li>
                 <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000"을 보내 경고가 뜨면 개인정보 가드가 작동하는 것입니다.</li>
-                <li><b>노션·패들렛·캔바</b>: 대화창에 <code>/mcp</code> → 서비스 선택 → 브라우저에서 로그인합니다.</li>
+                <li><b>캔바·패들렛·GitHub·Vercel·Supabase·카카오 PlayMCP</b>: 대화창에 <code>/mcp</code> → 서비스 선택 → 브라우저에서 로그인합니다. 구글(Gmail·캘린더·드라이브 등)은 claude.ai 설정 → 커넥터에서 구글 계정으로 로그인합니다.</li>
               </ul>
               <div class="prompt-chips">
                 <button class="say" type="button" data-copy="분필 점검해줘">"분필 점검해줘"</button>
@@ -850,12 +851,12 @@ curl -fsSL {{SITE}}/codex.sh | sh</code><button class="copy" type="button">복�
               <ul>
                 <li><b>점검</b>: "분필 점검해줘"</li>
                 <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000" → 경고가 뜨면 정상입니다.</li>
-                <li><b>노션·패들렛·캔바</b>: 연결 위치는 앱 버전에 따라 달라서, 채팅창에 "노션 연결하는 방법 알려줘"라고 물으면 지금 화면에 맞춰 안내합니다. 터미널을 쓴다면 <code>codex mcp login notion</code>(<code>padlet</code>, <code>canva</code>도 같은 방법)을 실행하고 브라우저에서 로그인합니다.</li>
+                <li><b>캔바·패들렛·GitHub·Vercel·Supabase·카카오 PlayMCP</b>: 연결 위치는 앱 버전에 따라 달라서, 채팅창에 "서비스 자동 연결해줘"라고 물으면 지금 화면에 맞춰 안내합니다. 터미널을 쓴다면 <code>codex mcp login canva</code>(<code>padlet</code>, <code>supabase</code>, <code>vercel</code>, <code>playmcp</code>도 같은 방법)을 실행하고 브라우저에서 로그인합니다. 구글(Gmail·캘린더·드라이브 등)은 ChatGPT 앱 설정 → 앱(커넥터)에서 구글 계정으로 로그인합니다.</li>
               </ul>
               <div class="prompt-chips">
                 <button class="say" type="button" data-copy="분필 점검해줘">"분필 점검해줘"</button>
                 <button class="say" type="button" data-copy="현장체험학습 가정통신문 초안 써줘">"현장체험학습 가정통신문 초안 써줘"</button>
-                <button class="say" type="button" data-copy="노션 연결하는 방법 알려줘">"노션 연결하는 방법 알려줘"</button>
+                <button class="say" type="button" data-copy="서비스 자동 연결해줘">"서비스 자동 연결해줘"</button>
               </div>
             </div>
           </li>
@@ -938,9 +939,9 @@ curl -fsSL {{SITE}}/codex.sh | sh</code><button class="copy" type="button">복�
             <div class="step-body">
               <h3>연결하고 점검하기</h3>
               <ul>
-                <li><b>노션·패들렛·캔바</b>: 새 터미널에서 아래 명령을 실행하고 브라우저에서 로그인합니다(<code>padlet</code>, <code>canva</code>도 같은 방법).</li>
+                <li><b>캔바·패들렛·GitHub·Vercel·Supabase·카카오 PlayMCP</b>: 새 터미널에서 아래 명령을 실행하고 브라우저에서 로그인합니다(<code>padlet</code>, <code>supabase</code>, <code>vercel</code>, <code>playmcp</code>도 같은 방법).</li>
               </ul>
-              <div class="cmd"><span class="pr only-win">PS&gt;</span><span class="pr only-mac">%</span><code>codex mcp login notion</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd"><span class="pr only-win">PS&gt;</span><span class="pr only-mac">%</span><code>codex mcp login canva</code><button class="copy" type="button">복사</button></div>
               <ul>
                 <li><b>점검</b>: "분필 점검해줘"</li>
                 <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000" → 경고가 뜨면 정상입니다.</li>
@@ -1107,7 +1108,7 @@ curl -fsSL {{SITE}}/codex.sh | sh</code><button class="copy" type="button">복�
           <tr><td>분필팩 스킬 {{SKILL_COUNT}}종</td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td></tr>
           <tr><td>개인정보 자동 점검(훅)</td><td class="no">× 지침으로 대신</td><td class="yes">○</td><td class="yes">○</td><td><span class="yes">○</span> <span class="small muted">훅 신뢰 후</span></td></tr>
           <tr><td>공문 처리 서브에이전트</td><td class="no">× 순서대로 처리</td><td class="yes">○</td><td class="yes">○</td><td class="no">× 순서대로 처리</td></tr>
-          <tr><td>노션·패들렛·캔바</td><td>커넥터 연결 후</td><td>커넥터 연결 후</td><td>입력창 옆 <b>+</b> → Connectors · <code>/mcp</code> 로그인 후</td><td><code>codex mcp login</code> 후</td></tr>
+          <tr><td>캔바·패들렛·GitHub·Vercel·Supabase·PlayMCP·구글</td><td>커넥터 연결 후</td><td>커넥터 연결 후</td><td>입력창 옆 <b>+</b> → Connectors · <code>/mcp</code> 로그인 후</td><td><code>codex mcp login</code> 후</td></tr>
           <tr><td>추천 MCP(한글·발표 자료·문서 변환·브라우저 자동화)</td><td class="no">×</td><td>컴퓨터에서 실행할 때</td><td class="yes">○</td><td class="yes">○</td></tr>
         </tbody>
       </table>
@@ -1187,8 +1188,8 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
       </ul><p>지우기 명령은 분필팩 5종과 <code>.bunpil/bunpil-pack</code> 폴더를 지우고, 나머지는 그대로 둔 채 직접 지우는 방법을 알려 줍니다.</p></div></details>
       <details><summary>날쌤팩은 어디로 갔나요? (studio 묶음)</summary><div class="a"><p>예전에 따로 있던 날쌤팩(영상·모션·발표·분석·개발 도구를 고정 버전으로 설치하는 전체 작업 환경)은 분필팩의 <b>studio</b> 묶음으로 합쳤습니다. 저장소도, 설치 문장도, 사이트도 이제 하나입니다. <a href="#bundles">묶음 고르기</a>에서 studio를 고르세요. macOS·Linux·WSL2에서 설치되고 수 GB가 필요합니다.</p><p>이미 날쌤팩을 설치했다면 그대로 이어집니다. 명령 이름(<code>nalssam-pack</code>)과 설치 기록 폴더를 바꾸지 않았고, 옛 옵션 <code>--nalssam</code>도 studio로 받아들입니다. 앞으로의 변경은 <a href="https://github.com/{{REPO}}" rel="noopener">GitHub {{REPO}}</a>에서 합니다.</p></div></details>
       <details><summary>수업 슬라이드는 어떤 도구로 만드나요?</summary><div class="a"><p>teacher 묶음의 발표 자료 엔진(pptx-maker)이 연결돼 있으면 "수업 슬라이드 만들어줘"라고 할 때 그 엔진으로 .pptx를 만들고 디자인 점검·채점까지 합니다. 발표할 PC에 테마 글꼴이 없으면 <code>pptx-maker fonts install</code>로 무료 글꼴을 설치하세요.</p></div></details>
-      <details><summary>크롬(지금 열어 둔 탭)과 연결하려면?</summary><div class="a"><p>Claude Code에서만 됩니다. 크롬 웹스토어에서 <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" rel="noopener">Claude 확장 프로그램</a>을 설치하고 같은 계정으로 로그인한 뒤, 터미널에서 <code>claude --chrome</code>으로 시작하세요. 늘 켜 두려면 대화창에서 <code>/chrome</code> → <b>Enabled by default</b>를 고릅니다. 유료 요금제(Pro 이상)가 필요하고 WSL에서는 되지 않습니다. 확장 설치는 명령으로 대신할 수 없어 설치 스크립트는 안내만 합니다. Codex에서는 teacher 묶음의 브라우저 자동화(Playwright)를 쓰세요. <a href="https://code.claude.com/docs/en/chrome" rel="noopener">공식 안내</a></p></div></details>
-      <details><summary>Firecrawl·Perplexity·Glif는 계정이나 돈이 드나요?</summary><div class="a"><p><b>Firecrawl</b>(웹사이트 내용 수집)은 키 없이 쓰는 무료 구간으로 연결합니다. 수집·검색·읽기 3가지가 되고 사용량 제한이 있습니다. <b>Perplexity</b>(최신 뉴스·문서 검색)는 유료 API 키가 있어야 해서, 키가 있을 때만 연결합니다. <a href="https://console.perplexity.ai" rel="noopener">console.perplexity.ai</a>에서 키를 받아 <span class="only-mac"><code>curl -fsSL {{SITE}}/claude.sh | PERPLEXITY_API_KEY=받은키 sh</code></span><span class="only-win"><code>$env:PERPLEXITY_API_KEY="받은키"; irm {{SITE}}/claude.ps1 | iex</code></span>처럼 <b>터미널에서</b> 다시 실행하세요(키는 Claude Code·Codex 설정 파일에 저장됩니다). <b>키는 채팅창에 붙여넣지 마세요.</b> <b>Glif</b>(이미지·영상 AI, creator 묶음)는 Glif 계정으로 로그인해야 하고 만들 때 크레딧을 씁니다. Claude는 앱의 <b>사용자 지정</b> 커넥터(터미널은 <code>/mcp</code>)에서 glif, Codex는 <code>codex mcp login glif</code>로 로그인합니다.</p></div></details>
+      <details><summary>크롬(지금 열어 둔 탭)·AI 브라우저와 연결하려면?</summary><div class="a"><p><b>Claude</b>: 크롬 웹스토어에서 <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" rel="noopener">Claude 확장 프로그램</a>을 설치하고 같은 계정으로 로그인한 뒤, 터미널에서 <code>claude --chrome</code>으로 시작하세요. 늘 켜 두려면 대화창에서 <code>/chrome</code> → <b>Enabled by default</b>를 고릅니다. 유료 요금제(Pro 이상)가 필요하고 WSL에서는 되지 않습니다. 확장 설치는 명령으로 대신할 수 없어 설치 스크립트는 안내만 합니다. <a href="https://code.claude.com/docs/en/chrome" rel="noopener">공식 안내</a></p><p><b>Codex</b>: 크롬 웹스토어에서 <a href="https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg" rel="noopener">ChatGPT 확장(ChatGPT in Chrome)</a>을 설치하고, ChatGPT 앱 설정 → <b>Computer Use</b>에서 Google Chrome을 켭니다. 앱이 확장을 못 찾으면 크롬을 완전히 껐다 켜세요.</p><p><b>AI 브라우저 ego lite</b>(macOS·Windows): teacher 묶음이 <code>ego-browser</code> 스킬을 설치합니다. 새 대화에서 "ego lite 설치해줘"라고 하면 앱을 설치하고, 첫 화면에서 크롬 데이터 가져오기를 고르면 크롬의 로그인·북마크를 복제한 AI 전용 브라우저가 생깁니다. AI는 내 크롬을 빼앗지 않고 따로 된 공간에서 일합니다. <a href="https://lite.ego.app/" rel="noopener">ego lite</a></p></div></details>
+      <details><summary>Firecrawl·Glif는 계정이나 돈이 드나요?</summary><div class="a"><p><b>Firecrawl</b>(웹사이트 내용 수집)은 키 없이 쓰는 무료 구간으로 연결합니다. 수집·검색·읽기 3가지가 되고 사용량 제한이 있습니다. <b>Glif</b>(이미지·영상 AI, creator 묶음)는 Glif 계정으로 로그인해야 하고 만들 때 크레딧을 씁니다. Claude는 앱의 <b>사용자 지정</b> 커넥터(터미널은 <code>/mcp</code>)에서 glif, Codex는 <code>codex mcp login glif</code>로 로그인합니다. <b>비밀번호·키는 채팅창에 붙여넣지 마세요.</b></p></div></details>
       <details><summary>인스타그램 스킬은 어떻게 쓰나요?</summary><div class="a"><p>creator 묶음에 들어 있는 instagram-agent-skill(무료, MIT)입니다. 아이디어 한 줄을 주면 훅 3개와 릴스 대본, 화면 자막, 캡션까지 써 줍니다. Claude Code에서 <code>/ig-reel</code>처럼 부르거나 "릴스 대본 써줘"라고 하세요. 인스타 계정을 연결하지 않으며 올리기는 직접 합니다. 학생 얼굴·이름이 나오는 게시물은 학교 지침을 먼저 확인하세요.</p></div></details>
       <details><summary>유튜브 스킬은 어떻게 쓰나요?</summary><div class="a"><p>creator 묶음에 들어 있는 youtube-agent-skill(무료, MIT)입니다. 영상 아이디어 한 줄을 주면 훅을 점수 매긴 대본을 쓰고, 제목과 썸네일 문구를 한 쌍으로 점검하고, 대본(자막)에서 편집 목록을 만들고, 시청 지속률 파일을 읽어 사람들이 떠난 지점을 짚어 줍니다. Claude Code에서 <code>/yt-script</code>처럼 부르거나 "이 제목이랑 썸네일 문구 점검해줘"라고 하세요. 유튜브 계정을 연결하지 않으며 올리기는 직접 합니다. 처음에 내 말투 파일(<code>~/.claude/youtube/voice.md</code>)을 채워 두면 더 잘 맞습니다. 점수는 참고용이라 높다고 잘 된다는 뜻은 아닙니다. 학생 얼굴·이름·목소리가 나오는 영상은 학교 지침과 보호자 동의를 먼저 확인하세요.</p></div></details>
       <details><summary>살아있는 PPT(슬라이드 안에서 눌러 보는 PPT)는 어떻게 쓰나요?</summary><div class="a"><p>분필 수업자료 팩의 <b>살아있는 PPT</b> 스킬에 "분수 수업을 살아있는 PPT로 만들어줘. 퀴즈 3문제랑 타이머 넣고"처럼 말하면 됩니다. 수업 내용을 HTML로 쓰고 PowerPoint 파일로 바꿔, 슬라이드에서 퀴즈 보기를 누르고 슬라이더를 움직이고 타이머를 돌릴 수 있게 만듭니다. Windows의 Microsoft 365 PowerPoint(최신 채널에서 확인)에서는 편집 화면과 슬라이드 쇼에서 모두 눌러집니다.</p><p>발표할 컴퓨터에는 <b>Live HTML 추가 기능</b>을 한 번 등록해야 합니다(관리자 권한 없이 한 줄). 등록하지 않은 컴퓨터에서는 미리보기 그림 위에 노란 안내 줄이 뜹니다. 등록 방법과 문제 해결은 <a href="live-html/">살아있는 PPT 안내 페이지</a>에 있습니다.</p><p class="muted small">발표할 때 인터넷 연결이 필요합니다. 학교·기관에 한꺼번에 설치한 Office(LTSC 2021·2024)는 편집 화면에서만 눌러지고, Office 2019 기관 설치판은 그림만 보입니다(Office 2016은 확인하지 못했습니다). 그런 컴퓨터에서는 함께 드리는 브라우저용 HTML 파일을 브라우저로 띄워 같은 화면으로 발표할 수 있습니다. Mac과 웹용 PowerPoint는 아직 확인하지 못했습니다. 슬라이드의 HTML은 파일 안에만 저장되고 어디로도 보내지 않습니다.</p></div></details>
@@ -1250,6 +1251,7 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
     <details>
       <summary>변경 기록</summary>
       <div class="log">
+        <p><b>0.10.0 (2026-12-01)</b> Perplexity·Notion 연결을 뺐습니다. 설치할 때 "서비스를 자동으로 연결할까요?"를 물어 GitHub·Vercel·Supabase·카카오 PlayMCP를 등록하고(로그인은 처음 쓸 때 직접), 구글(Gmail·캘린더·드라이브·문서·시트·슬라이드)은 앱에서 구글 계정으로 로그인하는 순서를 안내합니다. teacher 묶음에 AI 브라우저 ego lite(크롬 로그인을 가져온 AI 전용 브라우저)를 더했고, Codex는 ChatGPT in Chrome으로 크롬을 연결합니다. Node.js·uv·Python·Git은 없으면 설치하고 있으면 최신으로 갱신합니다.</p>
         <p><b>0.9.0 (2026-11-24)</b> creator 묶음에 유튜브 스킬 11종(youtube-agent-skill) 추가, dev 묶음에 Google Antigravity SDK 에이전트 스킬 추가, 영상 스킬 모음 목록(awesome-claude-video-skills)을 "함께 보면 좋은 곳"에 링크로 안내. 추천 도구 46개.</p>
         <p><b>0.8.1 (2026-11-21)</b> 살아있는 PPT 안내를 확인한 범위에 맞게 바로잡음(Microsoft 365는 Windows 최신 채널에서만 확인, Office 2016은 확인하지 못함). 눌러지지 않는 PC를 위한 브라우저 발표 파일(<code>deck-browser.html</code>)을 함께 만들고, 안내 페이지에 등록 명령 미리 읽기 링크와 확인하지 못한 것 목록을 보강.</p>
         <p><b>0.8.0 (2026-11-21)</b> 수업자료 팩에 살아있는 PPT(live-pptx) 스킬 추가: 슬라이드 안에서 퀴즈·슬라이더·타이머가 눌러지는 PowerPoint 파일. 한 줄로 등록하는 추가 기능 안내 페이지 추가. 분필팩 스킬 23종.</p>

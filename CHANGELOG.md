@@ -1,5 +1,16 @@
 # 변경 기록
 
+## 0.10.0 — 2026-12-01
+- **Perplexity 연결을 뺐다**: 유료 API 키가 있어야 해서 선생님께 맞지 않았다. 설치기의 `PERPLEXITY_API_KEY` 처리, 추천 목록, 안내문, 사이트에서 모두 지웠다
+- **Notion 연결을 뺐다**: 분필 커넥터 팩(`bunpil-connect`)에서 `notion`을 빼고 캔바·패들렛 두 개만 등록한다. 안내 문구·평가 문항·사이트도 같이 고쳤다
+- **서비스 자동 연결**: 설치기(`install.sh` · `install.ps1`)가 끝부분에서 "서비스를 자동으로 연결할까요?"를 묻는다(터미널에서만 묻고, AI 채팅창에서 실행하면 연결). 승인하면 GitHub·Vercel·Supabase·카카오 PlayMCP를 원격 MCP로 등록하고, 로그인은 처음 쓸 때 브라우저 창에서 직접 한다. `--connect` · `--no-connect` · `BUNPIL_CONNECT=1|0`로 미리 정할 수 있다. 브라우저 자동화(Playwright)는 teacher 묶음에 이미 있다
+- **구글 로그인 안내**: Gmail·구글 캘린더·드라이브·문서·시트·슬라이드는 공용 연결 주소가 없어 설치기가 등록하지 못한다. 설치 마무리 안내와 `connect` 스킬이 Claude 앱(claude.ai 설정 → 커넥터)과 ChatGPT 앱(설정 → 앱)에서 구글 계정으로 로그인하는 순서를 알려 준다
+- `connect` 스킬이 지금 연결 상태를 확인하고, 연결할 서비스를 먼저 묻고, 승인한 것만 등록하도록 바뀌었다. 구글·GitHub·Vercel·Supabase 활용 예시와 평가 문항을 더했다
+- **준비 도구 자동 설치·최신 갱신**: `--with-tools`(채팅창 설치 문장은 기본)가 Node.js·uv·Python·Git을 없으면 설치하고, 있으면 최신으로 바꾼다. Python은 uv가 관리하는 최신판을 내려받는다(관리자 권한 없음). Node.js는 분필팩이 설치한 것을 최신 LTS로 교체하고, Windows는 winget으로 Git for Windows·Node.js를 갱신한다. 같은 설치 문장을 다시 붙여넣으면 갱신된다
+- **AI 브라우저 ego lite**: teacher 묶음에 `citrolabs/ego-lite`의 `ego-browser` 스킬(MIT)을 Claude Code·Codex 모두에 설치한다. 앱(macOS·Windows)은 처음 "ego lite 설치해줘"라고 할 때 스킬이 승인을 받아 설치하고, 첫 화면에서 크롬의 로그인·북마크를 가져와 AI 전용 브라우저로 쓴다
+- **Codex 크롬 연결**: ChatGPT in Chrome 확장을 설치하고 ChatGPT 앱 설정 → Computer Use에서 Google Chrome을 켜도록 안내한다(Claude는 지금처럼 Claude in Chrome)
+- 확인하지 못한 것: GitHub 원격 MCP의 로그인 방식(계정·조직 설정에 따라 다름)은 안내문에 [확인 필요]로 표시했다
+
 ## 0.9.0 — 2026-11-24
 - creator 묶음에 **유튜브 스킬 11종**(Jakeschincariol/youtube-agent-skill, MIT) 추가: 아이디어 한 줄로 훅을 점수 매긴 대본, 제목·썸네일 문구를 한 쌍으로 점검, 대본(자막)에서 편집 목록, 시청 지속률 파일 읽기, 긴 영상에서 쇼츠 찾기, 챕터·검색어·댓글 정리, 한 주 계획, 채널 점검, 내 분야에서 잘 되는 영상 찾기. 인스타그램 스킬과 같은 방식의 Claude Code·Codex 플러그인이며 계정 연결 없이 쓰고 올리기는 직접 한다
 - dev 묶음에 **Google Antigravity SDK 스킬**(Google-Antigravity/antigravity-sdk-python, Apache-2.0) 추가: 저장소의 스킬 1개(google-antigravity-sdk)만 `npx skills`로 설치한다. SDK 자체(`pip install google-antigravity`, 알파 버전)와 Gemini API 키는 분필팩이 설치하지 않는다

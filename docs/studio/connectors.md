@@ -8,7 +8,7 @@
 
 1. [분필팩 설치 안내](../install.md)에서 `studio` 묶음을 골라 로컬 도구·스킬·MCP를 준비합니다. Claude Code가 있으면 설치기가 `--claude`(스킬과 네이티브 플러그인 122개)까지 알아서 붙입니다.
 2. ChatGPT/Codex에서 제공되는 **앱·플러그인 목록**([플러그인 디렉터리](https://chatgpt.com/plugins))에서 아래 서비스의 이름을 검색해 설치·활성화하고 **본인 계정**으로 연결합니다. UI 명칭과 제공 목록은 호스트·플랜·워크스페이스에 따라 다릅니다.
-3. 문서·개발 작업은 GitHub·Google Drive·Notion부터, 디자인·영상 작업은 Canva·Higgsfield를 추가하는 순서가 편합니다. 모든 서비스가 모든 작업의 필수 조건은 아닙니다.
+3. 문서·개발 작업은 GitHub·Google Drive부터, 디자인·영상 작업은 Canva·Higgsfield를 추가하는 순서가 편합니다. 모든 서비스가 모든 작업의 필수 조건은 아닙니다.
 4. GitHub는 연결 앱의 Repository access에서 대상 저장소를 선택합니다. **새 저장소를 생성해도 선택 목록에는 자동 추가되지 않을 수 있습니다.**
 5. Codex MCP는 `nalssam-pack doctor --verify-mcp`, Claude Code는 `claude mcp list`로 확인합니다(설치기가 `nalssam-` 이름으로 자동 연결합니다).
 
@@ -22,7 +22,6 @@
 |---|---|---|---|---|
 | <img src="icons/github.png" width="24" height="24" alt="GitHub"> | [GitHub](https://github.com) | 핵심 · 코드/배포 | 저장소 읽기·수정, PR·이슈, Actions·릴리스. 분필팩 저장소 관리에도 사용. | 앱·플러그인에서 **GitHub** 검색. GitHub 로그인 → 사용할 저장소 선택. 새 저장소를 만들면 연결 앱의 허용 목록에도 추가. |
 | <img src="icons/google-drive.png" width="24" height="24" alt="Google Drive"> | [Google Drive](https://drive.google.com) | 핵심 · 문서 | Drive 파일 검색과 Docs·Sheets·Slides 문서 작업의 진입점. | 앱·플러그인에서 **Google Drive** 검색. Google 로그인 → 사용할 Drive 파일·공유 드라이브 접근 권한 설정. |
-| <img src="icons/notion.png" width="24" height="24" alt="Notion"> | [Notion](https://notion.so) | 핵심 · 지식/업무 | 페이지·데이터베이스 검색, 기록·과제·프로젝트 문서 작성 및 갱신. | 앱·플러그인에서 **Notion** 검색. Notion 로그인 → 워크스페이스와 연결할 페이지·데이터베이스 선택. |
 | <img src="icons/canva.png" width="24" height="24" alt="Canva"> | [Canva](https://canva.com) | 확장 · 디자인 | 발표 자료·포스터·수업 자료·SNS 디자인 생성과 편집. | 앱·플러그인에서 **Canva** 검색. Canva 계정 연결. 브랜드 기능·일괄 생성·AI 크레딧은 요금제에 따라 다름. |
 | <img src="icons/higgsfield.png" width="24" height="24" alt="Higgsfield"> | [Higgsfield](https://higgsfield.ai) | 확장 · 영상/이미지 | 이미지·영상, UGC·나레이션·자막·모션 편집, 웹 제작 워크플로. | 앱·플러그인에서 **Higgsfield** 검색. Higgsfield 계정 연결과 사용 가능한 생성 크레딧 확인. |
 | <img src="icons/supabase.png" width="24" height="24" alt="Supabase"> | [Supabase](https://supabase.com) | 확장 · 데이터/백엔드 | Postgres SQL·테이블·인증·스토리지·Edge Functions·로그 관리. | 앱·플러그인에서 **Supabase** 검색. Supabase 계정 및 본인 조직·프로젝트 접근 권한 설정. |
@@ -38,7 +37,7 @@
 
 Google Docs·Sheets·Slides는 이 환경에서 **Google Drive**를 진입점으로 사용합니다. 별도 서비스 플러그인 3개를 추가 설치해야 한다는 뜻은 아닙니다.
 
-**Claude에서는:** 위 ChatGPT/Codex용 플러그인을 설치했다고 Claude에도 연결되는 것은 아닙니다. Claude의 커넥터 목록 또는 서비스가 공식 제공하는 MCP를 통해 따로 인증하세요. 서비스별 Claude 지원 여부를 확인하고, 지원하지 않는 플러그인의 주소를 추측해 등록하지 마세요. [GitHub MCP](https://github.com/github/github-mcp-server), [Notion MCP](https://developers.notion.com/docs/mcp), [Supabase MCP](https://supabase.com/docs/guides/getting-started/mcp), [Vercel MCP](https://vercel.com/docs/mcp)는 각 공식 안내를 참고할 수 있습니다.
+**Claude에서는:** 위 ChatGPT/Codex용 플러그인을 설치했다고 Claude에도 연결되는 것은 아닙니다. Claude의 커넥터 목록 또는 서비스가 공식 제공하는 MCP를 통해 따로 인증하세요. 서비스별 Claude 지원 여부를 확인하고, 지원하지 않는 플러그인의 주소를 추측해 등록하지 마세요. [GitHub MCP](https://github.com/github/github-mcp-server), [Supabase MCP](https://supabase.com/docs/guides/getting-started/mcp), [Vercel MCP](https://vercel.com/docs/mcp)는 각 공식 안내를 참고할 수 있습니다.
 
 ## 3. 스튜디오가 준비하는 로컬 MCP
 
@@ -102,7 +101,7 @@ Harness 100·Awesome Claude Code·Superpowers Marketplace는 참고·템플릿 �
 
 - [ ] 스튜디오 설치 보고서(`~/.local/share/nalssam-pack/report.json`)에서 실패 단계와 추가 설정을 확인했다.
 - [ ] 본인 Codex 또는 Claude Code 계정으로 로그인했다.
-- [ ] GitHub·Google Drive·Notion 등 필요한 서비스 플러그인을 설치하고 본인 데이터 접근 범위를 정했다.
+- [ ] GitHub·Google Drive 등 필요한 서비스 플러그인을 설치하고 본인 데이터 접근 범위를 정했다.
 - [ ] 디자인·영상 작업에 쓰는 Canva·Higgsfield·ElevenLabs 등의 계정과 요금제/크레딧을 확인했다.
 - [ ] 서비스 플러그인은 각 호스트에서 연결하고, 로컬 MCP는 해당 호스트 설정에서 확인했다.
 - [ ] MCP 실제 연결 검사와 간단한 문서·브라우저·영상 작업을 확인했다.

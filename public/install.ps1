@@ -60,9 +60,17 @@ try {
   $plugins = @('bunpil-start', 'bunpil-class', 'bunpil-school', 'bunpil-builder', 'bunpil-connect')
   $skillsCli = 'skills@1.7.2'
   $playwrightMcp = '@playwright/mcp@latest'
-  $perplexityMcp = '@perplexity-ai/mcp-server'
   $firecrawlUrl = 'https://mcp.firecrawl.dev/v2/mcp'   # 키 없이 쓰는 무료 구간(수집·검색·읽기 3종)
   $glifUrl = 'https://glif.app/api/mcp'
+  # 서비스 연결: 모든 선생님이 쓸 수 있는 공개 원격 MCP. 등록만 하고 로그인은 처음 쓸 때 각 서비스에서 직접 한다.
+  # 캔바·패들렛은 분필 커넥터 팩(bunpil-connect)이, 브라우저 자동화(Playwright)는 teacher 묶음이 연결한다.
+  # Gmail·구글 캘린더·드라이브·문서·시트·슬라이드는 공용 주소가 없어 Claude·ChatGPT 앱의 커넥터에서 Google로 로그인한다.
+  $connectMcps = @(
+    @('github', '코드 저장소 · GitHub', 'https://api.githubcopilot.com/mcp/'),
+    @('vercel', '웹 배포·관리 · Vercel', 'https://mcp.vercel.com'),
+    @('supabase', '데이터베이스 · Supabase', 'https://mcp.supabase.com/mcp'),
+    @('playmcp', '카카오 PlayMCP', 'https://playmcp.kakao.com/mcp')
+  )
   # full 묶음: 날쌤 Claude 앱(claude.ai)에 켜 둔 플러그인을 공개 마켓플레이스에서 그대로 설치한다
   $kwpRepo = 'anthropics/knowledge-work-plugins'; $kwpMarket = 'knowledge-work-plugins'
   $fullWork = @('productivity', 'enterprise-search', 'cowork-plugin-management', 'sales', 'finance', 'data', 'legal', 'marketing', 'customer-support', 'product-management', 'bio-research', 'engineering', 'human-resources', 'design', 'operations', 'small-business', 'brand-voice', 'pdf-viewer')
@@ -92,6 +100,7 @@ try {
   $installCodex = ((Opt 'BUNPIL_INSTALL_CODEX' 'InstallCodex' '0') -eq '1')
   $withTools = ((Opt 'BUNPIL_WITH_TOOLS' 'WithTools' '0') -eq '1')
   $ask = ((Opt 'BUNPIL_ASK' 'Ask' '0') -eq '1')
+  $connect = Opt 'BUNPIL_CONNECT' 'Connect' ''   # 1=서비스 연결 · 0=건너뛰기 · 비우면 PowerShell 창에서는 묻고, 채팅창(AI)에서는 연결한다
   $recs = ((Opt 'BUNPIL_RECS' 'Recs' '1') -ne '0')
   $skipHwpx = ((Opt 'BUNPIL_HWPX' 'Hwpx' '1') -eq '0')
   $uninstall = ((Opt 'BUNPIL_UNINSTALL' 'Uninstall' '0') -eq '1')
@@ -109,7 +118,7 @@ try {
   if ($profileList.Count -eq 0) { $profileList = @('teacher') }
   $studio = ($profileList -contains 'studio')   # --bunpil-only 와 함께여도 studio 를 직접 골랐다면 안내한다
 
-  $st = @{ errors = 0; pathChanged = $false; hasClaude = $false; hasCodex = $false; hasNpx = $false; hasUvx = $false; hasGit = $false; hwpxDone = $false; pptxDone = $false; mdWarm = $false; pplxSkipped = $false; glifOn = $false }
+  $st = @{ errors = 0; pathChanged = $false; hasClaude = $false; hasCodex = $false; hasNpx = $false; hasUvx = $false; hasGit = $false; hwpxDone = $false; pptxDone = $false; mdWarm = $false; glifOn = $false }
   $gitSkip = 'Git이 없어 건너뜀 (Git 설치 후 같은 명령을 다시 실행)'
 
   function Say([string]$m) { Write-Host $m }
@@ -230,6 +239,10 @@ try {
   function WingetInstall([string]$id) {
     if (-not (Has 'winget')) { return $false }
     return (Run 'winget' @('install', '--id', $id, '-e', '--source', 'winget', '--silent', '--accept-package-agreements', '--accept-source-agreements'))
+  }
+  function WingetUpgrade([string]$id) {
+    if (-not (Has 'winget')) { return $false }
+    return (Run 'winget' @('upgrade', '--id', $id, '-e', '--source', 'winget', '--silent', '--accept-package-agreements', '--accept-source-agreements'))
   }
   # Node.js를 관리자 권한 없이 ~\.bunpil\node 에 설치 (공식 배포본, SHA-256 확인)
   function InstallNodeLocal {
@@ -383,6 +396,12 @@ try {
     else { Warn 'Git을 설치하지 못했습니다 — Git이 필요한 일부 추천 도구만 건너뜁니다 (https://git-scm.com/download/win 에서 설치하고 같은 명령을 다시 실행하면 채워집니다)' }
     Say ''
   }
+  elseif ($isWin -and $withTools -and (Has 'git')) {
+    # 이미 있으면 최신으로 갱신(최신이면 winget이 바꿀 것이 없다고 알리고 끝난다)
+    Head 'Git for Windows 최신 확인'
+    if (WingetUpgrade 'Git.Git') { RefreshPath; Ok ('Git ' + (FirstLine 'git' @('--version')) + ' (최신)') } else { Ok ('Git 있음 · ' + (FirstLine 'git' @('--version'))) }
+    Say ''
+  }
   if ($wantClaude -and $installClaude -and -not (Has 'claude')) {
     Head 'Claude Code 설치 (공식 설치 프로그램 · 1~2분)'
     if (RunRemotePs 'https://claude.ai/install.ps1') {
@@ -394,8 +413,27 @@ try {
     Say ''
   }
   if ($withTools) {
-    Head '준비 도구 (Node.js·uv — 문서·자동화 도구에 필요)'
-    if ((Has 'node') -and (Has 'npx')) { Ok ("Node.js " + (FirstLine 'node' @('--version')) + " 있음") }
+    Head '준비 도구 (Node.js·uv·Python — 없으면 설치하고, 있으면 최신으로 갱신)'
+    # Node.js — 분필팩이 설치한 것(~\.bunpil\node)은 최신 LTS가 나오면 바꿔 끼우고, winget으로 설치한 것은 winget이 갱신한다
+    if ((Has 'node') -and (Has 'npx')) {
+      $nodeNow = FirstLine 'node' @('--version')
+      $localNode = Join-Path $bunpilHome 'node'
+      $nodeLatest = ''
+      try {
+        $sumsTmp = Join-Path $bunpilHome ('.node-sums.' + $PID)
+        New-Item -ItemType Directory -Force -Path $bunpilHome | Out-Null
+        if (Download "$nodeDist/SHASUMS256.txt" $sumsTmp) {
+          $m = [regex]::Match((Get-Content $sumsTmp -Raw), 'node-(v[0-9.]+)-')
+          if ($m.Success) { $nodeLatest = $m.Groups[1].Value }
+        }
+        Remove-Item $sumsTmp -Force -ErrorAction SilentlyContinue
+      } catch { }
+      if ((Test-Path $localNode) -and $nodeLatest -and ($nodeNow -ne $nodeLatest)) {
+        if (InstallNodeLocal) { Ok ("Node.js $nodeNow → " + (FirstLine 'node' @('--version')) + ' 갱신') } else { Warn "Node.js 갱신 실패(지금 버전 $nodeNow 유지)" }
+      }
+      elseif ($isWin -and -not (Test-Path $localNode) -and (WingetUpgrade 'OpenJS.NodeJS.LTS')) { RefreshPath; Ok ('Node.js ' + (FirstLine 'node' @('--version')) + ' (winget 최신)') }
+      else { Ok "Node.js $nodeNow 있음" }
+    }
     elseif (InstallNodeLocal) { Ok ("Node.js " + (FirstLine 'node' @('--version')) + " 설치 ($(Join-Path $bunpilHome 'node') · 관리자 권한 없이)") }
     else {
       $nodeOk = $false
@@ -403,7 +441,10 @@ try {
       if ($nodeOk) { Ok 'Node.js 설치 (winget)' }
       else { Warn 'Node.js를 설치하지 못했습니다 — https://nodejs.org 에서 LTS를 설치한 뒤 다시 실행하세요' }
     }
-    if ((Has 'uv') -and (Has 'uvx')) { Ok 'uv 있음' }
+    # uv — 없으면 설치, 있으면 최신으로
+    if ((Has 'uv') -and (Has 'uvx')) {
+      if (Run 'uv' @('self', 'update')) { Ok ('uv ' + (FirstLine 'uv' @('--version')) + ' (최신)') } else { Ok 'uv 있음' }
+    }
     elseif ($isWin -and (RunRemotePs 'https://astral.sh/uv/install.ps1')) {
       RefreshPath
       AddPath (Join-Path $HOME '.local\bin') $true
@@ -414,6 +455,17 @@ try {
       if (Has 'uv') { Ok 'uv 설치 (공식 설치 프로그램)' } else { Warn 'uv를 설치했지만 찾지 못했습니다' }
     }
     else { Warn 'uv를 설치하지 못했습니다 — https://docs.astral.sh/uv 를 참고하세요' }
+    # Python — uv가 최신 Python을 내려받아 관리한다(관리자 권한 없음). 이미 있으면 같은 줄기의 최신 패치로 갱신
+    if (Has 'uv') {
+      Run 'uv' @('python', 'install') | Out-Null
+      Run 'uv' @('python', 'upgrade') | Out-Null
+      $pyBin = (FirstLine 'uv' @('python', 'find'))
+      if ($pyBin -and (Test-Path $pyBin)) { $pyVer = (& $pyBin --version 2>$null | Out-String).Trim(); Ok "$pyVer (uv 관리 · 최신)" }
+      elseif (Has 'python') { Ok ((FirstLine 'python' @('--version')) + ' 있음') }
+      else { Warn 'Python을 설치하지 못했습니다 — uv python install 을 직접 실행해 보세요' }
+    }
+    elseif (Has 'python') { Ok ((FirstLine 'python' @('--version')) + ' 있음') }
+    else { Warn 'Python이 없습니다 — uv를 먼저 준비한 뒤 같은 명령을 다시 실행하세요' }
     Say ''
   }
   if ($wantCodex -and $installCodex -and -not (Has 'codex')) {
@@ -627,6 +679,13 @@ try {
       if ($hostName -eq 'codex') { XMcpUrl $e[0] ($e[1] + '(MCP)') $e[2] } else { McpHttp $hostName $e[0] ($e[1] + '(MCP)') $e[2] }
     }
   }
+  function ConnectServices([string]$hostName) {
+    if ($connect -ne '1') { return }
+    Write-Host '  [서비스 연결] 등록만 합니다. 로그인은 처음 쓸 때 브라우저 창에서 직접 합니다' -ForegroundColor DarkGray
+    foreach ($e in $connectMcps) {
+      if ($hostName -eq 'codex') { XMcpUrl $e[0] ($e[1] + '(MCP)') $e[2] } else { McpHttp $hostName $e[0] ($e[1] + '(MCP)') $e[2] }
+    }
+  }
   function SkillsAdd([string]$repoName, [string]$agent, [string]$label) {
     if (-not $st.hasNpx) { Skip "$label — Node.js가 없어 건너뜀"; return }
     if (-not $st.hasGit) { Skip "$label — $gitSkip"; return }
@@ -644,19 +703,6 @@ try {
   function McpHttp([string]$hostName, [string]$name, [string]$label, [string]$url) {
     if (Run $hostName @('mcp', 'get', $name)) { Ok "$label — 이미 연결됨"; return }
     if ($hostName -eq 'claude') { $argv = @('mcp', 'add', '-s', 'user', '--transport', 'http', $name, $url) } else { $argv = @('mcp', 'add', $name, '--url', $url) }
-    if (Run $hostName $argv) { Ok $label } else { Fail "$label — MCP 등록 실패" }
-  }
-  # 유료 API 키가 있을 때만 연결한다
-  function PerplexityMcp([string]$hostName) {
-    $label = '최신 뉴스·문서 검색 · Perplexity(MCP)'
-    $key = $env:PERPLEXITY_API_KEY
-    if (-not $key) { Skip "$label — 유료 API 키가 있어야 해서 건너뜀 (아래 '다음 단계' 참고)"; $st.pplxSkipped = $true; return }
-    if (-not $st.hasNpx) { Skip "$label — Node.js가 없어 건너뜀"; return }
-    if (Run $hostName @('mcp', 'get', 'perplexity')) { Ok "$label — 이미 연결됨"; return }
-    $cmd = @('npx', '-y', $perplexityMcp)
-    if ($isWin) { $cmd = @('cmd', '/c') + $cmd }
-    if ($hostName -eq 'claude') { $argv = @('mcp', 'add', '-s', 'user', 'perplexity', '-e', "PERPLEXITY_API_KEY=$key", '--') + $cmd }
-    else { $argv = @('mcp', 'add', 'perplexity', '--env', "PERPLEXITY_API_KEY=$key", '--') + $cmd }
     if (Run $hostName $argv) { Ok $label } else { Fail "$label — MCP 등록 실패" }
   }
   # 첫 실행 때 내려받는 시간(30초 안팎) 때문에 MCP 연결이 시간 초과되지 않도록 미리 받아 둔다
@@ -771,10 +817,10 @@ try {
         McpAdd 'claude' 'playwright' '브라우저 자동화 RPA(MCP) · microsoft/playwright' @('npx', '-y', $playwrightMcp)
       } else { Skip 'kordoc MCP·브라우저 자동화 — Node.js가 없어 건너뜀' }
       McpHttp 'claude' 'firecrawl' '웹사이트 내용 수집 · Firecrawl(MCP, 키 없이)' $firecrawlUrl
-      PerplexityMcp 'claude'
       if ($st.hasUvx) { McpAdd 'claude' 'markitdown' '파일 → 텍스트 변환(MCP) · microsoft/markitdown' @('uvx', 'markitdown-mcp'); WarmMarkitdown }
       else { Skip '파일 → 텍스트 변환(markitdown) — uv가 없어 건너뜀' }
       CPlugin 'revfactory/harness' 'harness@harness-marketplace' '하네스 팩토리 · revfactory/harness'
+      SkillsAdd 'citrolabs/ego-lite' 'claude-code' 'AI 브라우저 · ego lite (앱·크롬 로그인 가져오기는 처음 쓸 때 안내)'
       CPlugin 'leeandev/stop-slop-ko' 'stop-slop-ko@stop-slop-ko' '한국어 문서 AI 티 걷어내기 · stop-slop-ko'
     }
     if (InProfile 'creator') {
@@ -828,10 +874,10 @@ try {
         McpAdd 'codex' 'playwright' '브라우저 자동화 RPA(MCP) · microsoft/playwright' @('npx', '-y', $playwrightMcp)
       } else { Skip 'kordoc·브라우저 자동화 — Node.js가 없어 건너뜀' }
       McpHttp 'codex' 'firecrawl' '웹사이트 내용 수집 · Firecrawl(MCP, 키 없이)' $firecrawlUrl
-      PerplexityMcp 'codex'
       if ($st.hasUvx) { McpAdd 'codex' 'markitdown' '파일 → 텍스트 변환(MCP) · microsoft/markitdown' @('uvx', 'markitdown-mcp'); WarmMarkitdown }
       else { Skip '파일 → 텍스트 변환(markitdown) — uv가 없어 건너뜀' }
       SkillsAdd 'revfactory/harness' 'codex' '하네스 팩토리 · revfactory/harness'
+      SkillsAdd 'citrolabs/ego-lite' 'codex' 'AI 브라우저 · ego lite (앱·크롬 로그인 가져오기는 처음 쓸 때 안내)'
       XPlugin 'leeandev/stop-slop-ko' 'stop-slop-ko@stop-slop-ko' '한국어 문서 AI 티 걷어내기 · stop-slop-ko'
     }
     if (InProfile 'creator') {
@@ -872,6 +918,18 @@ try {
   # ── 실행 ─────────────────────────────────────────────────
   if ($recs) { Say ('추천 묶음: ' + ($profileList -join ',')) } else { Say '추천 묶음: 설치 안 함' }
   Say ''
+  if (-not $connect) {
+    $connect = '1'   # 채팅창(AI)에서 실행하면 물을 수 없으니 연결한다(등록만 하고, 로그인은 처음 쓸 때 직접)
+    $canAsk = $false
+    try { $canAsk = ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) } catch { }
+    if ($canAsk -and ($st.hasClaude -or $st.hasCodex)) {
+      Write-Host '서비스를 자동으로 연결할까요? GitHub·Vercel·Supabase·카카오 PlayMCP를 등록합니다.' -ForegroundColor Cyan
+      Say '  (캔바·패들렛은 분필 커넥터 팩이, 브라우저 자동화는 추천 묶음이 연결합니다. 로그인은 처음 쓸 때 브라우저 창에서 직접 합니다.)'
+      $ans = Read-Host '연결할까요? [Y/n]'
+      if ($ans -match '^(n|no|아니|ㄴ)') { $connect = '0' }
+      Say ''
+    }
+  }
   Head '[분필팩 준비]'
   $pack = PreparePack
   if (-not $pack.ok) {
@@ -883,12 +941,18 @@ try {
   Say ''
   if ($st.hasClaude) {
     Head ('[Claude Code] ' + (FirstLine 'claude' @('--version')))
-    if ((BunpilClaude $source $sourceIsRepo $sourceFallback) -and $recs) { RecsClaude }
+    if (BunpilClaude $source $sourceIsRepo $sourceFallback) {
+      if ($recs) { RecsClaude }
+      ConnectServices 'claude'
+    }
     Say ''
   }
   if ($st.hasCodex) {
     Head ('[Codex] ' + (FirstLine 'codex' @('--version')))
-    if ((BunpilCodex $source $sourceIsRepo $sourceFallback) -and $recs) { RecsCodex }
+    if (BunpilCodex $source $sourceIsRepo $sourceFallback) {
+      if ($recs) { RecsCodex }
+      ConnectServices 'codex'
+    }
     Say ''
   }
   if ($recs -and (InProfile 'teacher')) {
@@ -907,10 +971,13 @@ try {
     Say '   1. 새 대화를 시작하세요. 방금 설치한 플러그인은 새 대화부터 보입니다 (Local 세션에서 쓰세요. 클라우드·WSL 세션에서는 플러그인이 안 됩니다)'
     Say '   2. 작업 폴더(예: 분필작업)를 만들어 Code 탭에서 [Local]로 열고 "설정 시작해줘"'
     Say '      터미널이면:  mkdir -Force ~\분필작업 > $null; cd ~\분필작업; claude'
-    Say '   3. 노션·패들렛·캔바 연결: Code 탭 입력창 옆 [+] → [Connectors]에서 로그인 (터미널은 대화창에서  /mcp)'
+    Say '   3. 서비스 로그인(캔바·패들렛·GitHub·Vercel·Supabase·카카오 PlayMCP): Code 탭 입력창 옆 [+] → [Connectors]에서 로그인 (터미널은 대화창에서  /mcp)'
+    Say '      Gmail·구글 캘린더·드라이브·문서·시트·슬라이드: claude.ai 설정 → 커넥터에서 Google로 로그인하면 Code 탭에도 나타납니다'
     if ($st.glifOn) { Say '      Glif(이미지·영상 AI)도 같은 곳에서 glif → 로그인' }
     Say "   4. 크롬 연결(선택): 크롬 웹스토어에서 'Claude' 확장 설치. Claude Code에서 쓰려면 터미널에서  claude --chrome"
     Say '      늘 켜 두려면 대화창에서  /chrome  → Enabled by default  (유료 요금제 필요)'
+    Say '   5. AI 브라우저 ego lite: 새 대화에서 "ego lite 설치해줘" → 앱을 설치하고 첫 화면에서 크롬 데이터 가져오기를 고르면'
+    Say '      크롬의 로그인·북마크를 복제한 AI 전용 브라우저를 AI가 /ego-browser 로 씁니다 (내 크롬은 그대로)'
   }
   if ($st.hasCodex) {
     Say '  Codex (ChatGPT 앱의 Codex가 기본 · 터미널은 다른 방법)'
@@ -918,12 +985,11 @@ try {
     Say '   2. 작업 폴더(예: 분필작업)를 만들어 Codex에서 폴더로 열고 "설정 시작해줘"'
     Say '      터미널이면:  mkdir -Force ~\분필작업 > $null; cd ~\분필작업; codex   (처음이면 "Sign in with ChatGPT")'
     Say '   3. 분필 가드(훅)를 신뢰하라는 안내가 나오면 허용하세요. 안 보이면 터미널에서 codex 를 열고  /hooks'
-    Say '   4. 노션 연결(터미널):  codex mcp login notion'
+    Say '   4. 서비스 로그인(터미널):  codex mcp login canva  (padlet · playmcp · supabase · vercel 도 같은 방식, GitHub은 문서 참고)'
+    Say '      Gmail·구글 캘린더·드라이브·문서·시트·슬라이드: ChatGPT 앱 설정 → 앱(커넥터)에서 Google로 로그인'
     if ($st.glifOn) { Say '      Glif(이미지·영상 AI) 로그인:  codex mcp login glif' }
-  }
-  if ($st.pplxSkipped) {
-    Say '  Perplexity(최신 검색)는 유료 API 키가 필요합니다. console.perplexity.ai 에서 키를 받은 뒤, 키는 채팅에 붙여넣지 말고'
-    Say '   PowerShell에서 앞에  $env:PERPLEXITY_API_KEY="받은키";  를 붙여 같은 명령을 다시 실행하세요.'
+    Say "   5. 크롬 연결(선택): 크롬 웹스토어에서 'ChatGPT' 확장(ChatGPT in Chrome) 설치 → ChatGPT 앱 설정 → Computer Use에서 Google Chrome 켜기"
+    Say '   6. AI 브라우저 ego lite: 새 대화에서 "ego lite 설치해줘" → 앱 설치 뒤 첫 화면에서 크롬 데이터 가져오기'
   }
   if ($recs -and (-not $st.hasNpx -or -not $st.hasUvx)) {
     if ($withTools) { Say '  Node.js·uv를 준비하지 못해 일부 도구를 건너뛰었습니다. 인터넷 연결을 확인하고 같은 명령을 다시 실행하세요.' }
