@@ -35,7 +35,7 @@
 #   BUNPIL_PROFILE · BUNPIL_ONLY(claude|codex) · BUNPIL_INSTALL_CLAUDE · BUNPIL_INSTALL_CODEX
 #   BUNPIL_WITH_TOOLS · BUNPIL_ASK · BUNPIL_RECS(0=분필팩만) · BUNPIL_HWPX(0=빼기) · BUNPIL_UNINSTALL  (값 1 = 켜기)
 #   BUNPIL_STUDIO_DIR  studio 설치 엔진 폴더(기본 ~/.bunpil/bunpil-pack/studio) · NALSSAM_PACK_ROOT  스튜디오 설치 기록 폴더(기본 ~/.local/share/nalssam-pack)
-#   PERPLEXITY_API_KEY  있으면 최신 검색 Perplexity(MCP)도 연결 (유료 키, Claude Code·Codex 설정에 저장됨)
+#   BUNPIL_CONNECT  서비스 연결(GitHub·Vercel·Supabase·카카오 PlayMCP) 자동 연결 (1=연결 · 0=건너뛰기 · 비우면 터미널에서는 묻고, 채팅창에서는 연결)
 # ─────────────────────────────────────────────────────────────
 set -u
 # 미리 정한 값 — 분필팩 지우기 (환경변수로 바꿀 수 있다)
@@ -53,7 +53,6 @@ MARKET="bunpil"
 PLUGINS="bunpil-start bunpil-class bunpil-school bunpil-builder bunpil-connect"
 SKILLS_CLI="skills@1.7.2"
 PLAYWRIGHT_MCP="@playwright/mcp@latest"
-PERPLEXITY_MCP="@perplexity-ai/mcp-server"
 FIRECRAWL_URL="https://mcp.firecrawl.dev/v2/mcp"      # 키 없이 쓰는 무료 구간(수집·검색·읽기 3종)
 GLIF_URL="https://glif.app/api/mcp"
 # full 묶음: 날쌤 Claude 앱(claude.ai)에 켜 둔 플러그인을 공개 마켓플레이스에서 그대로 설치한다
@@ -72,6 +71,13 @@ artlist|음악·효과음·영상 AI · artlist|https://mcp.artlist.io/mcp
 playmcp|카카오 PlayMCP|https://playmcp.kakao.com/mcp
 windsor-ai|광고·SNS 성과 데이터 · Windsor.ai|https://mcp.windsor.ai/
 threejs-viewer|3D 장면 보기(데모) · Three.js|https://example-server.modelcontextprotocol.io/threejs/mcp"
+# 서비스 연결: 모든 선생님이 쓸 수 있는 공개 원격 MCP. 등록만 하고 로그인은 처음 쓸 때 각 서비스에서 직접 한다.
+# 캔바·패들렛은 분필 커넥터 팩(bunpil-connect)이 이미 연결하고, 브라우저 자동화(Playwright)는 teacher 묶음에 있다.
+# Gmail·구글 캘린더·드라이브·문서·시트·슬라이드는 공용 주소가 없어 Claude·ChatGPT 앱의 커넥터에서 Google로 로그인한다(아래 안내).
+CONNECT_MCPS="github|코드 저장소 · GitHub|https://api.githubcopilot.com/mcp/
+vercel|웹 배포·관리 · Vercel|https://mcp.vercel.com
+supabase|데이터베이스 · Supabase|https://mcp.supabase.com/mcp
+playmcp|카카오 PlayMCP|https://playmcp.kakao.com/mcp"
 NODE_DIST="${BUNPIL_NODE_DIST:-https://nodejs.org/dist/latest-v24.x}"
 PPTX_COMMIT="ae3d919005100472805bf39ddab234bd1cf72577"   # ZZombie04/pptx_maker (스튜디오 엔진과 같은 커밋)
 STUDIO_ROOT="${NALSSAM_PACK_ROOT:-$HOME/.local/share/nalssam-pack}"   # 스튜디오 설치 기록 폴더. 예전 날쌤팩과 같은 자리라 이미 설치한 분의 환경이 이어진다
@@ -90,6 +96,7 @@ case "${BUNPIL_ONLY:-}" in claude) want_codex=0 ;; codex) want_claude=0 ;; esac
 [ "${BUNPIL_RECS:-1}" = 0 ] && recs=0
 [ "${BUNPIL_HWPX:-1}" = 0 ] && skip_hwpx=1
 [ "${BUNPIL_UNINSTALL:-0}" = 1 ] && uninstall=1
+connect="${BUNPIL_CONNECT:-}"   # 1=서비스 연결 · 0=건너뛰기 · 비우면 터미널에서는 묻고, 채팅창(AI)에서는 연결한다
 [ "${BUNPIL_NALSSAM:-0}" = 1 ] && legacy_studio=1   # 예전 이름(날쌤팩) 호환
 
 usage() {
@@ -99,6 +106,7 @@ usage() {
   --claude | --codex                  한쪽에만 설치
   --install-claude | --install-codex  Claude Code / Codex CLI까지 설치
   --with-tools                        Node.js·uv도 설치
+  --connect | --no-connect            GitHub·Vercel·Supabase·카카오 PlayMCP 자동 연결 켜기·끄기(로그인은 처음 쓸 때)
   --bunpil-only  --no-hwpx  --ask  --uninstall
 묶음: teacher 한글·문서·자동화 / creator 웹·디자인·영상 / dev 개발자용 / studio 영상·모션·분석 도구(수 GB, 10~30분)
       full 날쌤 Claude 앱의 플러그인·커넥터 전부(업무·디자인·금융·개발 등 50여 종, 계정이 필요한 것 포함)
@@ -115,6 +123,8 @@ while [ $# -gt 0 ]; do
     --bunpil-only) recs=0 ;;
     --no-hwpx) skip_hwpx=1 ;;
     --uninstall) uninstall=1 ;;
+    --connect) connect=1 ;;
+    --no-connect) connect=0 ;;
     --nalssam) legacy_studio=1 ;;
     --profile) shift; profiles="${1:-teacher}" ;;
     --profile=*) profiles="${1#--profile=}" ;;
@@ -304,18 +314,42 @@ if [ "$want_claude" = 1 ] && [ "$install_claude" = 1 ] && ! has claude; then
   say ""
 fi
 if [ "$with_tools" = 1 ]; then
-  say "${B}준비 도구${N} (Node.js·uv — 문서·자동화 도구에 필요)"
-  if has node && has npx; then ok "Node.js $(node --version 2>/dev/null) 있음"
+  say "${B}준비 도구${N} (Node.js·uv·Python·Git — 없으면 설치하고, 있으면 최신으로 갱신)"
+  # Node.js — 없으면 설치, 분필팩이 설치한 것(~/.bunpil/node)은 최신 LTS가 나오면 바꿔 끼운다
+  mkdir -p "$BUNPIL_HOME" 2>/dev/null
+  node_latest=$(download "$NODE_DIST/SHASUMS256.txt" "$BUNPIL_HOME/.node-sums.$$" 2>/dev/null && grep -oE 'node-v[0-9.]+-' "$BUNPIL_HOME/.node-sums.$$" | head -1 | sed 's/^node-//; s/-$//'); rm -f "$BUNPIL_HOME/.node-sums.$$"
+  if has node && has npx; then
+    node_now=$(node --version 2>/dev/null)
+    if [ -x "$BUNPIL_HOME/node/bin/node" ] && [ -n "$node_latest" ] && [ "$node_now" != "$node_latest" ]; then
+      if install_node_local; then ok "Node.js $node_now → $(node --version 2>/dev/null) 갱신"; else warn "Node.js 갱신 실패(지금 버전 $node_now 유지)"; fi
+    elif has brew && brew list node >/dev/null 2>&1 && brew upgrade node >/dev/null 2>&1; then ok "Node.js $(node --version 2>/dev/null) (brew 최신)"
+    else ok "Node.js $node_now 있음"; fi
   elif has brew && brew install node >/dev/null 2>&1 && has node; then ok "Node.js 설치(brew)"
   elif install_node_local; then ok "Node.js $(node --version 2>/dev/null) 설치 ($BUNPIL_HOME/node · 관리자 권한 없이)"
   else warn "Node.js를 설치하지 못했습니다 — https://nodejs.org 에서 LTS를 설치한 뒤 다시 실행하세요"; fi
-  if has uv && has uvx; then ok "uv 있음"
+  # uv — 없으면 설치, 있으면 최신으로
+  if has uv && has uvx; then
+    if uv self update >/dev/null 2>&1; then ok "uv $(uv --version 2>/dev/null | awk '{print $2}') (최신)"
+    elif has brew && brew list uv >/dev/null 2>&1 && brew upgrade uv >/dev/null 2>&1; then ok "uv (brew 최신)"
+    else ok "uv 있음"; fi
   elif has brew && brew install uv >/dev/null 2>&1 && has uv; then ok "uv 설치(brew)"
   elif run_remote https://astral.sh/uv/install.sh sh >/dev/null 2>&1; then
     PATH="$HOME/.local/bin:$PATH"; export PATH
     if has uv; then ok "uv 설치(공식 설치 프로그램)"; persist_path "$HOME/.local/bin"; else warn "uv를 설치했지만 찾지 못했습니다"; fi
   else warn "uv를 설치하지 못했습니다 — https://docs.astral.sh/uv 를 참고하세요"; fi
-  if git_ok; then ok "Git 있음"
+  # Python — uv가 최신 Python을 내려받아 관리한다(관리자 권한 없음). 이미 있으면 같은 줄기의 최신 패치로 갱신
+  if has uv; then
+    uv python install >/dev/null 2>&1; uv python upgrade >/dev/null 2>&1
+    py_bin=$(uv python find 2>/dev/null)
+    if [ -n "$py_bin" ]; then ok "Python $("$py_bin" --version 2>/dev/null | awk '{print $2}') (uv 관리 · 최신)"
+    elif has python3; then ok "Python $(python3 --version 2>/dev/null | awk '{print $2}') 있음"
+    else warn "Python을 설치하지 못했습니다 — uv python install 을 직접 실행해 보세요"; fi
+  elif has python3; then ok "Python $(python3 --version 2>/dev/null | awk '{print $2}') 있음"
+  else warn "Python이 없습니다 — uv를 먼저 준비한 뒤 같은 명령을 다시 실행하세요"; fi
+  # Git — 없으면 설치, brew로 설치한 것은 최신으로
+  if git_ok; then
+    if has brew && brew list git >/dev/null 2>&1 && brew upgrade git >/dev/null 2>&1; then ok "Git $(git --version 2>/dev/null | awk '{print $3}') (brew 최신)"
+    else ok "Git 있음"; fi
   elif has brew && brew install git >/dev/null 2>&1 && git_ok; then ok "Git 설치(brew)"
   elif [ "$(uname -s)" = Darwin ]; then
     xcode-select --install >/dev/null 2>&1
@@ -476,6 +510,16 @@ full_mcps() {  # full_mcps <claude|codex> — FULL_MCPS 목록을 원격 MCP로 
   done < "$BUNPIL_HOME/.full-mcps.$$"
   rm -f "$BUNPIL_HOME/.full-mcps.$$"
 }
+connect_services() {  # connect_services <claude|codex> — CONNECT_MCPS를 원격 MCP로 등록(로그인은 처음 쓸 때)
+  [ "$connect" = 1 ] || return 0
+  say "  ${D}[서비스 연결] 등록만 합니다. 로그인은 처음 쓸 때 브라우저 창에서 직접 합니다${N}"
+  printf '%s\n' "$CONNECT_MCPS" > "$BUNPIL_HOME/.connect-mcps.$$"
+  while IFS='|' read -r cm_name cm_label cm_url; do
+    [ -n "$cm_name" ] && [ -n "$cm_url" ] || continue
+    if [ "$1" = codex ]; then x_mcp_url "$cm_name" "$cm_label(MCP)" "$cm_url"; else mcp_http "$1" "$cm_name" "$cm_label(MCP)" "$cm_url"; fi
+  done < "$BUNPIL_HOME/.connect-mcps.$$"
+  rm -f "$BUNPIL_HOME/.connect-mcps.$$"
+}
 skills_add() { # skills_add <저장소> <claude-code|codex> <표시이름>
   if in_studio "$1"; then skip "$3 — $STUDIO_SKIP"; return; fi
   if [ "$HAS_NPX" = 0 ]; then skip "$3 — Node.js가 없어 건너뜀"; return; fi
@@ -504,19 +548,7 @@ mcp_http() {   # mcp_http <claude|codex> <이름> <표시이름> <주소>  — �
     if codex mcp add "$name" --url "$url" >/dev/null 2>&1; then ok "$label"; else fail "$label — MCP 등록 실패"; fi
   fi
 }
-perplexity_mcp() {  # 유료 API 키가 있을 때만 연결한다
-  label="최신 뉴스·문서 검색 · Perplexity(MCP)"
-  if [ -z "${PERPLEXITY_API_KEY:-}" ]; then skip "$label — 유료 API 키가 있어야 해서 건너뜀 (아래 '다음 단계' 참고)"; PPLX_SKIPPED=1; return; fi
-  if [ "$HAS_NPX" = 0 ]; then skip "$label — Node.js가 없어 건너뜀"; return; fi
-  if [ "$1" = claude ]; then
-    if claude mcp get perplexity >/dev/null 2>&1; then ok "$label — 이미 연결됨"; return; fi
-    if claude mcp add -s user perplexity -e "PERPLEXITY_API_KEY=$PERPLEXITY_API_KEY" -- npx -y "$PERPLEXITY_MCP" >/dev/null 2>&1; then ok "$label"; else fail "$label — MCP 등록 실패"; fi
-  else
-    if codex mcp get perplexity >/dev/null 2>&1; then ok "$label — 이미 연결됨"; return; fi
-    if codex mcp add perplexity --env "PERPLEXITY_API_KEY=$PERPLEXITY_API_KEY" -- npx -y "$PERPLEXITY_MCP" >/dev/null 2>&1; then ok "$label"; else fail "$label — MCP 등록 실패"; fi
-  fi
-}
-PPLX_SKIPPED=0; GLIF_ON=0
+GLIF_ON=0
 MD_WARM=0
 warm_markitdown() {  # 첫 실행 때 내려받는 시간(30초 안팎) 때문에 MCP 연결이 시간 초과되지 않도록 미리 받아 둔다
   [ "$MD_WARM" = 1 ] && return 0; MD_WARM=1
@@ -659,7 +691,6 @@ recs_claude() {
       mcp_add claude playwright "브라우저 자동화 RPA(MCP) · microsoft/playwright" npx -y "$PLAYWRIGHT_MCP"
     else skip "kordoc MCP·브라우저 자동화 — Node.js가 없어 건너뜀"; fi
     mcp_http claude firecrawl "웹사이트 내용 수집 · Firecrawl(MCP, 키 없이)" "$FIRECRAWL_URL"
-    perplexity_mcp claude
     if [ "$HAS_UVX" = 1 ]; then mcp_add claude markitdown "파일 → 텍스트 변환(MCP) · microsoft/markitdown" uvx markitdown-mcp; warm_markitdown
     else skip "파일 → 텍스트 변환(markitdown) — uv가 없어 건너뜀"; fi
     c_plugin revfactory/harness harness@harness-marketplace "하네스 팩토리 · revfactory/harness"
@@ -713,7 +744,6 @@ recs_codex() {
       mcp_add codex playwright "브라우저 자동화 RPA(MCP) · microsoft/playwright" npx -y "$PLAYWRIGHT_MCP"
     else skip "kordoc·브라우저 자동화 — Node.js가 없어 건너뜀"; fi
     mcp_http codex firecrawl "웹사이트 내용 수집 · Firecrawl(MCP, 키 없이)" "$FIRECRAWL_URL"
-    perplexity_mcp codex
     if [ "$HAS_UVX" = 1 ]; then mcp_add codex markitdown "파일 → 텍스트 변환(MCP) · microsoft/markitdown" uvx markitdown-mcp; warm_markitdown
     else skip "파일 → 텍스트 변환(markitdown) — uv가 없어 건너뜀"; fi
     skills_add revfactory/harness codex "하네스 팩토리 · revfactory/harness"
@@ -755,6 +785,19 @@ recs_codex() {
   fi
 }
 
+# ── 서비스 연결 여부 ─────────────────────────────────────────
+if [ -z "$connect" ]; then
+  connect=1   # 채팅창(AI)에서 실행하면 물을 수 없으니 연결한다(등록만 하고, 로그인은 처음 쓸 때 직접)
+  if [ -t 1 ] && [ -r /dev/tty ] && { [ "$HAS_CLAUDE" = 1 ] || [ "$HAS_CODEX" = 1 ]; }; then
+    say "${B}서비스를 자동으로 연결할까요?${N} GitHub·Vercel·Supabase·카카오 PlayMCP를 등록합니다."
+    say "  (캔바·패들렛은 분필 커넥터 팩이, 브라우저 자동화는 추천 묶음이 연결합니다. 로그인은 처음 쓸 때 브라우저 창에서 직접 합니다.)"
+    printf '연결할까요? [Y/n] '
+    c_ans=""; read -r c_ans </dev/tty || c_ans=""
+    case "$c_ans" in n|N|no|NO|아니*|ㄴ) connect=0 ;; esac
+    say ""
+  fi
+fi
+
 # ── 실행 ─────────────────────────────────────────────────────
 [ "$recs" = 1 ] && say "추천 묶음: $profiles" || say "추천 묶음: 설치 안 함"
 say ""
@@ -764,12 +807,18 @@ say ""
 if [ "$studio" = 1 ]; then studio_pack; say ""; fi
 if [ "$HAS_CLAUDE" = 1 ]; then
   say "${B}[Claude Code]${N} $(claude --version 2>/dev/null | head -1)"
-  if bunpil_claude && [ "$recs" = 1 ]; then recs_claude; fi
+  if bunpil_claude; then
+    [ "$recs" = 1 ] && recs_claude
+    connect_services claude
+  fi
   say ""
 fi
 if [ "$HAS_CODEX" = 1 ]; then
   say "${B}[Codex]${N} $(codex --version 2>/dev/null | head -1)"
-  if bunpil_codex && [ "$recs" = 1 ]; then recs_codex; fi
+  if bunpil_codex; then
+    [ "$recs" = 1 ] && recs_codex
+    connect_services codex
+  fi
   say ""
 fi
 if [ "$recs" = 1 ] && in_profile teacher; then
@@ -793,7 +842,8 @@ if [ "$HAS_CLAUDE" = 1 ]; then
   say "   1. ${B}새 대화${N}를 시작하세요. 방금 설치한 플러그인은 새 대화부터 보입니다"
   say "   2. 작업 폴더(예: 분필작업)를 만들어 Code 탭에서 [Local]로 열고 \"설정 시작해줘\""
   say "      터미널이면:  mkdir -p ~/분필작업 && cd ~/분필작업 && claude"
-  say "   3. 노션·패들렛·캔바 연결: Code 탭 입력창 옆 [+] → [Connectors]에서 로그인 (터미널은 대화창에서  /mcp)"
+  say "   3. 서비스 로그인(캔바·패들렛·GitHub·Vercel·Supabase·카카오 PlayMCP): Code 탭 입력창 옆 [+] → [Connectors]에서 로그인 (터미널은 대화창에서  /mcp)"
+  say "      Gmail·구글 캘린더·드라이브·문서·시트·슬라이드: claude.ai 설정 → 커넥터에서 Google로 로그인하면 Code 탭에도 나타납니다"
   [ "$GLIF_ON" = 1 ] && say "      Glif(이미지·영상 AI)도 같은 곳에서 glif → 로그인"
   say "   4. 크롬 연결(선택): 크롬 웹스토어에서 'Claude' 확장 설치. Claude Code에서 쓰려면 터미널에서  claude --chrome"
   say "      늘 켜 두려면 대화창에서  /chrome  → Enabled by default  (유료 요금제 필요, WSL은 지원 안 함)"
@@ -804,12 +854,9 @@ if [ "$HAS_CODEX" = 1 ]; then
   say "   2. 작업 폴더(예: 분필작업)를 만들어 Codex에서 폴더로 열고 \"설정 시작해줘\""
   say "      터미널이면:  mkdir -p ~/분필작업 && cd ~/분필작업 && codex   (처음이면 'Sign in with ChatGPT')"
   say "   3. 분필 가드(훅)를 신뢰하라는 안내가 나오면 허용하세요. 안 보이면 터미널에서 codex 를 열고  /hooks"
-  say "   4. 노션 연결(터미널):  codex mcp login notion"
+  say "   4. 서비스 로그인(터미널):  codex mcp login canva  (padlet · playmcp · supabase · vercel 도 같은 방식, GitHub은 아래 안내)"
+  say "      Gmail·구글 캘린더·드라이브·문서·시트·슬라이드: ChatGPT 앱 설정 → 앱(커넥터)에서 Google로 로그인"
   [ "$GLIF_ON" = 1 ] && say "      Glif(이미지·영상 AI) 로그인:  codex mcp login glif"
-fi
-if [ "$PPLX_SKIPPED" = 1 ]; then
-  say "  Perplexity(최신 검색)는 유료 API 키가 필요합니다. console.perplexity.ai 에서 키를 받은 뒤, 키는 채팅에 붙여넣지 말고"
-  say "   터미널에서 같은 명령의  | sh  부분을  | PERPLEXITY_API_KEY=받은키 sh  로 바꿔 다시 실행하세요."
 fi
 if [ "$recs" = 1 ] && { [ "$HAS_NPX" = 0 ] || [ "$HAS_UVX" = 0 ]; }; then
   if [ "$with_tools" = 1 ]; then say "  Node.js·uv를 준비하지 못해 일부 도구를 건너뛰었습니다. 인터넷 연결을 확인하고 같은 명령을 다시 실행하세요."

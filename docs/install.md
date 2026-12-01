@@ -40,7 +40,7 @@ Windows용 명령은 PowerShell, 명령 프롬프트, Git Bash 어디서 실행�
    - Claude가 실행하지 못했다고 하거나 아무것도 실행되지 않으면 입력창 옆 권한 선택이 **Auto**인지 확인합니다. **Manual**로 바꾸고 같은 문장을 다시 붙여넣은 뒤 허락 창에서 **허용**합니다.
    - Claude가 **분필팩 설치 완료**라고 알려 주면 끝입니다. 빨간 줄이 있거나 10분이 넘도록 끝나지 않으면 같은 문장을 다시 붙여넣습니다. 이미 설치된 것은 건너뛰고 빠진 것만 채웁니다.
 5. **새 대화에서 설정 마법사** — 방금 설치한 플러그인은 새 대화부터 보입니다. Code 탭에서 새 대화를 시작하고(같은 폴더, Local) `설정 시작해줘`라고 입력합니다. 10가지 질문에 답하면 내 맞춤 지침(`CLAUDE.md`)이 작업 폴더에 생깁니다. 새 대화에서도 분필팩이 보이지 않으면 앱을 완전히 종료했다가 다시 엽니다.
-6. **점검과 연결** — `분필 점검해줘`로 설치 상태를 확인합니다. `가드 시험: 연락처 010-0000-0000`을 보내 경고가 뜨면 개인정보 가드가 작동하는 것입니다. 노션·패들렛·캔바는 입력창 옆 **+** 버튼 → **Connectors(커넥터)**에서 서비스를 골라 로그인합니다(목록에서 찾기 어려우면 왼쪽 **사용자 지정**의 커넥터도 확인). 필요 없는 플러그인은 **+** → **Plugins** → **Manage plugins**에서 끌 수 있습니다.
+6. **점검과 연결** — `분필 점검해줘`로 설치 상태를 확인합니다. `가드 시험: 연락처 010-0000-0000`을 보내 경고가 뜨면 개인정보 가드가 작동하는 것입니다. 캔바·패들렛·GitHub·구글 등는 입력창 옆 **+** 버튼 → **Connectors(커넥터)**에서 서비스를 골라 로그인합니다(목록에서 찾기 어려우면 왼쪽 **사용자 지정**의 커넥터도 확인). 필요 없는 플러그인은 **+** → **Plugins** → **Manage plugins**에서 끌 수 있습니다.
 
 ## B. ChatGPT 앱의 Codex (기본)
 
@@ -49,7 +49,7 @@ Windows용 명령은 PowerShell, 명령 프롬프트, Git Bash 어디서 실행�
 3. **작업 폴더 만들고 Codex에서 열기** — 문서 폴더 안에 `분필작업` 폴더를 만들고, Codex 화면의 **폴더 열기**(프로젝트 추가)로 엽니다. 권한은 **승인 요청(Ask for approval)**을 권장합니다. 명령을 실행하기 전에 물어봅니다.
 4. **설치 문장을 붙여넣고 Enter** — 위 "붙여넣을 문장"의 Codex 줄을 입력창에 붙여넣습니다. Codex가 **승인**을 요청하면 내용이 위 명령과 같은지 확인하고 승인합니다. 순서는 Codex 명령(없을 때만, OpenAI 공식 설치 프로그램) → Node.js·uv·Git(없을 때만) → 분필팩 5종 → 추천 teacher 묶음입니다. Git 허용 창과 실패했을 때의 대처는 A의 4번과 같고, 인터넷 접근이나 폴더 쓰기를 막아서 실패했다면 승인 요청에 허용했는지 확인합니다. Windows용 Codex에서는 한글 편집 엔진(hwpx-plugin)을 건너뛰고 한글 양식 보고서(hwpx_new)·kordoc이 대신 한글 문서를 맡습니다.
 5. **새 대화에서 개인정보 가드 켜고 설정 마법사** — 방금 설치한 플러그인은 새 대화부터 쓰이고, 앱을 한 번 껐다 켜면 가장 확실합니다. 앱과 터미널은 같은 설정 파일을 씁니다. Codex는 플러그인의 자동 점검(훅)을 처음에 믿지 않으므로, 훅을 신뢰할지 묻는 안내가 나오면 **분필 가드**를 확인하고 **신뢰(trust)**를 고릅니다. 안내가 보이지 않으면 터미널에서 `codex`를 열고 `/hooks`로 확인합니다. 분필팩을 업데이트한 뒤에는 한 번 더 신뢰해야 합니다. 그다음 `설정 시작해줘`를 입력하면 10가지 질문으로 내 맞춤 지침(`AGENTS.md`)을 만들어 줍니다.
-6. **연결과 점검** — `분필 점검해줘`로 설치 상태를 확인합니다. 노션·패들렛·캔바 연결 위치는 앱 버전에 따라 달라서, 채팅창에 "노션 연결하는 방법 알려줘"라고 물으면 지금 화면에 맞춰 안내합니다. 터미널을 쓴다면 `codex mcp login notion`(`padlet`, `canva`도 같은 방법)을 실행하고 브라우저에서 로그인합니다.
+6. **연결과 점검** — `분필 점검해줘`로 설치 상태를 확인합니다. 캔바·패들렛·GitHub·구글 등 연결 위치는 앱 버전에 따라 달라서, 채팅창에 "서비스 자동 연결해줘"라고 물으면 지금 화면에 맞춰 안내합니다. 터미널을 쓴다면 `codex mcp login canva`(`padlet`, `canva`도 같은 방법)을 실행하고 브라우저에서 로그인합니다.
 
 ## 다른 방법
 
@@ -81,7 +81,7 @@ Chat·Cowork만 쓰거나 학교 PC에서 명령 실행이 막혀 있을 때의 
    - Codex는 마지막의 `claude`를 `codex`로 바꾸고 **Sign in with ChatGPT**로 로그인합니다.
 
    처음이면 Claude는 로그인 방법에서 Claude 구독 계정을 고르고 브라우저에서 로그인합니다.
-3. **설정 마법사와 점검** — 대화창에 `설정 시작해줘`, 이어서 `분필 점검해줘`. Claude는 `/mcp`에서 노션·패들렛·캔바에 로그인하고, Codex는 `/hooks`에서 분필 가드를 **신뢰(trust)**한 뒤 새 터미널에서 `codex mcp login notion`(`padlet`, `canva`도 같은 방법)을 실행합니다.
+3. **설정 마법사와 점검** — 대화창에 `설정 시작해줘`, 이어서 `분필 점검해줘`. Claude는 `/mcp`에서 캔바·패들렛·GitHub·구글 등에 로그인하고, Codex는 `/hooks`에서 분필 가드를 **신뢰(trust)**한 뒤 새 터미널에서 `codex mcp login canva`(`padlet`, `canva`도 같은 방법)을 실행합니다.
 
 ### E. 더블클릭 설치 (zip)
 
@@ -148,7 +148,7 @@ curl -fsSL https://nalssam-bunpil.vercel.app/claude.sh | sh -s -- --profile teac
 ## 설치하면 바뀌는 것
 
 - 홈 폴더의 `.bunpil` 폴더: 분필팩(`bunpil-pack`), 관리자 권한 없이 설치한 Node.js(`node`), PATH 설정(`env`, macOS·Linux)
-- Claude Code·Codex 설정: 분필팩·추천 플러그인, MCP 연결(kordoc, playwright, markitdown, hwpx_new, pptx_maker, firecrawl, 키가 있으면 perplexity, creator 묶음이면 glif). Claude 앱의 Code 탭과 ChatGPT 앱의 Codex는 터미널의 Claude Code·Codex CLI와 같은 설정 파일을 씁니다.
+- Claude Code·Codex 설정: 분필팩·추천 플러그인, MCP 연결(kordoc, playwright, markitdown, hwpx_new, pptx_maker, firecrawl, creator 묶음이면 glif). Claude 앱의 Code 탭과 ChatGPT 앱의 Codex는 터미널의 Claude Code·Codex CLI와 같은 설정 파일을 씁니다.
 - 없을 때만: Claude Code·Codex CLI·Node.js·uv(Git은 Windows·macOS만 자동 안내, Linux·WSL은 직접 설치), PATH 추가(macOS·Linux는 `~/.bunpil/env`와 셸 설정 파일의 `# bunpil-path` 한 줄, Windows는 사용자 PATH)
 - Windows에서 Codex를 npm으로 설치한 경우에만: 현재 사용자 PowerShell 실행 정책을 RemoteSigned로(`$env:BUNPIL_KEEP_POLICY="1"`이면 바꾸지 않음)
 - studio 묶음을 고른 경우에만: `~/.local/share/nalssam-pack`(설치 기록·소스·캐시), `~/.agents/skills`, Claude Code가 있으면 `~/.claude/skills`와 네이티브 플러그인, Codex 설정의 MCP 연결, 셸 설정 파일(`.bashrc`·`.zshrc`·`.profile`)의 `# 날쌤팩` 표시가 붙은 한 줄(이 줄은 PATH 앞쪽에 studio의 python·node를 두므로, 새 터미널에서 `python3`·`node`가 studio 것으로 잡힐 수 있습니다. 내 파이썬 스크립트가 패키지를 못 찾으면 이 한 줄을 지우거나 가상환경을 쓰세요)

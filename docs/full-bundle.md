@@ -91,7 +91,7 @@
 | windsor-ai | Windsor.ai 광고·SNS 성과 데이터 | `https://mcp.windsor.ai/` | |
 | threejs-viewer | Three.js 3D 장면 보기 | `https://example-server.modelcontextprotocol.io/threejs/mcp` | MCP 공식 예제(데모) 서버, 로그인 없음 |
 
-Linear는 design·engineering 플러그인에, Zoom·Miro·Figma·Canva·Airtable·monday.com·Zapier·Coursera는 각 플러그인에 연결이 들어 있어 따로 등록하지 않는다. Notion·Padlet·Canva는 분필팩 커넥터 팩에도 있다.
+Linear는 design·engineering 플러그인에, Zoom·Miro·Figma·Canva·Airtable·monday.com·Zapier·Coursera는 각 플러그인에 연결이 들어 있어 따로 등록하지 않는다. Padlet·Canva는 분필팩 커넥터 팩에도 있다.
 
 ## 5. Claude 앱에서만 켜는 커넥터
 
@@ -103,9 +103,8 @@ Linear는 design·engineering 플러그인에, Zoom·Miro·Figma·Canva·Airtabl
 | Microsoft 365 | Claude 앱 전용 서버이고, 기관(테넌트)이 따로 허용해야 한다 |
 | Expedia | 공개 문서가 없어 Claude 앱 밖에서 쓰는 방법을 확인하지 못했다 |
 | Coursera | 강좌 검색은 learn-with-coursera 플러그인이 맡는다. Coursera MCP는 Claude 앱 밖의 로그인을 받지 않는다 |
-| Notion | 분필팩 커넥터 팩(bunpil-connect)에 이미 들어 있다 |
 
 ## 겹치는 것
 
-- Canva·Notion·Padlet은 분필팩 커넥터 팩(bunpil-connect)에도 연결이 들어 있다. Claude Code는 플러그인마다 연결을 따로 두므로 둘 다 있어도 충돌하지 않는다.
+- Canva·Padlet은 분필팩 커넥터 팩(bunpil-connect)에도 연결이 들어 있다. Claude Code는 플러그인마다 연결을 따로 두므로 둘 다 있어도 충돌하지 않는다.
 - 여러 업무 플러그인이 Slack·Notion·Asana·Atlassian 같은 연결을 함께 가지고 있다. 쓰지 않는 서비스는 로그인하지 않으면 그대로 비활성 상태로 남는다.

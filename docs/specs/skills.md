@@ -150,6 +150,6 @@
 ## bunpil-connect
 
 ### connect — 커넥터 연결 도우미
-- 트리거: "노션 연결", "패들렛 연결", "캔바 연결", "MCP", "커넥터".
-- 절차: 지금 환경 판별 → 표면별 연결 방법(Claude Code `/mcp`, Chat·Cowork Customize→Connectors, Codex `codex mcp login <name>`) → 연결 확인 질문 1개 → 교사용 활용 예시 3개(노션 수업일지, 패들렛 게시물 정리, 캔바 디자인).
+- 트리거: "서비스 연결", "자동 연결", "패들렛 연결", "캔바 연결", "구글 로그인", "MCP", "커넥터".
+- 절차: 지금 환경 판별 → 표면별 연결 방법(Claude Code `/mcp`, Chat·Cowork Customize→Connectors, Codex `codex mcp login <name>`) → 연결 확인 질문 1개 → 교사용 활용 예시 3개씩(패들렛 게시물 정리, 캔바 디자인, 구글 일정·문서). 승인하면 GitHub·Vercel·Supabase·PlayMCP를 등록.
 - 주의: 학생 개인정보가 담긴 페이지·보드는 연결 범위에서 제외 권장, 로그인 정보 입력 대행 금지.
