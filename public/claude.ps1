@@ -712,6 +712,24 @@ try {
     $st.mdWarm = $true
     if ($st.hasUvx) { Run 'uvx' @('markitdown-mcp', '--help') | Out-Null }
   }
+  # creator 묶음: 영상 받기·자막 yt-dlp(uv 도구, 늘 최신)와 영상·음성 변환 ffmpeg
+  function MediaTools {
+    if (Has 'uv') {
+      $have = ((Capture 'uv' @('tool', 'list')) -match '(?m)^yt-dlp ')
+      if ($have) {
+        if (Run 'uv' @('tool', 'upgrade', 'yt-dlp')) { Ok ('영상·자막 받기 yt-dlp ' + (FirstLine 'yt-dlp' @('--version')) + ' (최신)') } else { Ok '영상·자막 받기 yt-dlp 있음' }
+      } elseif (Run 'uv' @('tool', 'install', 'yt-dlp')) {
+        if ($isWin) { AddPath (Join-Path $HOME '.local\bin') $true } else { AddPath (Join-Path $HOME '.local/bin') $false }
+        Ok ('영상·자막 받기 yt-dlp ' + (FirstLine 'yt-dlp' @('--version')) + ' 설치 (uv)')
+      } else { Fail '영상·자막 받기 yt-dlp — 설치 실패 (uv tool install yt-dlp)' }
+    } elseif (Has 'yt-dlp') { Ok '영상·자막 받기 yt-dlp 있음' }
+    else { Skip '영상·자막 받기 yt-dlp — uv가 없어 건너뜀 ($env:BUNPIL_WITH_TOOLS="1"; 를 붙여 다시 실행)' }
+    if (Has 'ffmpeg') {
+      if ($isWin -and (WingetUpgrade 'Gyan.FFmpeg')) { RefreshPath; Ok '영상·음성 변환 ffmpeg (winget 최신)' } else { Ok '영상·음성 변환 ffmpeg 있음' }
+    } elseif ($isWin -and (WingetInstall 'Gyan.FFmpeg')) { RefreshPath; if (Has 'ffmpeg') { Ok '영상·음성 변환 ffmpeg 설치 (winget)' } else { Ok '영상·음성 변환 ffmpeg 설치 (winget) — 새 창에서 잡힙니다' } }
+    else { Warn '영상·음성 변환 ffmpeg가 없습니다 — Windows는 winget install --id Gyan.FFmpeg -e, macOS는 brew install ffmpeg 로 설치하세요' }
+    Write-Host '  영상은 저작권을 지켜 수업 목적 범위에서만 씁니다. 다른 사람의 영상을 다시 올리지 않습니다.' -ForegroundColor DarkGray
+  }
   function HwpxNew {
     if ($st.hwpxDone) { return }
     $st.hwpxDone = $true
@@ -960,6 +978,11 @@ try {
     Head '[공통]'
     HwpxNew
     PptxMaker
+    Say ''
+  }
+  if ($recs -and (InProfile 'creator')) {
+    Head '[영상 도구]'
+    MediaTools
     Say ''
   }
 

@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "bunpil-connect",
   "displayName": "분필 커넥터 팩",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "캔바·패들렛 원격 MCP 커넥터를 등록하고, GitHub·Vercel·Supabase·카카오 PlayMCP·Google(Gmail·캘린더·드라이브·문서·시트·슬라이드)·Playwright·크롬 연결을 자동 연결할지 물어 안내하며 하네스별 로그인 방법을 알려 줍니다.",
   "author": {
     "name": "nalssam(날쌤) · 몽당분필",
