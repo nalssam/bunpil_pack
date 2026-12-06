@@ -576,6 +576,23 @@ hwpx_new() {   # 한 번만 설치하고 Claude Code·Codex에 MCP 연결
   else fail "한글 양식 보고서(hwpx_new) — 설치 실패 (pip install $zsrc)"; fi
 }
 
+media_tools() { # creator 묶음: 영상 받기·자막 yt-dlp(uv 도구, 늘 최신)와 영상·음성 변환 ffmpeg
+  if has uv; then
+    if uv tool list 2>/dev/null | grep -q '^yt-dlp '; then
+      if uv tool upgrade yt-dlp >/dev/null 2>&1; then ok "영상·자막 받기 yt-dlp $(yt-dlp --version 2>/dev/null) (최신)"; else ok "영상·자막 받기 yt-dlp 있음"; fi
+    elif uv tool install yt-dlp >/dev/null 2>&1; then
+      PATH="$HOME/.local/bin:$PATH"; export PATH; persist_path "$HOME/.local/bin"
+      ok "영상·자막 받기 yt-dlp $(yt-dlp --version 2>/dev/null) 설치 (uv)"
+    else fail "영상·자막 받기 yt-dlp — 설치 실패 (uv tool install yt-dlp)"; fi
+  elif has yt-dlp; then ok "영상·자막 받기 yt-dlp 있음"
+  else skip "영상·자막 받기 yt-dlp — uv가 없어 건너뜀 (--with-tools 로 다시 실행)"; fi
+  if has ffmpeg; then
+    if has brew && brew list ffmpeg >/dev/null 2>&1 && brew upgrade ffmpeg >/dev/null 2>&1; then ok "영상·음성 변환 ffmpeg (brew 최신)"; else ok "영상·음성 변환 ffmpeg 있음"; fi
+  elif has brew && brew install ffmpeg >/dev/null 2>&1 && has ffmpeg; then ok "영상·음성 변환 ffmpeg 설치(brew)"
+  else warn "영상·음성 변환 ffmpeg가 없습니다 — macOS는 brew install ffmpeg, Linux·WSL은 sudo apt install ffmpeg 로 설치하세요"; fi
+  say "  ${D}영상은 저작권을 지켜 수업 목적 범위에서만 씁니다. 다른 사람의 영상을 다시 올리지 않습니다.${N}"
+}
+
 PPTX_DONE=0
 pptx_maker() { # 한국어 발표 자료 엔진: 고정 커밋으로 설치하고 Claude Code·Codex에 MCP·스킬 연결
   [ "$PPTX_DONE" = 1 ] && return; PPTX_DONE=1
@@ -826,6 +843,11 @@ if [ "$recs" = 1 ] && in_profile teacher; then
   say "${B}[공통]${N}"
   hwpx_new
   pptx_maker
+  say ""
+fi
+if [ "$recs" = 1 ] && in_profile creator; then
+  say "${B}[영상 도구]${N}"
+  media_tools
   say ""
 fi
 if [ "$studio" = 1 ] && [ "$HAS_CLAUDE" = 1 ] && [ -f "$STUDIO_ROOT/state.json" ]; then
