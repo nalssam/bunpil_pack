@@ -1,6 +1,6 @@
 {
   "name": "nalssam's 분필팩",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "date": "2026-12-06",
   "site": "https://nalssam-bunpil.vercel.app",
   "repo": "nalssam/bunpil_pack",
@@ -15,27 +15,27 @@
   "files": {
     "VERSION": {
       "bytes": 7,
-      "sha256": "f4d439e0b523208a09d13862c16820cc3028fd94417310ce1d53a31d14d6a2c4"
+      "sha256": "22b338099aa2f173dda116a3985f56aa3e61f8e35c3b2e7e1771bd2d33e7fad9"
     },
     "app/bunpil-builder.zip": {
-      "bytes": 28010,
-      "sha256": "dbc2b3c542a42ae58566614025d9a773447d5c20118bad82d77389b9e2aa24ea"
+      "bytes": 28012,
+      "sha256": "bcaa0d827f34c6c264dc854b1213012187e0ff0b46cb2e5f24cf514da71c08cf"
     },
     "app/bunpil-class.zip": {
-      "bytes": 149433,
-      "sha256": "529f35613c927876074c4417327e441f21c4136a03363622369013e205fa891a"
+      "bytes": 149435,
+      "sha256": "f367e9c7ac334e184b1003b1b64bb3ff2cb73053789add17a4d693b96e0483ef"
     },
     "app/bunpil-connect.zip": {
-      "bytes": 9722,
-      "sha256": "ae9bc7c99b062e66c529bd90868eb1a075686c6633bbc48ee919d548c42f4482"
+      "bytes": 9725,
+      "sha256": "fc4084a7ae9181436858cf178b7a74d35dc0445e9938de66b69e8dc4d0733020"
     },
     "app/bunpil-school.zip": {
-      "bytes": 41306,
-      "sha256": "e46ecea6b8b7876ff3b3ca7175258f2139a40b055b2273e3be1ffd6e1b106909"
+      "bytes": 41308,
+      "sha256": "52f8de15accc68badfc96d5cac730f5397b3616e622486fbd73a315a5f379611"
     },
     "app/bunpil-start.zip": {
-      "bytes": 16229,
-      "sha256": "6e67fea09cd38699e39c1af3cb6d6ccd727831d1c97d2dc87fae895352590fa4"
+      "bytes": 16231,
+      "sha256": "021bcc53d720aac7d62dae98223bc4ce74377c081d65030974a3ef0ce1eda5b0"
     },
     "app/skills/checkup.zip": {
       "bytes": 2925,
@@ -130,36 +130,36 @@
       "sha256": "7ca3d7efb3d45f9ce2380f15363dfcfaafee9a80a58872e00ab5adadecd3f6b6"
     },
     "bunpil-pack.zip": {
-      "bytes": 642830,
-      "sha256": "f853206e878e9c6b239d99cd5346ecb3a5815481a26d9d9dfdbc15ad4c7877d0"
+      "bytes": 644049,
+      "sha256": "8ba5a905a1039e4e4fbef7de9d49b2b3747d58934193e1162236bc3b1baaf301"
     },
     "claude.ps1": {
-      "bytes": 72034,
-      "sha256": "ae712b473dfaf443937ee5e878a4b0ec919a7c8d87f65729b3c6092d2bd2110e"
+      "bytes": 73196,
+      "sha256": "412ac747aa1b771e2fbd65cdb96b685ed3841170594d4d7a43c0d40e8ea3f3e8"
     },
     "claude.sh": {
-      "bytes": 65313,
-      "sha256": "536913fe475aa28a6ca785f7201cc3a956a9dd9abe091dae0013f9e93ae0a8d7"
+      "bytes": 67770,
+      "sha256": "eae55f309a6c10733288f7e0513571feb3d8651b7e6a9c08ee72d4ec28c5d762"
     },
     "codex.ps1": {
-      "bytes": 72029,
-      "sha256": "a5ca02f09ac4236aa6e0c4c676107e8b353d3cfc9b2ad7491bd5b992b0941a85"
+      "bytes": 73191,
+      "sha256": "989aafd3547d7341e8c0955c9b42341fc572a6ee7717e27fc6ff5e2194cf31eb"
     },
     "codex.sh": {
-      "bytes": 65308,
-      "sha256": "35f9e5207e39709bea80d27aa52d16b48b02dfb2aee8a5062c4a8ac3248e3e19"
+      "bytes": 67765,
+      "sha256": "14181a1dd439c73257bdf56a30b1170695e80ce3a82e4704d868c9154527109e"
     },
     "favicon.svg": {
       "bytes": 347,
       "sha256": "b75b8def082deb4485201470a9e23b51583b3a9803ce6aef899446d2f0cc58cf"
     },
     "install.ps1": {
-      "bytes": 71913,
-      "sha256": "f8748d1780b9722dbcb313c34f76647eea97caa12155e466a06bfe4e7cc53f6d"
+      "bytes": 73075,
+      "sha256": "396f75532115a6072a34e886e8900b57fb2769d487c7f13931a57fcd1f6af255"
     },
     "install.sh": {
-      "bytes": 65154,
-      "sha256": "dc7261299c4f780769cf0e27aac93982c00a32a1f23171748c25ba72095726fb"
+      "bytes": 67611,
+      "sha256": "493c3e1573dded0a8632b119585a881007192f7ef3ab1cbacfdb505773c01929"
     },
     "live-html/app.html": {
       "bytes": 32957,
@@ -206,12 +206,12 @@
       "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
     },
     "uninstall.ps1": {
-      "bytes": 71939,
-      "sha256": "21dbec1924cc416b4be3001fd28dadbd9c7399b748cd98404d6a9c514b345351"
+      "bytes": 73101,
+      "sha256": "f011a6f2cb2d4d251457a807eaf43c16ab55b2abad553a5b6956aa75fb03d593"
     },
     "uninstall.sh": {
-      "bytes": 65194,
-      "sha256": "5aabc02efe2763c78759161c22178eaf03b39f7ec035b74541c72a88fed1be9d"
+      "bytes": 67651,
+      "sha256": "1fb7c293652b7d6d364fcb1d3ebff06306eb2a602f260c18b4f3d5ecb3fbaa65"
     }
   }
 }

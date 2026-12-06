@@ -711,6 +711,18 @@ try {
     $st.mdWarm = $true
     if ($st.hasUvx) { Run 'uvx' @('markitdown-mcp', '--help') | Out-Null }
   }
+  # dev 묶음: 코딩 에이전트 여러 개를 나란히 돌리는 데스크톱 앱 Orca(stablyai/orca, MIT). 다시 실행하면 최신으로
+  function OrcaApp {
+    $label = '에이전트 병렬 작업 앱 · Orca'
+    if (-not $isWin) { Skip "$label — macOS·Linux는 install.sh 설치 문장으로 설치합니다"; return }
+    $exe = Join-Path $bunpilHome ('orca-setup.' + $PID + '.exe')
+    try { New-Item -ItemType Directory -Force -Path $bunpilHome | Out-Null } catch { }
+    if (Download 'https://github.com/stablyai/orca/releases/latest/download/orca-windows-setup.exe' $exe) {
+      $p = Start-Process -FilePath $exe -ArgumentList '/S' -Wait -PassThru -ErrorAction SilentlyContinue
+      if ($p -and $p.ExitCode -eq 0) { Ok "$label — 최신 설치 (시작 메뉴에서 Orca)" } else { Fail "$label — 설치 프로그램이 끝나지 않았습니다 (https://github.com/stablyai/orca/releases 에서 직접 설치)" }
+      Remove-Item $exe -Force -ErrorAction SilentlyContinue
+    } else { Fail "$label — 내려받기 실패" }
+  }
   # creator 묶음: 영상 받기·자막 yt-dlp(uv 도구, 늘 최신)와 영상·음성 변환 ffmpeg
   function MediaTools {
     if (Has 'uv') {
@@ -977,6 +989,11 @@ try {
     Head '[공통]'
     HwpxNew
     PptxMaker
+    Say ''
+  }
+  if ($recs -and (InProfile 'dev')) {
+    Head '[개발 앱]'
+    OrcaApp
     Say ''
   }
   if ($recs -and (InProfile 'creator')) {
