@@ -1,5 +1,8 @@
 # 변경 기록
 
+## 0.10.2 — 2026-12-06
+- dev 묶음에 **Orca**(stablyai/orca, MIT) 추가: Claude Code·Codex 같은 코딩 에이전트 여러 개를 각자 작업 폴더(git worktree)에서 나란히 돌리고 결과를 비교하는 데스크톱 앱. macOS는 brew가 있으면 `brew install --cask stablyai/orca/orca`, 없으면 dmg를 받아 `~/Applications`에 넣는다. Windows는 설치 파일을 조용히(`/S`) 실행하고, Linux는 AppImage를 `~/.bunpil/apps`에 두고 `orca` 명령으로 연결한다. 같은 설치 문장을 다시 붙여넣으면 최신으로 바뀐다
+
 ## 0.10.1 — 2026-12-06
 - creator 묶음에 **yt-dlp**(영상·자막 받기, Unlicense)와 **ffmpeg**(영상·음성 변환) 설치를 더했다. yt-dlp는 `uv tool install yt-dlp`로 설치하고, 같은 설치 문장을 다시 붙여넣으면 `uv tool upgrade`로 최신이 된다(유튜브가 자주 바뀌어 최신이 중요하다). ffmpeg는 macOS는 brew, Windows는 winget(`Gyan.FFmpeg`)으로 설치·갱신하고, Linux·WSL은 관리자 권한이 필요해 설치 명령을 안내한다. 영상 요약(watch)·쇼츠·자막 스킬이 이 둘을 쓴다
 - 설치 화면에 "영상은 저작권을 지켜 수업 목적 범위에서만 쓴다"는 안내를 넣었다

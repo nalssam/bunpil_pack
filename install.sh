@@ -593,6 +593,39 @@ media_tools() { # creator 묶음: 영상 받기·자막 yt-dlp(uv 도구, 늘 �
   say "  ${D}영상은 저작권을 지켜 수업 목적 범위에서만 씁니다. 다른 사람의 영상을 다시 올리지 않습니다.${N}"
 }
 
+ORCA_DL="https://github.com/stablyai/orca/releases/latest/download"
+orca_app() {  # dev 묶음: 코딩 에이전트 여러 개를 나란히 돌리는 데스크톱 앱 Orca(stablyai/orca, MIT). 다시 실행하면 최신으로
+  label="에이전트 병렬 작업 앱 · Orca"
+  case "$(uname -s)" in
+    Darwin)
+      if has brew; then
+        if brew list --cask stablyai/orca/orca >/dev/null 2>&1; then
+          brew upgrade --cask stablyai/orca/orca >/dev/null 2>&1; ok "$label — 최신 확인(brew)"
+        elif brew install --cask stablyai/orca/orca >/dev/null 2>&1; then ok "$label — 설치(brew)"
+        else fail "$label — 설치 실패 (brew install --cask stablyai/orca/orca)"; fi
+        return
+      fi
+      case "$(uname -m)" in arm64) o_f=orca-macos-arm64.dmg ;; *) o_f=orca-macos-x64.dmg ;; esac
+      o_tmp="$BUNPIL_HOME/.orca.$$"; mkdir -p "$o_tmp" "$HOME/Applications"
+      if download "$ORCA_DL/$o_f" "$o_tmp/$o_f" && hdiutil attach -nobrowse -quiet -mountpoint "$o_tmp/mnt" "$o_tmp/$o_f" >/dev/null 2>&1; then
+        o_app=$(ls -d "$o_tmp/mnt/"*.app 2>/dev/null | head -1)
+        if [ -n "$o_app" ]; then rm -rf "$HOME/Applications/$(basename "$o_app")"; cp -R "$o_app" "$HOME/Applications/" && ok "$label — ~/Applications 에 최신 설치"
+        else fail "$label — 내려받은 파일에서 앱을 찾지 못함"; fi
+        hdiutil detach -quiet "$o_tmp/mnt" >/dev/null 2>&1
+      else fail "$label — 내려받기 실패 ($ORCA_DL/$o_f)"; fi
+      rm -rf "$o_tmp" ;;
+    Linux)
+      if grep -qi microsoft /proc/version 2>/dev/null; then skip "$label — WSL에서는 Windows용 설치 문장(PowerShell)으로 설치하세요"; return; fi
+      mkdir -p "$BUNPIL_HOME/apps" "$HOME/.local/bin"
+      if download "$ORCA_DL/orca-linux.AppImage" "$BUNPIL_HOME/apps/orca.AppImage.new"; then
+        mv "$BUNPIL_HOME/apps/orca.AppImage.new" "$BUNPIL_HOME/apps/orca.AppImage"; chmod +x "$BUNPIL_HOME/apps/orca.AppImage"
+        ln -sf "$BUNPIL_HOME/apps/orca.AppImage" "$HOME/.local/bin/orca"; persist_path "$HOME/.local/bin"
+        ok "$label — 최신 AppImage ($BUNPIL_HOME/apps · 실행: orca)"
+      else rm -f "$BUNPIL_HOME/apps/orca.AppImage.new"; fail "$label — 내려받기 실패"; fi ;;
+    *) skip "$label — 이 운영체제는 https://github.com/stablyai/orca/releases 에서 직접 설치" ;;
+  esac
+}
+
 PPTX_DONE=0
 pptx_maker() { # 한국어 발표 자료 엔진: 고정 커밋으로 설치하고 Claude Code·Codex에 MCP·스킬 연결
   [ "$PPTX_DONE" = 1 ] && return; PPTX_DONE=1
@@ -843,6 +876,11 @@ if [ "$recs" = 1 ] && in_profile teacher; then
   say "${B}[공통]${N}"
   hwpx_new
   pptx_maker
+  say ""
+fi
+if [ "$recs" = 1 ] && in_profile dev; then
+  say "${B}[개발 앱]${N}"
+  orca_app
   say ""
 fi
 if [ "$recs" = 1 ] && in_profile creator; then
