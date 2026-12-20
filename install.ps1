@@ -12,17 +12,17 @@
 #
 #  하는 일
 #   1) 컴퓨터에 있는 Claude Code, Codex(ChatGPT)를 찾는다 (옵션을 주면 없을 때 설치한다)
-#   2) 분필팩(플러그인 5종)을 내려받아 %USERPROFILE%\.bunpil 에 두고 설치한다 (Git 없어도 됨)
+#   2) 분필팩(플러그인 6종)을 내려받아 %USERPROFILE%\.bunpil 에 두고 설치한다 (Git 없어도 됨)
 #   3) 추천 스킬·MCP·플러그인 묶음을 함께 설치한다 (catalog/recommended.json)
 #        studio(영상·모션·분석 도구)는 macOS·Linux·WSL2 전용 — Windows에서는 WSL2 안내만 한다
 #   4) 이미 설치되어 있으면 최신으로 바꾼다 (다시 실행 = 업데이트)
 #
 #  옵션은 환경변수로 준다 (irm | iex 에는 인자를 넘길 수 없다). 값 "1" = 켜기
-#   BUNPIL_PROFILE  teacher | creator | dev | studio | full | all (쉼표로 여러 개, 기본 teacher)
+#   BUNPIL_PROFILE  teacher | creator | dev | gamify | studio | full | all (쉼표로 여러 개, 기본 teacher)
 #   BUNPIL_ONLY     claude | codex                 한쪽에만 설치
 #   BUNPIL_INSTALL_CLAUDE · BUNPIL_INSTALL_CODEX   없으면 Claude Code / Codex CLI까지 설치
 #   BUNPIL_WITH_TOOLS  Node.js·uv·Git이 없으면 함께 설치
-#   BUNPIL_RECS="0" 분필팩 5종만 · BUNPIL_HWPX="0" 한글 플러그인 빼기 · BUNPIL_ASK · BUNPIL_UNINSTALL
+#   BUNPIL_RECS="0" 분필팩 6종만 · BUNPIL_HWPX="0" 한글 플러그인 빼기 · BUNPIL_ASK · BUNPIL_UNINSTALL
 #   (예전 이름 BUNPIL_NALSSAM · 프로필 nalssam 은 studio 묶음으로 받아들인다)
 #   BUNPIL_SITE · BUNPIL_REPO(owner/repo를 마켓플레이스로) · BUNPIL_HOME(기본 ~\.bunpil) · BUNPIL_KEEP_POLICY
 #  관리자 권한이 필요 없다. (Git for Windows 설치만 Windows가 확인 창을 띄울 수 있다)
@@ -57,7 +57,7 @@ try {
   $site = (Opt 'BUNPIL_SITE' 'Site' 'https://nalssam-bunpil.vercel.app').TrimEnd('/')
   $repoDefault = 'nalssam/bunpil_pack'
   $market = 'bunpil'
-  $plugins = @('bunpil-start', 'bunpil-class', 'bunpil-school', 'bunpil-builder', 'bunpil-connect')
+  $plugins = @('bunpil-start', 'bunpil-class', 'bunpil-school', 'bunpil-builder', 'bunpil-connect', 'bunpil-gamify')
   $skillsCli = 'skills@1.7.2'
   $playwrightMcp = '@playwright/mcp@latest'
   $firecrawlUrl = 'https://mcp.firecrawl.dev/v2/mcp'   # 키 없이 쓰는 무료 구간(수집·검색·읽기 3종)
@@ -109,10 +109,10 @@ try {
   $profiles = ($profiles -replace '\s', '').ToLower()   # 공백·대소문자 차이는 무시
   if ((Opt 'BUNPIL_NALSSAM' 'Nalssam' '0') -eq '1') { $profiles = $profiles + ',studio' }
   if ((',' + $profiles + ',') -match ',nalssam,') { $profiles = $profiles + ',teacher,studio' }   # 예전 nalssam = 분필팩 기본(teacher) + 날쌤팩
-  if ((',' + $profiles + ',') -match ',all,') { $profiles = 'teacher,creator,dev,studio,full' }
+  if ((',' + $profiles + ',') -match ',all,') { $profiles = 'teacher,creator,dev,gamify,studio,full' }
   $profileList = @(); $badProfiles = @()
   foreach ($t in @($profiles.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
-    if (@('teacher', 'creator', 'dev', 'studio', 'full') -contains $t) { if ($profileList -notcontains $t) { $profileList += $t } }
+    if (@('teacher', 'creator', 'dev', 'gamify', 'studio', 'full') -contains $t) { if ($profileList -notcontains $t) { $profileList += $t } }
     elseif ($t -ne 'nalssam' -and $t -ne 'all') { $badProfiles += $t }
   }
   if ($profileList.Count -eq 0) { $profileList = @('teacher') }
@@ -882,6 +882,13 @@ try {
       CMarket 'google/skills' 'google-plugins' 'Google Cloud 스킬 · google/skills'
       CMarket 'thedotmack/claude-mem' 'thedotmack' '세션 기억 · claude-mem'
     }
+    if (InProfile 'gamify') {
+      Write-Host '  [gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결' -ForegroundColor DarkGray
+      SkillsAdd 'gamedev-skills/awesome-gamedev-agent-skills' 'claude-code' '게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills'
+      SkillsAdd 'htdt/godogen' 'claude-code' '말로 Godot 게임 만들기 · Godogen'
+      if ($st.hasNpx -and ((Has 'godot') -or (Has 'godot4'))) { McpAdd 'claude' 'godot' 'Godot 편집기 연결(MCP) · godot-mcp' @('npx', '-y', '@coding-solo/godot-mcp') }
+      else { Skip 'Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결' }
+    }
     if (InProfile 'full') {
       Write-Host '  [full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다' -ForegroundColor DarkGray
       CPlugins $kwpRepo $kwpMarket '업무 플러그인(Anthropic)' $fullWork
@@ -935,6 +942,13 @@ try {
       XMarket 'wshobson/agents' 'claude-code-workflows' '개발 워크플로 모음 · wshobson/agents'
       XMarket 'google/skills' 'google-plugins' 'Google Cloud 스킬 · google/skills'
       XMarket 'thedotmack/claude-mem' 'claude-mem-local' '세션 기억 · claude-mem'
+    }
+    if (InProfile 'gamify') {
+      Write-Host '  [gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결' -ForegroundColor DarkGray
+      SkillsAdd 'gamedev-skills/awesome-gamedev-agent-skills' 'codex' '게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills'
+      SkillsAdd 'htdt/godogen' 'codex' '말로 Godot 게임 만들기 · Godogen'
+      if ($st.hasNpx -and ((Has 'godot') -or (Has 'godot4'))) { McpAdd 'codex' 'godot' 'Godot 편집기 연결(MCP) · godot-mcp' @('npx', '-y', '@coding-solo/godot-mcp') }
+      else { Skip 'Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결' }
     }
     if (InProfile 'full') {
       Write-Host '  [full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다' -ForegroundColor DarkGray

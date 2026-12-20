@@ -33,7 +33,7 @@ Windows용 명령은 PowerShell, 명령 프롬프트, Git Bash 어디서 실행�
 
 1. Claude Code(또는 Codex CLI)가 없으면 공식 설치 프로그램으로 설치합니다.
 2. Node.js·uv가 없으면 관리자 권한 없이 설치하고, Git이 없으면 Windows는 winget으로 설치하고(허용 창이 뜨면 **예**), 맥은 "개발자 도구 설치" 창에서 **설치**를 누른 뒤 같은 문장을 한 번 더 붙여넣습니다(Linux·WSL은 직접 설치: `sudo apt install git`). Git이 없어도 Git이 필요한 추천 도구만 건너뛰고 나머지는 설치됩니다.
-3. 분필팩을 `~/.bunpil`에 내려받아 플러그인 5종을 설치합니다. Git이 없어도 됩니다.
+3. 분필팩을 `~/.bunpil`에 내려받아 플러그인 6종을 설치합니다. Git이 없어도 됩니다.
 4. teacher 추천 묶음(한글 HWPX 도구 3종, 발표 자료 엔진, 문서 변환, 브라우저 자동화, 웹 수집, 하네스 팩토리)을 각 원 저장소에서 설치합니다.
 
 같은 문장을 다시 붙여넣으면 빠진 것은 채우고, 설치된 것은 최신으로 바꿉니다. AI가 인터넷에서 받은 스크립트를 바로 실행하기 어렵다고 하면 "먼저 스크립트 내용을 보여 주고, 문제없으면 실행해줘"라고 답하세요. 스크립트 원문은 이 저장소의 [install.sh](install.sh)·[install.ps1](install.ps1)입니다.
@@ -53,11 +53,11 @@ Windows에서 명령 프롬프트나 Git Bash에 붙여넣을 때는 위 채팅�
 
 [분필팩 zip](https://nalssam-bunpil.vercel.app/bunpil-pack.zip)을 받아 압축을 풀고 Windows는 `Install-Windows.bat`, 맥은 `Install-Mac.command`를 실행합니다. Claude Code와 Codex가 모두 없으면 무엇을 설치할지 묻습니다. 학교망에서 내려받기가 막힐 때 USB로 옮겨 설치하는 용도로도 씁니다.
 
-### Claude 앱 메뉴만 쓰는 경우 (명령 없이, 분필팩 5종만)
+### Claude 앱 메뉴만 쓰는 경우 (명령 없이, 분필팩 6종만)
 
 Chat·Cowork만 쓰거나 명령 실행이 막힌 PC에서는 Claude 앱 → **사용자 지정(Customize) → 플러그인(Plugins) → 추가(Add) → 마켓플레이스 추가(Add marketplace) → 저장소에서 추가** → `nalssam/bunpil_pack` → **분필 시작 팩**부터 설치 → 새 대화에서 "설정 시작해줘". 플러그인은 Claude 유료 요금제(Pro·Max·Team·Enterprise)에서 쓸 수 있습니다. 마켓플레이스 추가가 막히면 사이트의 플러그인 zip을 업로드하세요.
 
-## 분필팩 플러그인 5종
+## 분필팩 플러그인 6종
 
 | 플러그인 | 하는 일 | 스킬 |
 |---|---|---|
@@ -66,6 +66,7 @@ Chat·Cowork만 쓰거나 명령 실행이 막힌 PC에서는 Claude 앱 → **�
 | **분필 학교업무 팩** `bunpil-school` | 공문 처리 하네스, 가정통신문, 품의 산출내역, 학부모 설문 분석, 한글 문서·기안문 | gongmun · newsletter · pumui · parent-survey · hwpx-doc |
 | **분필 하네스빌더 팩** `bunpil-builder` | 나만의 스킬 만들기, 실수를 규칙으로, 스킬 시험, 동료와 나누기, 하네스 예시 100종 가져오기 | skill-maker · harness-fix · eval-run · share-skill · harness-gallery |
 | **분필 커넥터 팩** `bunpil-connect` | 캔바·패들렛 연결, GitHub·Vercel·Supabase·PlayMCP·구글 자동 연결 안내 | connect |
+| **분필 게이미피케이션 개발 팩** `bunpil-gamify` | 수업·학급 게이미피케이션 설계, 교과 내용으로 웹 게임, 복셀 스타일 3D 교육 월드, 큰 게임은 게임 스튜디오 도구로 시작 | gamify-plan · edu-game · voxel-world · game-studio |
 
 ## 묶음 고르기
 
@@ -74,6 +75,7 @@ Chat·Cowork만 쓰거나 명령 실행이 막힌 PC에서는 Claude 앱 → **�
 - **teacher (기본)** — airmang/hwpx-plugins, chrisryugj/kordoc, ZZombie04/hwpx_new, ZZombie04/pptx_maker(한국어 발표 자료 엔진), microsoft/markitdown, microsoft/playwright, Firecrawl(웹사이트 내용 수집, 키 없이), revfactory/harness, revfactory/harness-100, leeandev/stop-slop-ko(한국어 보고서·공문의 "AI 티" 걷어내기) · 크롬 연결(Claude in Chrome)은 설치 뒤 안내
 - **creator** — ui-ux-pro-max-skill, taste-skill, impeccable, claude-video, sprite-gen, instagram-agent-skill(인스타 스킬 13종), youtube-agent-skill(유튜브 스킬 11종), Glif(이미지·영상 AI, 로그인 필요), Cinetic(소개·출시 영상 스킬, macOS·Linux·WSL2), Prompt Motion(모션 영상·프롬프트 모음 사이트, 링크), awesome-claude-video-skills(영상 스킬 모음 목록, 링크) · 수업 영상 스킬(class-video)이 필요할 때 Manim·edge-tts를 설치
 - **dev** — superpowers, andrej-karpathy-skills, caveman, codex-plugin-cc, Agent-Reach, antigravity-sdk-python(Google Antigravity SDK 에이전트 스킬), ECC·wshobson/agents·google/skills·claude-mem(목록만 등록)
+- **gamify (게이미피케이션 개발)** — gamedev-skills/awesome-gamedev-agent-skills(게임 개발 스킬 82종), htdt/godogen(말로 Godot 게임 만들기), Coding-Solo/godot-mcp(Godot이 있을 때 연결) · 안내: Donchitos/Claude-Code-Game-Studios(템플릿), Godot 엔진, three.js, godot_voxel, Goxel, Luanti
 - **studio (고급, 예전 날쌤팩)** — Motion Director, Showreel, motion-graphics, REA, After Effects MCP와 Claude 네이티브 플러그인 122개 · 아래 "studio 묶음"
 - **full (고급, 날쌤 환경 그대로)** — 날쌤의 Claude 앱에 켜 둔 플러그인과 커넥터 전부: Anthropic 공식 업무 플러그인 18종, 서비스 연동 플러그인 28종(Canva·Figma·Adobe·Miro·Zoom·Coursera·Airtable·Zapier·금융 데이터 등), stop-slop-ko의 stakeholder-brief·jasoseo, 3D CAD 변환(Windows), 플러그인에 없는 커넥터는 원격 MCP로 연결 · 전체 표는 [docs/full-bundle.md](docs/full-bundle.md)
 
@@ -92,8 +94,8 @@ macOS·Linux는 `install.sh | sh -s -- <옵션>`, Windows는 같은 이름의 �
 
 | 하고 싶은 것 | macOS·Linux | Windows |
 |---|---|---|
-| 추천 묶음 고르기 | `--profile teacher,creator,studio` / `all`(다섯 묶음 모두, studio 포함이라 수 GB) | `$env:BUNPIL_PROFILE="teacher,creator";` |
-| 분필팩 5종만 | `--bunpil-only` | `$env:BUNPIL_RECS="0";` |
+| 추천 묶음 고르기 | `--profile teacher,creator,studio` / `all`(여섯 묶음 모두, studio 포함이라 수 GB) | `$env:BUNPIL_PROFILE="teacher,creator";` |
+| 분필팩 6종만 | `--bunpil-only` | `$env:BUNPIL_RECS="0";` |
 | Claude Code에만 / Codex에만 | `--claude` / `--codex` | `$env:BUNPIL_ONLY="claude";` / `"codex"` |
 | 없으면 Claude Code·Codex까지 설치 | `--install-claude` / `--install-codex` | `$env:BUNPIL_INSTALL_CLAUDE="1";` / `$env:BUNPIL_INSTALL_CODEX="1";` |
 | Node.js·uv도 설치 | `--with-tools` | `$env:BUNPIL_WITH_TOOLS="1";` |
@@ -110,7 +112,7 @@ macOS·Linux는 `install.sh | sh -s -- <옵션>`, Windows는 같은 이름의 �
 
 | 기능 | Claude Chat(웹·앱) | Cowork | Claude Code(앱 Code 탭·터미널) | Codex(ChatGPT 앱·터미널) |
 |---|---|---|---|---|
-| 분필팩 스킬 23종 | ○ | ○ | ○ | ○ |
+| 분필팩 스킬 27종 | ○ | ○ | ○ | ○ |
 | 개인정보 자동 점검(훅) | × (지침으로 대신) | ○ | ○ | 훅 신뢰 후 ○ |
 | 공문 처리 서브에이전트 | × (순서대로 처리) | ○ | ○ | × (순서대로 처리) |
 | 캔바·패들렛·GitHub·Vercel·Supabase·PlayMCP·구글 | 커넥터 연결 후 ○ | 커넥터 연결 후 ○ | 입력창 옆 + → Connectors·`/mcp` 로그인 후 ○ | `codex mcp login` 후 ○ |

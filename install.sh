@@ -12,7 +12,7 @@
 #
 #  하는 일
 #   1) 컴퓨터에 있는 Claude Code, Codex(ChatGPT)를 찾는다 (옵션을 주면 없을 때 설치한다)
-#   2) 분필팩(플러그인 5종)을 내려받아 ~/.bunpil 에 두고 설치한다 (Git 없어도 됨)
+#   2) 분필팩(플러그인 6종)을 내려받아 ~/.bunpil 에 두고 설치한다 (Git 없어도 됨)
 #   3) 추천 스킬·MCP·플러그인 묶음을 함께 설치한다 (catalog/recommended.json)
 #        teacher(기본) 한글·발표 자료·문서 변환·브라우저 자동화(RPA)·웹 수집·하네스 / creator 웹·디자인·영상·인스타·유튜브 / dev 개발자용
 #        studio 영상·모션그래픽·발표·분석 도구를 고정 버전으로 한꺼번에 (수 GB·10~30분, macOS·Linux·WSL2) — studio/ 폴더의 설치 엔진을 쓴다
@@ -20,11 +20,11 @@
 #  관리자 권한(sudo)이 필요 없다.
 #
 #  옵션
-#   --profile teacher|creator|dev|studio|full|all   추천 묶음(쉼표로 여러 개, 기본 teacher). all = 다섯 다
+#   --profile teacher|creator|dev|gamify|studio|full|all   추천 묶음(쉼표로 여러 개, 기본 teacher). all = 여섯 다
 #   --claude | --codex                  한쪽에만 설치
 #   --install-claude | --install-codex  없으면 Claude Code / Codex CLI까지 설치
 #   --with-tools                        Node.js·uv가 없으면 함께 설치 (brew 또는 공식 배포본)
-#   --bunpil-only  분필팩 5종만   --no-hwpx  한글 플러그인 빼기
+#   --bunpil-only  분필팩 6종만   --no-hwpx  한글 플러그인 빼기
 #   --ask          Claude Code·Codex가 모두 없으면 무엇을 설치할지 물어보기
 #   --uninstall    분필팩 지우기
 #   (예전 이름 --nalssam · --profile nalssam · BUNPIL_NALSSAM=1 은 studio 묶음으로 받아들인다)
@@ -49,7 +49,7 @@ SITE="${BUNPIL_SITE:-https://nalssam-bunpil.vercel.app}"
 SITE="${SITE%/}"
 REPO_DEFAULT="nalssam/bunpil_pack"
 MARKET="bunpil"
-PLUGINS="bunpil-start bunpil-class bunpil-school bunpil-builder bunpil-connect"
+PLUGINS="bunpil-start bunpil-class bunpil-school bunpil-builder bunpil-connect bunpil-gamify"
 SKILLS_CLI="skills@1.7.2"
 PLAYWRIGHT_MCP="@playwright/mcp@latest"
 FIRECRAWL_URL="https://mcp.firecrawl.dev/v2/mcp"      # 키 없이 쓰는 무료 구간(수집·검색·읽기 3종)
@@ -101,13 +101,13 @@ connect="${BUNPIL_CONNECT:-}"   # 1=서비스 연결 · 0=건너뛰기 · 비우
 usage() {
   cat <<'EOF'
 분필팩 설치 옵션
-  --profile teacher|creator|dev|studio|full|all   추천 묶음(기본 teacher, 쉼표로 여러 개)
+  --profile teacher|creator|dev|gamify|studio|full|all   추천 묶음(기본 teacher, 쉼표로 여러 개)
   --claude | --codex                  한쪽에만 설치
   --install-claude | --install-codex  Claude Code / Codex CLI까지 설치
   --with-tools                        Node.js·uv도 설치
   --connect | --no-connect            GitHub·Vercel·Supabase·카카오 PlayMCP 자동 연결 켜기·끄기(로그인은 처음 쓸 때)
   --bunpil-only  --no-hwpx  --ask  --uninstall
-묶음: teacher 한글·문서·자동화 / creator 웹·디자인·영상 / dev 개발자용 / studio 영상·모션·분석 도구(수 GB, 10~30분)
+묶음: teacher 한글·문서·자동화 / creator 웹·디자인·영상 / dev 개발자용 / gamify 게이미피케이션 개발 / studio 영상·모션·분석 도구(수 GB, 10~30분)
       full 날쌤 Claude 앱의 플러그인·커넥터 전부(업무·디자인·금융·개발 등 50여 종, 계정이 필요한 것 포함)
 EOF
 }
@@ -136,12 +136,12 @@ done
 profiles=$(printf '%s' "$profiles" | tr -d ' \t' | tr 'A-Z' 'a-z')   # 공백·대소문자 차이는 무시
 [ "$legacy_studio" = 1 ] && profiles="$profiles,studio"
 case ",$profiles," in *,nalssam,*) profiles="$profiles,teacher,studio" ;; esac   # 예전 nalssam = 분필팩 기본(teacher) + 날쌤팩
-case ",$profiles," in *,all,*) profiles="teacher,creator,dev,studio,full" ;; esac
+case ",$profiles," in *,all,*) profiles="teacher,creator,dev,gamify,studio,full" ;; esac
 bad_profiles=""; good_profiles=""
 set -f
 for t in $(printf '%s' "$profiles" | tr ',' ' '); do
   case "$t" in
-    teacher|creator|dev|studio|full) case ",$good_profiles," in *",$t,"*) ;; *) good_profiles="${good_profiles:+$good_profiles,}$t" ;; esac ;;
+    teacher|creator|dev|gamify|studio|full) case ",$good_profiles," in *",$t,"*) ;; *) good_profiles="${good_profiles:+$good_profiles,}$t" ;; esac ;;
     nalssam|all) ;;
     *) bad_profiles="$bad_profiles $t" ;;
   esac
@@ -247,7 +247,7 @@ say ""
 say "${B}nalssam's 분필팩${N} — 선생님의 AI 조수를 한 줄로"
 say "누구도 소외되지 않는 기술, 혼자 닳지 않는 교사"
 say ""
-[ -n "$bad_profiles" ] && warn "알 수 없는 묶음 이름은 건너뜁니다:$bad_profiles  (teacher · creator · dev · studio · all 중에서 고르세요)"
+[ -n "$bad_profiles" ] && warn "알 수 없는 묶음 이름은 건너뜁니다:$bad_profiles  (teacher · creator · dev · gamify · studio · all 중에서 고르세요)"
 
 # ── 지우기 ───────────────────────────────────────────────────
 if [ "$uninstall" = 1 ]; then
@@ -774,6 +774,13 @@ recs_claude() {
     c_market google/skills google-plugins "Google Cloud 스킬 · google/skills"
     c_market thedotmack/claude-mem thedotmack "세션 기억 · claude-mem"
   fi
+  if in_profile gamify; then
+    say "  ${D}[gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결${N}"
+    skills_add gamedev-skills/awesome-gamedev-agent-skills claude-code "게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills"
+    skills_add htdt/godogen claude-code "말로 Godot 게임 만들기 · Godogen"
+    if [ "$HAS_NPX" = 1 ] && { has godot || has godot4; }; then mcp_add claude godot "Godot 편집기 연결(MCP) · godot-mcp" npx -y @coding-solo/godot-mcp
+    else skip "Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결"; fi
+  fi
   if in_profile full; then
     say "  ${D}[full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다${N}"
     # shellcheck disable=SC2086
@@ -824,6 +831,13 @@ recs_codex() {
     x_market wshobson/agents claude-code-workflows "개발 워크플로 모음 · wshobson/agents"
     x_market google/skills google-plugins "Google Cloud 스킬 · google/skills"
     x_market thedotmack/claude-mem claude-mem-local "세션 기억 · claude-mem"
+  fi
+  if in_profile gamify; then
+    say "  ${D}[gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결${N}"
+    skills_add gamedev-skills/awesome-gamedev-agent-skills codex "게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills"
+    skills_add htdt/godogen codex "말로 Godot 게임 만들기 · Godogen"
+    if [ "$HAS_NPX" = 1 ] && { has godot || has godot4; }; then mcp_add codex godot "Godot 편집기 연결(MCP) · godot-mcp" npx -y @coding-solo/godot-mcp
+    else skip "Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결"; fi
   fi
   if in_profile full; then
     say "  ${D}[full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다${N}"

@@ -18,6 +18,7 @@
 | bunpil-class (수업자료 팩) | `worksheet`, `lesson-plan`, `class-slides`, `nalssam-pptx`, `live-pptx`, `class-video`, `papercraft`, `coloring`, `rubric` | — | — |
 | bunpil-school (학교업무 팩) | `gongmun`, `newsletter`, `pumui`, `parent-survey`, `hwpx-doc` | 서브에이전트 5종(gongmun용) | — |
 | bunpil-builder (하네스빌더 팩) | `skill-maker`, `harness-fix`, `eval-run`, `share-skill`, `harness-gallery` | 서브에이전트 `skill-auditor` | — |
+| bunpil-gamify (게이미피케이션 개발 팩) | `gamify-plan`, `edu-game`, `voxel-world`, `game-studio` | — | — |
 | bunpil-connect (커넥터 팩) | `connect` | — | 원격 MCP 2종(Padlet·Canva) + 승인 뒤 등록 안내(GitHub·Vercel·Supabase·PlayMCP·구글) |
 
 ## 3. 공통 작성 규칙 (모든 SKILL.md)

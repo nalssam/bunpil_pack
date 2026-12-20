@@ -1,5 +1,15 @@
 # 변경 기록
 
+## 0.11.0 — 2026-12-20
+- **6번째 팩 '분필 게이미피케이션 개발 팩'(`bunpil-gamify`)**: 게임을 만드는 팩이 아니라 배움에 게임 요소를 입히는 개발 팩. 스킬 4가지
+  - `gamify-plan` 수업·학급 게이미피케이션 설계(퀘스트·XP·배지·레벨 설계표, 학생용 퀘스트 카드, 감점·이름 순위표 없음)
+  - `edu-game` 교과 내용으로 인터넷 없이 열리는 HTML 하나짜리 웹 게임(퀴즈 쇼·방탈출·짝 맞추기·달리기)
+  - `voxel-world` 복셀 스타일 3D 교육 월드(Three.js, 파일 하나, 퀴즈 문·블록 쌓기·관람)
+  - `game-studio` 큰 게임은 오픈소스 게임 스튜디오 도구로 고르기·설치·첫 실행 안내
+- **gamify 추천 묶음**: GitHub에서 실제로 확인한 저장소만 넣었다(별 수 2026-12-20 기준). 설치: gamedev-skills/awesome-gamedev-agent-skills(Apache-2.0, 스킬 82종), htdt/godogen(MIT), Coding-Solo/godot-mcp(MIT, Godot이 있을 때만 연결). 안내: Donchitos/Claude-Code-Game-Studios(MIT, 템플릿), godotengine/godot, mrdoob/three.js, Zylann/godot_voxel, guillaumechereau/goxel(GPL-3.0), luanti-org/luanti
+- 확인이 필요한 후보는 `catalog/recommended.json`의 `candidates`에 따로 적었다: '고덕봇'(같은 이름을 찾지 못해 Godogen으로 추정), 날쌤 복셀 스타일 게이미피케이션 스튜디오 팩(공개 저장소에서 찾지 못함), Claude·Vercel 쪽 전용 도구(확인하지 못함)
+- 분필팩 6종 · 스킬 27가지, `all`은 여섯 묶음
+
 ## 0.10.2 — 2026-12-06
 - dev 묶음에 **Orca**(stablyai/orca, MIT) 추가: Claude Code·Codex 같은 코딩 에이전트 여러 개를 각자 작업 폴더(git worktree)에서 나란히 돌리고 결과를 비교하는 데스크톱 앱. macOS는 brew가 있으면 `brew install --cask stablyai/orca/orca`, 없으면 dmg를 받아 `~/Applications`에 넣는다. Windows는 설치 파일을 조용히(`/S`) 실행하고, Linux는 AppImage를 `~/.bunpil/apps`에 두고 `orca` 명령으로 연결한다. 같은 설치 문장을 다시 붙여넣으면 최신으로 바뀐다
 

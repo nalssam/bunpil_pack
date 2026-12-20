@@ -21,7 +21,7 @@ SRC = ROOT / "src" / "plugins"
 PRIVACY = ("학생 실명·학번·생년월일·주소·연락처·가족관계·사진 등 개인을 알아볼 수 있는 정보가 보이면 "
            "작업을 멈추고 '학생A'처럼 가명으로 바꾸자고 제안한다. 결과물에는 개인정보를 넣지 않는다.")
 # 제품·명령 이름으로서의 Claude 표기를 허용하는 스킬(설치·연결 안내)
-CLAUDE_OK = {"setup", "checkup", "harness-gallery", "skill-maker", "share-skill", "connect", "hwpx-doc", "privacy-guard"}
+CLAUDE_OK = {"setup", "checkup", "harness-gallery", "skill-maker", "share-skill", "connect", "hwpx-doc", "privacy-guard", "game-studio"}
 RRN = re.compile(r"(?<!\d)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-?[1-8]\d{6}(?!\d)")
 REAL_PHONE = re.compile(r"(?<!\d)01[016789]-?(?!0000)\d{3,4}-?\d{4}(?!\d)")
 FAKE_OK = re.compile(r"010-?(0000|1234)-?(0000|5678)")

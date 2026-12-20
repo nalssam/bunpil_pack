@@ -76,6 +76,10 @@ SKILLS = {
     "share-skill": ("동료와 나누기", "이 스킬을 동료에게 나눌 수 있게 묶어줘"),
     "harness-gallery": ("하네스 예시 100종", "하네스 예시 중에 학교에 맞는 걸 골라줘"),
     "connect": ("서비스 자동 연결(캔바·패들렛·구글 등)", "서비스 자동 연결해줘"),
+    "gamify-plan": ("수업 게이미피케이션 설계", "우리 반 수학 시간을 퀘스트로 바꿔줘"),
+    "edu-game": ("교과 내용으로 웹 게임", "분수 단원 복습 퀴즈 게임 만들어줘"),
+    "voxel-world": ("복셀 스타일 3D 교육 월드", "첨성대 복셀 월드에 별자리 퀴즈를 넣어줘"),
+    "game-studio": ("큰 게임은 게임 스튜디오 도구로", "Godot로 교육용 게임 프로젝트 시작해줘"),
 }
 
 
@@ -192,7 +196,7 @@ def readme_first(version: str) -> str:
      AI가 명령 실행 허락을 물으면 허용합니다. 5~10분 뒤 새 대화를 시작하면 끝입니다.
   (일반 대화(Chat) 탭에서는 컴퓨터에 설치할 수 없으니 꼭 Code 탭 / Codex에서 하세요.)
 
-[이 zip으로 설치하기 — 인터넷 없이 분필팩 5종부터]
+[이 zip으로 설치하기 — 인터넷 없이 분필팩 6종부터]
   Windows
     1. 이 zip 파일을 오른쪽 클릭 → [모두 압축 풀기]
     2. 풀린 폴더에서 Install-Windows.bat 을 더블클릭
@@ -366,7 +370,7 @@ def pack_card(p: dict) -> str:
 def plugins_html(data: dict) -> str:
     by = {p["id"]: p for p in data["plugins"]}
     first = (f'<div class="pack-stack">{pack_card(by["bunpil-start"])}{pack_card(by["bunpil-connect"])}</div>')
-    rest = "".join(pack_card(by[k]) for k in ("bunpil-class", "bunpil-school", "bunpil-builder"))
+    rest = "".join(pack_card(by[k]) for k in ("bunpil-class", "bunpil-school", "bunpil-builder", "bunpil-gamify"))
     return first + rest
 
 
@@ -402,12 +406,12 @@ def kind(s: str) -> str:
     return f'<span class="kind">{esc(k)}</span>{esc(extra)}'
 
 
-PROFILE_TITLES = {"teacher": "teacher · 기본", "creator": "creator", "dev": "dev", "studio": "studio", "full": "full · 날쌤 환경 전체"}
+PROFILE_TITLES = {"teacher": "teacher · 기본", "creator": "creator", "dev": "dev", "gamify": "gamify · 게이미피케이션", "studio": "studio", "full": "full · 날쌤 환경 전체"}
 
 
 def catalog_html(data: dict) -> str:
     out = []
-    for prof in ("teacher", "creator", "dev", "studio", "full"):
+    for prof in ("teacher", "creator", "dev", "gamify", "studio", "full"):
         items = [i for i in data["catalog"] if i["profile"] == prof]
         rows = []
         for i in items:
@@ -516,7 +520,7 @@ def main() -> None:
 
     template = (SITE_SRC / "template.html").read_text(encoding="utf-8")
     data = site_data(version)
-    counts = {p: sum(1 for i in data["catalog"] if i["profile"] == p) for p in ("teacher", "creator", "dev", "studio", "full")}
+    counts = {p: sum(1 for i in data["catalog"] if i["profile"] == p) for p in ("teacher", "creator", "dev", "gamify", "studio", "full")}
     studio_sources, studio_plugins = studio_counts()
     values = {
         "VERSION": version, "DATE": now.strftime("%Y. %m. %d.").replace(". 0", ". "), "SITE": SITE,
@@ -524,7 +528,7 @@ def main() -> None:
         "SKILL_COUNT": str(n_skills), "PLUGIN_COUNT": str(len(build.ORDER)),
         "TOOL_COUNT": str(len(data["catalog"])), "QR_SVG": qr_svg(SITE + "/"),
         "PLUGINS_HTML": plugins_html(data), "CATALOG_HTML": catalog_html(data),
-        "COUNT_TEACHER": str(counts["teacher"]), "COUNT_CREATOR": str(counts["creator"]), "COUNT_DEV": str(counts["dev"]),
+        "COUNT_TEACHER": str(counts["teacher"]), "COUNT_CREATOR": str(counts["creator"]), "COUNT_DEV": str(counts["dev"]), "COUNT_GAMIFY": str(counts["gamify"]),
         "COUNT_FULL": str(counts["full"]), "FULL_PARTNER_COUNT": str(full_counts()[0]), "FULL_MCP_COUNT": str(full_counts()[1]),
         "STUDIO_SOURCES": str(studio_sources), "STUDIO_PLUGINS": str(studio_plugins),
         "CHAT_LEAD_STD": esc(chat_lead()), "CHAT_LEAD_UNINSTALL": esc(CHAT_LEAD_UNINSTALL),

@@ -16,7 +16,7 @@ OUT_CODEX = ROOT / "plugins" / "codex"
 DIST = ROOT / "dist"
 
 MARKETPLACE = "bunpil"
-ORDER = ["bunpil-start", "bunpil-class", "bunpil-school", "bunpil-builder", "bunpil-connect"]
+ORDER = ["bunpil-start", "bunpil-class", "bunpil-school", "bunpil-builder", "bunpil-connect", "bunpil-gamify"]
 OWNER = {"name": "nalssam(날쌤) · 몽당분필", "url": "https://nalssam-bunpil.vercel.app"}
 BRAND = "#E8583A"
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "test_*.py")
