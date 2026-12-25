@@ -66,7 +66,7 @@ Chat·Cowork만 쓰거나 명령 실행이 막힌 PC에서는 Claude 앱 → **�
 | **분필 학교업무 팩** `bunpil-school` | 공문 처리 하네스, 가정통신문, 품의 산출내역, 학부모 설문 분석, 한글 문서·기안문 | gongmun · newsletter · pumui · parent-survey · hwpx-doc |
 | **분필 하네스빌더 팩** `bunpil-builder` | 나만의 스킬 만들기, 실수를 규칙으로, 스킬 시험, 동료와 나누기, 하네스 예시 100종 가져오기 | skill-maker · harness-fix · eval-run · share-skill · harness-gallery |
 | **분필 커넥터 팩** `bunpil-connect` | 캔바·패들렛 연결, GitHub·Vercel·Supabase·PlayMCP·구글 자동 연결 안내 | connect |
-| **분필 게이미피케이션 개발 팩** `bunpil-gamify` | 수업·학급 게이미피케이션 설계, 교과 내용으로 웹 게임, 복셀 스타일 3D 교육 월드, 큰 게임은 게임 스튜디오 도구로 시작 | gamify-plan · edu-game · voxel-world · game-studio |
+| **분필 게이미피케이션 개발 팩** `bunpil-gamify` | 수업·학급 게이미피케이션 설계, 교과 내용으로 웹 게임, 게임 규칙·캐릭터 움직임 고르기, 복셀 스타일 3D 교육 월드, 필요한 게임 도구만 골라 설치 | gamify-plan · edu-game · voxel-world · game-tools |
 
 ## 묶음 고르기
 
@@ -75,7 +75,10 @@ Chat·Cowork만 쓰거나 명령 실행이 막힌 PC에서는 Claude 앱 → **�
 - **teacher (기본)** — airmang/hwpx-plugins, chrisryugj/kordoc, ZZombie04/hwpx_new, ZZombie04/pptx_maker(한국어 발표 자료 엔진), microsoft/markitdown, microsoft/playwright, Firecrawl(웹사이트 내용 수집, 키 없이), revfactory/harness, revfactory/harness-100, leeandev/stop-slop-ko(한국어 보고서·공문의 "AI 티" 걷어내기) · 크롬 연결(Claude in Chrome)은 설치 뒤 안내
 - **creator** — ui-ux-pro-max-skill, taste-skill, impeccable, claude-video, sprite-gen, instagram-agent-skill(인스타 스킬 13종), youtube-agent-skill(유튜브 스킬 11종), Glif(이미지·영상 AI, 로그인 필요), Cinetic(소개·출시 영상 스킬, macOS·Linux·WSL2), Prompt Motion(모션 영상·프롬프트 모음 사이트, 링크), awesome-claude-video-skills(영상 스킬 모음 목록, 링크) · 수업 영상 스킬(class-video)이 필요할 때 Manim·edge-tts를 설치
 - **dev** — superpowers, andrej-karpathy-skills, caveman, codex-plugin-cc, Agent-Reach, antigravity-sdk-python(Google Antigravity SDK 에이전트 스킬), ECC·wshobson/agents·google/skills·claude-mem(목록만 등록)
-- **gamify (게이미피케이션 개발)** — gamedev-skills/awesome-gamedev-agent-skills(게임 개발 스킬 82종), htdt/godogen(말로 Godot 게임 만들기), Coding-Solo/godot-mcp(Godot이 있을 때 연결) · 안내: Donchitos/Claude-Code-Game-Studios(템플릿), Godot 엔진, three.js, godot_voxel, Goxel, Luanti
+- **gamify (게이미피케이션 개발)** — 기본 설치와 골라서 설치로 나뉩니다.
+  - **기본 설치(요금 없음)**: voxel-edu-kit(복셀 스타일·수업 설계), voxel-edugame-studio(웹 게임 만들기 5종), pixel-art-sprites(도트 그림) — [nalssam/voxcel_Edugame_studio](https://github.com/nalssam/voxcel_Edugame_studio)
+  - **골라서 설치**: 수업에 바로 plinkfx(효과음)·lesson-in-game(반 전체 퀴즈)·voxel-art·voxel-modeling·papercraft / 더 다듬기 threejs-game-skills·voxel-engine-kit·game-perf·gamedev-skills(29종)·game-studio-agents(Claude 전용) / 그림 AI(요금 주의) agent-sprite-forge·sprite-gen / 다른 프로그램 blender-voxel-export·bevy-voxel·godogen·godot-mcp·gamedev-full(82종)
+  - 고르는 법: 사이트의 "gamify 골라서 더하기", 터미널은 `--gamify-add plinkfx,lesson-in-game`, 설치한 뒤에는 새 대화에서 "게임 도구 골라줘" · 안내만: Donchitos/Claude-Code-Game-Studios(템플릿), Godot 엔진, three.js, godot_voxel, Goxel, Luanti
 - **studio (고급, 예전 날쌤팩)** — Motion Director, Showreel, motion-graphics, REA, After Effects MCP와 Claude 네이티브 플러그인 122개 · 아래 "studio 묶음"
 - **full (고급, 날쌤 환경 그대로)** — 날쌤의 Claude 앱에 켜 둔 플러그인과 커넥터 전부: Anthropic 공식 업무 플러그인 18종, 서비스 연동 플러그인 28종(Canva·Figma·Adobe·Miro·Zoom·Coursera·Airtable·Zapier·금융 데이터 등), stop-slop-ko의 stakeholder-brief·jasoseo, 3D CAD 변환(Windows), 플러그인에 없는 커넥터는 원격 MCP로 연결 · 전체 표는 [docs/full-bundle.md](docs/full-bundle.md)
 
@@ -95,6 +98,7 @@ macOS·Linux는 `install.sh | sh -s -- <옵션>`, Windows는 같은 이름의 �
 | 하고 싶은 것 | macOS·Linux | Windows |
 |---|---|---|
 | 추천 묶음 고르기 | `--profile teacher,creator,studio` / `all`(여섯 묶음 모두, studio 포함이라 수 GB) | `$env:BUNPIL_PROFILE="teacher,creator";` |
+| gamify에 도구 골라 더하기 | `--gamify-add plinkfx,lesson-in-game` (gamify 기본도 함께 설치) | `$env:BUNPIL_GAMIFY_ADD="plinkfx,lesson-in-game";` |
 | 분필팩 6종만 | `--bunpil-only` | `$env:BUNPIL_RECS="0";` |
 | Claude Code에만 / Codex에만 | `--claude` / `--codex` | `$env:BUNPIL_ONLY="claude";` / `"codex"` |
 | 없으면 Claude Code·Codex까지 설치 | `--install-claude` / `--install-codex` | `$env:BUNPIL_INSTALL_CLAUDE="1";` / `$env:BUNPIL_INSTALL_CODEX="1";` |

@@ -19,6 +19,7 @@
 #
 #  옵션은 환경변수로 준다 (irm | iex 에는 인자를 넘길 수 없다). 값 "1" = 켜기
 #   BUNPIL_PROFILE  teacher | creator | dev | gamify | studio | full | all (쉼표로 여러 개, 기본 teacher)
+#   BUNPIL_GAMIFY_ADD  gamify에 골라서 더할 도구(쉼표로 여러 개, 예: plinkfx,lesson-in-game). gamify 묶음은 기본 3개만 깐다
 #   BUNPIL_ONLY     claude | codex                 한쪽에만 설치
 #   BUNPIL_INSTALL_CLAUDE · BUNPIL_INSTALL_CODEX   없으면 Claude Code / Codex CLI까지 설치
 #   BUNPIL_WITH_TOOLS  Node.js·uv·Git이 없으면 함께 설치
@@ -72,6 +73,11 @@ try {
     @('supabase', '데이터베이스 · Supabase', 'https://mcp.supabase.com/mcp'),
     @('playmcp', '카카오 PlayMCP', 'https://playmcp.kakao.com/mcp')
   )
+  # gamify 묶음: 기본(base)만 자동으로 깔고, 선택(more·tools)은 BUNPIL_GAMIFY_ADD 로 고른 것만 깐다 (install.sh와 같게 유지, tools/check.py가 점검)
+  $gamifyRepo = 'nalssam/voxcel_Edugame_studio'; $gamifyMarket = 'nalssam-voxel'
+  $gamifyBase = @('voxel-edu-kit', 'voxel-edugame-studio', 'pixel-art-sprites')
+  $gamifyMore = @('plinkfx', 'lesson-in-game', 'voxel-art', 'voxel-modeling', 'papercraft', 'threejs-game-skills', 'voxel-engine-kit', 'game-perf', 'gamedev-skills', 'game-studio-agents', 'agent-sprite-forge', 'sprite-gen', 'blender-voxel-export', 'bevy-voxel')
+  $gamifyTools = @('godogen', 'godot-mcp', 'gamedev-full')   # 각 원 저장소에서 설치
   # full 묶음: 날쌤 Claude 앱(claude.ai)에 켜 둔 플러그인을 공개 마켓플레이스에서 그대로 설치한다
   $kwpRepo = 'anthropics/knowledge-work-plugins'; $kwpMarket = 'knowledge-work-plugins'
   $fullWork = @('productivity', 'enterprise-search', 'cowork-plugin-management', 'sales', 'finance', 'data', 'legal', 'marketing', 'customer-support', 'product-management', 'bio-research', 'engineering', 'human-resources', 'design', 'operations', 'small-business', 'brand-voice', 'pdf-viewer')
@@ -111,6 +117,12 @@ try {
   if ((Opt 'BUNPIL_NALSSAM' 'Nalssam' '0') -eq '1') { $profiles = $profiles + ',studio' }
   if ((',' + $profiles + ',') -match ',nalssam,') { $profiles = $profiles + ',teacher,studio' }   # 예전 nalssam = 분필팩 기본(teacher) + 날쌤팩
   if ((',' + $profiles + ',') -match ',all,') { $profiles = 'teacher,creator,dev,gamify,studio,full' }
+  $gamifyPick = @(); $badGamify = @()
+  foreach ($t in @((Opt 'BUNPIL_GAMIFY_ADD' 'GamifyAdd' '').ToLower() -split '[,\s]+' | Where-Object { $_ })) {
+    if (($gamifyBase -contains $t) -or ($gamifyPick -contains $t)) { continue }   # 기본에 있거나 이미 고른 것
+    if (($gamifyMore -contains $t) -or ($gamifyTools -contains $t)) { $gamifyPick += $t } else { $badGamify += $t }
+  }
+  if ($gamifyPick.Count -gt 0) { $profiles = $profiles + ',gamify' }   # 도구를 골랐으면 gamify 묶음도 고른 것으로 본다
   $profileList = @(); $badProfiles = @()
   foreach ($t in @($profiles.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
     if (@('teacher', 'creator', 'dev', 'gamify', 'studio', 'full') -contains $t) { if ($profileList -notcontains $t) { $profileList += $t } }
@@ -336,7 +348,8 @@ try {
   Say ' — 선생님의 AI 조수를 한 줄로'
   Say '누구도 소외되지 않는 기술, 혼자 닳지 않는 교사'
   Say ''
-  if ($badProfiles.Count -gt 0) { Warn ('알 수 없는 묶음 이름은 건너뜁니다: ' + ($badProfiles -join ' ') + '  (teacher · creator · dev · studio · all 중에서 고르세요)') }
+  if ($badProfiles.Count -gt 0) { Warn ('알 수 없는 묶음 이름은 건너뜁니다: ' + ($badProfiles -join ' ') + '  (teacher · creator · dev · gamify · studio · all 중에서 고르세요)') }
+  if ($badGamify.Count -gt 0) { Warn ('gamify에 더할 수 없는 이름은 건너뜁니다: ' + ($badGamify -join ' ') + '  (고를 수 있는 이름: ' + (($gamifyMore + $gamifyTools) -join ' ') + ')') }
 
   # ── 지우기 ───────────────────────────────────────────────
   if ($uninstall) {
@@ -838,6 +851,35 @@ try {
   }
 
   # ── 추천 묶음 (catalog/recommended.json과 같게 유지) ─────
+  # 기본 3개를 깔고, 고른 도구가 있으면 그것만 더한다
+  function RecsGamify([string]$hostName) {
+    Write-Host '  [gamify] 게이미피케이션 개발 — 기본 설치' -ForegroundColor DarkGray
+    if ($hostName -eq 'claude') { CPlugins $gamifyRepo $gamifyMarket '게이미피케이션 기본' $gamifyBase } else { XPlugins $gamifyRepo $gamifyMarket '게이미피케이션 기본' $gamifyBase }
+    if ($gamifyPick.Count -eq 0) {
+      Write-Host "    효과음·반 전체 퀴즈·그림 만들기 같은 도구는 필요할 때 골라 더합니다: $site/#gamify-more (또는 새 대화에서 `"게임 도구 골라줘`")" -ForegroundColor DarkGray
+      return
+    }
+    Write-Host '  [gamify] 골라서 설치' -ForegroundColor DarkGray
+    $list = @()
+    foreach ($n in @($gamifyPick | Where-Object { $gamifyMore -contains $_ })) {
+      if ($n -eq 'game-studio-agents' -and $hostName -eq 'codex') { Skip "게이미피케이션 선택 · $n — Claude Code 전용이라 Codex에서는 건너뜀"; continue }
+      if ($n -eq 'sprite-gen' -and (InProfile 'creator')) { Skip "게이미피케이션 선택 · $n — 함께 고른 묶음에 들어 있어 건너뜀"; continue }
+      if ($n -eq 'gamedev-skills' -and ($gamifyPick -contains 'gamedev-full')) { Skip "게이미피케이션 선택 · $n — gamedev-full에 들어 있어 건너뜀"; continue }
+      $list += $n
+    }
+    if ($list.Count -gt 0) {
+      if ($hostName -eq 'claude') { CPlugins $gamifyRepo $gamifyMarket '게이미피케이션 선택' $list } else { XPlugins $gamifyRepo $gamifyMarket '게이미피케이션 선택' $list }
+    }
+    $agent = $hostName; if ($hostName -eq 'claude') { $agent = 'claude-code' }
+    if ($gamifyPick -contains 'godogen') { SkillsAdd 'htdt/godogen' $agent '말로 Godot 게임 만들기 · Godogen' }
+    if ($gamifyPick -contains 'gamedev-full') { SkillsAdd 'gamedev-skills/awesome-gamedev-agent-skills' $agent '게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills' }
+    if ($gamifyPick -contains 'godot-mcp') {
+      if ($st.hasNpx -and ((Has 'godot') -or (Has 'godot4'))) { McpAdd $hostName 'godot' 'Godot 편집기 연결(MCP) · godot-mcp' @('npx', '-y', '@coding-solo/godot-mcp') }
+      else { Skip 'Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결' }
+    }
+    if ($gamifyPick -contains 'agent-sprite-forge') { Warn 'agent-sprite-forge는 그림 API 키가 설정돼 있으면 그림마다 묻지 않고 요금을 씁니다. 쓰기 전에 키 설정을 확인하세요' }
+    if ($gamifyPick -contains 'sprite-gen') { Warn 'sprite-gen은 그림을 만들 때 ChatGPT 구독 사용량이나 API 요금을 씁니다' }
+  }
   function RecsClaude {
     if (InProfile 'teacher') {
       Write-Host '  [teacher] 한글·문서·자동화·웹 수집·하네스' -ForegroundColor DarkGray
@@ -884,11 +926,7 @@ try {
       CMarket 'thedotmack/claude-mem' 'thedotmack' '세션 기억 · claude-mem'
     }
     if (InProfile 'gamify') {
-      Write-Host '  [gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결' -ForegroundColor DarkGray
-      SkillsAdd 'gamedev-skills/awesome-gamedev-agent-skills' 'claude-code' '게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills'
-      SkillsAdd 'htdt/godogen' 'claude-code' '말로 Godot 게임 만들기 · Godogen'
-      if ($st.hasNpx -and ((Has 'godot') -or (Has 'godot4'))) { McpAdd 'claude' 'godot' 'Godot 편집기 연결(MCP) · godot-mcp' @('npx', '-y', '@coding-solo/godot-mcp') }
-      else { Skip 'Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결' }
+      RecsGamify 'claude'
     }
     if (InProfile 'full') {
       Write-Host '  [full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다' -ForegroundColor DarkGray
@@ -945,11 +983,7 @@ try {
       XMarket 'thedotmack/claude-mem' 'claude-mem-local' '세션 기억 · claude-mem'
     }
     if (InProfile 'gamify') {
-      Write-Host '  [gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결' -ForegroundColor DarkGray
-      SkillsAdd 'gamedev-skills/awesome-gamedev-agent-skills' 'codex' '게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills'
-      SkillsAdd 'htdt/godogen' 'codex' '말로 Godot 게임 만들기 · Godogen'
-      if ($st.hasNpx -and ((Has 'godot') -or (Has 'godot4'))) { McpAdd 'codex' 'godot' 'Godot 편집기 연결(MCP) · godot-mcp' @('npx', '-y', '@coding-solo/godot-mcp') }
-      else { Skip 'Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결' }
+      RecsGamify 'codex'
     }
     if (InProfile 'full') {
       Write-Host '  [full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다' -ForegroundColor DarkGray

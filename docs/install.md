@@ -91,13 +91,28 @@ Chat·Cowork만 쓰거나 학교 PC에서 명령 실행이 막혀 있을 때의 
 
 분필팩 6종은 인터넷 없이도 설치되고, 추천 도구는 인터넷이 필요합니다. 학교망에서 내려받기가 막힐 때 USB로 옮겨 설치하는 용도로도 씁니다.
 
-## F. 묶음 더하기 (creator · dev · studio · full)
+## F. 묶음 더하기 (creator · dev · gamify · studio · full)
 
-기본은 teacher 묶음입니다. 웹·디자인·영상·인스타·유튜브 자료를 만들 creator, 개발자용 dev, 영상·모션그래픽·발표 자료까지 쓰는 studio, 날쌤의 Claude 앱 플러그인·커넥터를 모두 담은 full([목록](full-bundle.md))을 더하려면 사이트의 **설치 문장 만들기**에서 묶음을 골라 바뀐 문장을 붙여넣습니다. 터미널에서는 `--profile`(Windows는 환경변수 `BUNPIL_PROFILE`)을 씁니다. 옵션 전체 표는 [README](../README.md#옵션)에 있습니다.
+기본은 teacher 묶음입니다. 웹·디자인·영상·인스타·유튜브 자료를 만들 creator, 개발자용 dev, 수업에 게임 요소를 입히는 gamify, 영상·모션그래픽·발표 자료까지 쓰는 studio, 날쌤의 Claude 앱 플러그인·커넥터를 모두 담은 full([목록](full-bundle.md))을 더하려면 사이트의 **설치 문장 만들기**에서 묶음을 골라 바뀐 문장을 붙여넣습니다. 터미널에서는 `--profile`(Windows는 환경변수 `BUNPIL_PROFILE`)을 씁니다. 옵션 전체 표는 [README](../README.md#옵션)에 있습니다.
 
 ```bash
 curl -fsSL https://nalssam-bunpil.vercel.app/claude.sh | sh -s -- --profile teacher,creator
 ```
+
+### gamify 묶음 — 기본 설치와 골라서 설치
+
+gamify를 고르면 요금이 들지 않는 **기본 3개**(복셀 스타일, 웹 게임 만들기, 도트 그림)만 깔립니다. 효과음, 반 전체 퀴즈, 그림 AI, Godot 같은 도구는 고른 것만 더합니다. 많이 깔수록 새 대화마다 스킬 설명이 자리를 차지하므로 한두 개씩 더하세요.
+
+- 앱: 사이트의 **설치 문장 만들기**에서 gamify를 고르고 **gamify 골라서 더하기**에 표시한 뒤 바뀐 문장을 붙여넣습니다.
+- 설치한 뒤: 새 대화에서 "게임 도구 골라줘"라고 하면 필요한 것만 골라 줍니다.
+- 터미널:
+
+  ```bash
+  curl -fsSL https://nalssam-bunpil.vercel.app/claude.sh | sh -s -- --profile teacher,gamify --gamify-add plinkfx,lesson-in-game
+  ```
+
+  Windows는 `$env:BUNPIL_PROFILE="teacher,gamify"; $env:BUNPIL_GAMIFY_ADD="plinkfx,lesson-in-game";`를 앞에 둡니다.
+- 더한 도구 빼기: 터미널에서 `claude plugin uninstall plinkfx@nalssam-voxel`(Codex는 `codex plugin remove plinkfx@nalssam-voxel`).
 
 ### studio 묶음 — 예전 날쌤팩 (고급)
 

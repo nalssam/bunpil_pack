@@ -261,6 +261,12 @@ body[data-os="win"] .only-mac, body[data-os="mac"] .only-win { display: none !im
 .pack.wide { grid-column: 1 / -1; }
 .pack-stack { display: grid; gap: 18px; align-content: start; }
 details.prof-more { margin-top: 6px; }
+h5.tier { font: 600 .95rem/1.4 var(--font-body, inherit); margin: 16px 0 6px; }
+.g-more { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; }
+.g-more > summary { cursor: pointer; font-weight: 600; }
+.g-more > .g-list { display: grid; gap: 8px; margin-top: 8px; }
+.g-head { font-weight: 600; font-size: .9rem; margin: 8px 0 0; }
+.g-cost { display: block; font-size: .85rem; color: var(--redpen); }
 details.prof-more > summary { cursor: pointer; list-style: none; }
 details.prof-more > summary::-webkit-details-marker { display: none; }
 details.prof-more > summary h4::before { content: "+"; font: 500 1rem/1 var(--font-mono); color: var(--redpen); margin-right: 2px; }
@@ -970,7 +976,7 @@ curl -fsSL {{SITE}}/codex.sh | sh</code><button class="copy" type="button">복�
 
     <div class="cat">
       <h3>추천 도구</h3>
-      <p>분필팩은 아래 도구를 복사하지 않고 각 원 저장소에서 바로 설치합니다. 기본은 <b>teacher</b> 묶음이고, <a href="#bundles">묶음 고르기</a>에서 creator·dev·studio 묶음을 더할 수 있습니다. 업데이트와 라이선스는 원 저장소를 따릅니다.</p>
+      <p>분필팩은 아래 도구를 복사하지 않고 각 원 저장소에서 바로 설치합니다. 기본은 <b>teacher</b> 묶음이고, <a href="#bundles">묶음 고르기</a>에서 creator·dev·gamify·studio 묶음을 더할 수 있습니다. 업데이트와 라이선스는 원 저장소를 따릅니다.</p>
 {{CATALOG_HTML}}
     </div>
   </section>
@@ -1025,12 +1031,12 @@ curl -fsSL {{SITE}}/codex.sh | sh</code><button class="copy" type="button">복�
         <header><h3>gamify</h3><span class="badge">게이미피케이션</span></header>
         <p class="sum">배움에 게임 요소 입히기</p>
         <ul>
-          <li>게임 개발 스킬 82종과 길잡이(엔진 12종)</li>
-          <li>말로 설명하면 Godot 게임을 만드는 Godogen, Godot 편집기 연결(Godot 설치 시)</li>
-          <li>복셀 도구 안내: three.js·godot_voxel·Goxel·Luanti, 게임 스튜디오 템플릿</li>
+          <li><b>기본 설치 {{COUNT_GAMIFY_BASIC}}개</b>: 복셀 스타일, 웹 게임 만들기, 도트 그림. 요금이 들지 않습니다</li>
+          <li><b>골라서 설치 {{COUNT_GAMIFY_MORE}}개</b>: 효과음, 반 전체 퀴즈, 복셀 모형, 그림 AI, Godot 등. 표시한 것만 깔립니다</li>
           <li>분필 게이미피케이션 개발 팩(퀘스트 설계·웹 게임·복셀 월드)과 함께 씁니다</li>
         </ul>
-        <p class="meta"><b>{{COUNT_GAMIFY}}</b>개 도구 · 몇 분 더<br>Windows · macOS · Linux</p>
+        <p class="muted small">기본 {{COUNT_GAMIFY_BASIC}}개가 새 대화마다 차지하는 양은 약 {{GAMIFY_BASIC_TOKENS}}토큰(글자 수로 어림)이라 Pro 요금제에서도 부담이 작습니다. <a href="#gamify-more">골라서 더하기</a></p>
+        <p class="meta"><b>기본 {{COUNT_GAMIFY_BASIC}}</b>개 + 고른 도구 · 몇 분 더<br>Windows · macOS · Linux</p>
         <button class="btn btn-ghost bpick" type="button" data-pick-bundle="gamify" aria-pressed="false">설치 문장에 넣기</button>
       </article>
       <article class="bundle sheet adv" data-bundle="studio">
@@ -1088,10 +1094,16 @@ curl -fsSL {{SITE}}/codex.sh | sh</code><button class="copy" type="button">복�
           <label class="opt"><input type="checkbox" id="b-p-teacher" value="teacher" checked> <span><b>teacher</b> 한글·문서·업무 자동화·웹 수집·하네스</span></label>
           <label class="opt"><input type="checkbox" id="b-p-creator" value="creator"> <span><b>creator</b> 웹·디자인·영상·인스타·유튜브 자료</span></label>
           <label class="opt"><input type="checkbox" id="b-p-dev" value="dev"> <span><b>dev</b> 개발자용(큰 모음은 목록만 등록)</span></label>
-          <label class="opt"><input type="checkbox" id="b-p-gamify" value="gamify"> <span><b>gamify</b> 게이미피케이션 개발(게임 개발 스킬·Godot 연결·복셀 도구)</span></label>
+          <label class="opt"><input type="checkbox" id="b-p-gamify" value="gamify"> <span><b>gamify</b> 게이미피케이션 개발(기본 {{COUNT_GAMIFY_BASIC}}개, 나머지는 아래에서 골라 더하기)</span></label>
           <label class="opt"><input type="checkbox" id="b-p-studio" value="studio"> <span><b>studio</b> 영상·모션·발표·분석·개발 도구 전체(예전 날쌤팩, 수 GB)</span></label>
           <label class="opt"><input type="checkbox" id="b-p-full" value="full"> <span><b>full</b> 날쌤 Claude 앱의 플러그인·커넥터 전부(계정이 필요한 것 포함)</span></label>
         </fieldset>
+        <details class="g-more" id="gamify-more"><summary>gamify 골라서 더하기 <span class="muted small" id="b-g-count">(선택)</span></summary>
+          <div class="g-list" id="b-gamify">
+          <p class="muted small">필요한 것만 한두 개 고르세요. 많이 깔수록 새 대화마다 설명이 자리를 차지하고, AI가 알맞은 스킬을 고르기 어려워집니다. 토큰은 글자 수로 어림한 값입니다. 나중에 채팅창에서 "게임 도구 골라줘"라고 해도 됩니다.</p>
+{{GAMIFY_OPTIONS_HTML}}
+          </div>
+        </details>
         <fieldset><legend>옵션</legend>
           <label class="opt"><input type="checkbox" id="b-install" checked> <span>설치에 쓰는 Claude Code·Codex 명령이 없으면 함께 설치 <span class="muted small">(앱만 쓴다면 켜 두세요)</span></span></label>
           <label class="opt"><input type="checkbox" id="b-tools" checked> <span>Node.js·uv·Git이 없으면 함께 설치</span></label>
@@ -1265,7 +1277,7 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
     <details>
       <summary>변경 기록</summary>
       <div class="log">
-        <p><b>0.11.0 (2026-12-20)</b> 6번째 팩 <b>분필 게이미피케이션 개발 팩</b>(퀘스트 설계·교과 웹 게임·복셀 3D 월드·게임 스튜디오 안내)과 gamify 묶음(게임 개발 스킬 82종, Godogen, Godot 연결, 복셀 도구 안내)을 더했습니다.</p>
+        <p><b>0.11.0 (2026-12-25)</b> 6번째 팩 <b>분필 게이미피케이션 개발 팩</b>(퀘스트 설계·교과 웹 게임·복셀 3D 월드·게임 도구 고르기)과 gamify 묶음을 더했습니다. gamify는 <b>기본 설치</b>(복셀 스타일·웹 게임 만들기·도트 그림)와 <b>골라서 설치</b>(효과음·반 전체 퀴즈·그림 AI·Godot 등)로 나뉘어, 고른 도구만 깔립니다. 웹 게임 스킬에 게임 규칙 12가지와 캐릭터 움직임 12가지를 고르는 표를 넣었습니다.</p>
         <p><b>0.10.2 (2026-12-06)</b> dev 묶음에 코딩 에이전트 여러 개를 나란히 돌리는 데스크톱 앱 Orca를 더했습니다. 다시 설치하면 최신으로 바뀝니다.</p>
         <p><b>0.10.1 (2026-12-06)</b> creator 묶음이 영상·자막 받기(yt-dlp)와 영상·음성 변환(ffmpeg)을 설치하고, 다시 설치하면 최신으로 갱신합니다. 영상은 저작권을 지켜 수업 목적 범위에서만 쓰세요.</p>
         <p><b>0.10.0 (2026-12-01)</b> Perplexity·Notion 연결을 뺐습니다. 설치할 때 "서비스를 자동으로 연결할까요?"를 물어 GitHub·Vercel·Supabase·카카오 PlayMCP를 등록하고(로그인은 처음 쓸 때 직접), 구글(Gmail·캘린더·드라이브·문서·시트·슬라이드)은 앱에서 구글 계정으로 로그인하는 순서를 안내합니다. teacher 묶음에 AI 브라우저 ego lite(크롬 로그인을 가져온 AI 전용 브라우저)를 더했고, Codex는 ChatGPT in Chrome으로 크롬을 연결합니다. Node.js·uv·Python·Git은 없으면 설치하고 있으면 최신으로 갱신합니다.</p>
@@ -1502,8 +1514,11 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
       b.textContent = on ? "설치 문장에 넣음" : "설치 문장에 넣기";
     });
   }
+  function gamifyPicks() { return Array.prototype.slice.call(document.querySelectorAll("#b-gamify input:checked")); }
   function build() {
     syncBundles();
+    var picks = checked("b-p-gamify") ? gamifyPicks() : [], add = picks.map(function (x) { return x.value; }).join(",");
+    document.getElementById("b-g-count").textContent = picks.length ? "(" + picks.length + "개 고름)" : "(선택)";
     var host = val("b-host"), os = val("b-os");
     var profiles = PROFILES.filter(function (p) { return checked("b-p-" + p); });
     var inst = checked("b-install"), tools = checked("b-tools"), nohwpx = checked("b-nohwpx");
@@ -1518,6 +1533,7 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
         var f = [];
         if (host === "claude") f.push("--claude"); if (host === "codex") f.push("--codex");
         if (!profiles.length) f.push("--bunpil-only"); else if (profiles.join(",") !== "teacher") f.push("--profile " + profiles.join(","));
+        if (add) f.push("--gamify-add " + add);
         if (inst) { if (host !== "codex") f.push("--install-claude"); if (host !== "claude") f.push("--install-codex"); }
         if (tools) f.push("--with-tools");
         if (nohwpx) f.push("--no-hwpx");
@@ -1531,6 +1547,7 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
       var v = [];
       if (host === "claude" || host === "codex") v.push(["BUNPIL_ONLY", host]);
       if (!profiles.length) v.push(["BUNPIL_RECS", "0"]); else if (profiles.join(",") !== "teacher") v.push(["BUNPIL_PROFILE", profiles.join(",")]);
+      if (add) v.push(["BUNPIL_GAMIFY_ADD", add]);
       if (inst) { if (host !== "codex") v.push(["BUNPIL_INSTALL_CLAUDE", "1"]); if (host !== "claude") v.push(["BUNPIL_INSTALL_CODEX", "1"]); }
       if (tools) v.push(["BUNPIL_WITH_TOOLS", "1"]);
       if (nohwpx) v.push(["BUNPIL_HWPX", "0"]);
@@ -1544,6 +1561,13 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
     document.getElementById("b-chat").textContent = lead(studio && os === "mac", full) + "\n" + chat;
     if (!profiles.length) notes.push("추천 도구 없이 분필팩 6종만 설치합니다.");
     else notes.push("묶음: " + profiles.join(" + ") + (profiles.indexOf("dev") >= 0 ? " (dev의 큰 모음은 목록만 등록하고 골라 설치)" : ""));
+    if (checked("b-p-gamify") && !picks.length) notes.push("gamify는 기본 {{COUNT_GAMIFY_BASIC}}개만 설치합니다. 더 필요하면 'gamify 골라서 더하기'에서 고르세요.");
+    if (picks.length) {
+      var tok = picks.reduce(function (s, x) { return s + Number(x.getAttribute("data-tokens")); }, 0);
+      notes.push("gamify 기본 {{COUNT_GAMIFY_BASIC}}개에 고른 도구 " + picks.length + "개를 더합니다. 고른 도구의 설명이 새 대화마다 약 " + tok.toLocaleString("ko-KR") + "토큰(어림)을 차지합니다." + (tok >= 3000 ? " Pro 요금제라면 더 적게 고르는 편이 좋습니다." : ""));
+      if (picks.some(function (x) { return x.getAttribute("data-cost"); })) notes.push("그림 AI 도구는 그림을 만들 때 구독 사용량이나 API 요금이 듭니다.");
+      if (host !== "claude" && add.split(",").indexOf("game-studio-agents") >= 0) notes.push("game-studio-agents는 Claude Code 전용이라 Codex에는 설치하지 않습니다.");
+    }
     if (host === "both") notes.push(inst ? "Claude Code와 Codex 모두에 설치하고, 없는 쪽은 새로 설치합니다." : "컴퓨터에서 찾은 Claude Code·Codex에만 설치합니다.");
     if (!tools) notes.push("Node.js·uv·Git이 없으면 일부 추천 도구는 건너뜁니다.");
     if (studio && os === "mac") notes.push("studio(수 GB, 10~30분)도 설치합니다. Claude Code가 있으면 네이티브 플러그인까지 설치하고, 겹치는 도구는 studio의 고정 버전을 씁니다.");
@@ -1555,6 +1579,11 @@ curl -fsSL {{SITE}}/uninstall.sh | sh</code><button class="copy" type="button">�
   }
   var bform = document.getElementById("b-form");
   bform.addEventListener("submit", function (e) { e.preventDefault(); });
+  /* 도구를 고르면 gamify 묶음도 고른 것으로 본다. gamify를 끄면 고른 도구도 문장에서 빠진다 */
+  document.getElementById("b-gamify").addEventListener("change", function (e) { if (e.target.checked) document.getElementById("b-p-gamify").checked = true; });
+  function openGamifyMore() { if (location.hash === "#gamify-more") document.getElementById("gamify-more").open = true; }
+  window.addEventListener("hashchange", openGamifyMore); openGamifyMore();
+  document.addEventListener("click", function (e) { if (e.target.closest('a[href="#gamify-more"]')) document.getElementById("gamify-more").open = true; });
   bform.addEventListener("change", function (e) { if (e.target && e.target.name === "b-os") bform.dataset.tOs = "1"; if (e.target && e.target.name === "b-host") bform.dataset.tHost = "1"; build(); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-pick-bundle]");

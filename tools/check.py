@@ -21,7 +21,7 @@ SRC = ROOT / "src" / "plugins"
 PRIVACY = ("학생 실명·학번·생년월일·주소·연락처·가족관계·사진 등 개인을 알아볼 수 있는 정보가 보이면 "
            "작업을 멈추고 '학생A'처럼 가명으로 바꾸자고 제안한다. 결과물에는 개인정보를 넣지 않는다.")
 # 제품·명령 이름으로서의 Claude 표기를 허용하는 스킬(설치·연결 안내)
-CLAUDE_OK = {"setup", "checkup", "harness-gallery", "skill-maker", "share-skill", "connect", "hwpx-doc", "privacy-guard", "game-studio"}
+CLAUDE_OK = {"setup", "checkup", "harness-gallery", "skill-maker", "share-skill", "connect", "hwpx-doc", "privacy-guard", "game-tools"}
 RRN = re.compile(r"(?<!\d)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-?[1-8]\d{6}(?!\d)")
 REAL_PHONE = re.compile(r"(?<!\d)01[016789]-?(?!0000)\d{3,4}-?\d{4}(?!\d)")
 FAKE_OK = re.compile(r"010-?(0000|1234)-?(0000|5678)")
@@ -510,6 +510,45 @@ def check_live_html():
     live_unit_tests(sk / "scripts")
 
 
+def check_gamify():
+    """gamify의 기본·선택 도구가 catalog/recommended.json, install.sh, install.ps1, 사이트, game-tools 스킬에서 같은지."""
+    import json
+    items = [i for i in json.loads((ROOT / "catalog" / "recommended.json").read_text(encoding="utf-8"))["items"] if i["profile"] == "gamify"]
+    for i in items:
+        if i.get("tier") not in ("basic", "optional", "guide"):
+            errors.append(f"catalog: {i['id']} 의 tier가 basic·optional·guide 가 아님")
+    basic = {i["name"] for i in items if i.get("tier") == "basic"}
+    more = {i["add"] for i in items if i.get("tier") == "optional"}
+    if any(i.get("cost") for i in items if i.get("tier") == "basic"):
+        errors.append("catalog: gamify 기본 설치에 요금이 드는 도구가 있음")
+    sh = (ROOT / "install.sh").read_text(encoding="utf-8")
+    ps = (ROOT / "install.ps1").read_text(encoding="utf-8-sig")
+
+    def from_sh(k):
+        m = re.search(rf'^GAMIFY_{k}="([^"]*)"', sh, re.M)
+        return set(m.group(1).split()) if m else set()
+
+    def from_ps(k):
+        m = re.search(rf"^\s*\$gamify{k} = @\(([^)]*)\)", ps, re.M)
+        return set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+
+    for where, b, o in (("install.sh", from_sh("BASE"), from_sh("MORE") | from_sh("TOOLS")),
+                        ("install.ps1", from_ps("Base"), from_ps("More") | from_ps("Tools"))):
+        if b != basic:
+            errors.append(f"{where}: gamify 기본 목록이 catalog와 다름 → {sorted(b ^ basic)}")
+        if o != more:
+            errors.append(f"{where}: gamify 선택 목록이 catalog와 다름 → {sorted(o ^ more)}")
+    idx = ROOT / "public" / "index.html"
+    if idx.exists():
+        got = set(re.findall(r'id="b-g-[^"]+" value="([^"]+)"', idx.read_text(encoding="utf-8")))
+        if got != more:
+            errors.append(f"public/index.html: gamify 골라서 더하기 목록이 catalog와 다름 → {sorted(got ^ more)}")
+    skill = (SRC / "bunpil-gamify" / "skills" / "game-tools" / "SKILL.md").read_text(encoding="utf-8")
+    for n in sorted(basic | more):
+        if n not in skill:
+            errors.append(f"game-tools/SKILL.md: gamify 도구 {n} 안내가 없음")
+
+
 def main():
     n = check_skills()
     check_personal_info()
@@ -517,6 +556,7 @@ def main():
     check_site()
     check_install_text()
     check_live_html()
+    check_gamify()
     for w in warns:
         print("주의:", w)
     for e in errors:

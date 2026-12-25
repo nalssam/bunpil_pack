@@ -77,9 +77,9 @@ SKILLS = {
     "harness-gallery": ("하네스 예시 100종", "하네스 예시 중에 학교에 맞는 걸 골라줘"),
     "connect": ("서비스 자동 연결(캔바·패들렛·구글 등)", "서비스 자동 연결해줘"),
     "gamify-plan": ("수업 게이미피케이션 설계", "우리 반 수학 시간을 퀘스트로 바꿔줘"),
-    "edu-game": ("교과 내용으로 웹 게임", "분수 단원 복습 퀴즈 게임 만들어줘"),
+    "edu-game": ("교과 내용으로 웹 게임(규칙·움직임 고르기)", "도형 돌리기를 배우는 '세상 돌리기' 규칙 점프 게임 만들어줘"),
     "voxel-world": ("복셀 스타일 3D 교육 월드", "첨성대 복셀 월드에 별자리 퀴즈를 넣어줘"),
-    "game-studio": ("큰 게임은 게임 스튜디오 도구로", "Godot로 교육용 게임 프로젝트 시작해줘"),
+    "game-tools": ("게임 도구 골라서 설치", "우리 반 퀴즈 게임에 효과음을 넣고 싶어. 게임 도구 골라줘"),
 }
 
 
@@ -409,19 +409,62 @@ def kind(s: str) -> str:
 PROFILE_TITLES = {"teacher": "teacher · 기본", "creator": "creator", "dev": "dev", "gamify": "gamify · 게이미피케이션", "studio": "studio", "full": "full · 날쌤 환경 전체"}
 
 
+GAMIFY_GROUPS = ("수업에 바로", "게임 더 다듬기", "그림 AI로 만들기", "다른 프로그램과 함께")
+
+
+def gamify_items(data: dict, tier: str) -> list:
+    return [i for i in data["catalog"] if i["profile"] == "gamify" and i["tier"] == tier]
+
+
+def size_text(i: dict) -> str:
+    """스킬 수와, 새 대화마다 이름·설명이 차지하는 토큰(글자 수로 어림)."""
+    if not i.get("skills"):
+        return "연결 1개"
+    unit = "에이전트" if i["id"] == "game-studio-agents" else "스킬"
+    return f'{unit} {i["skills"]}개 · 약 {i["tokens"]:,}토큰'
+
+
+def gamify_options_html(data: dict) -> str:
+    """설치 문장 만들기의 '골라서 더하기' 체크 상자. catalog/recommended.json의 optional 항목이 원본이다."""
+    items, out = gamify_items(data, "optional"), []
+    assert {i["group"] for i in items} == set(GAMIFY_GROUPS), "catalog의 group 이름이 GAMIFY_GROUPS와 다르다"
+    for g in GAMIFY_GROUPS:
+        out.append(f'<p class="g-head">{esc(g)}</p>')
+        for i in (x for x in items if x["group"] == g):
+            cost = f'<span class="g-cost">요금 주의: {esc(i["cost"])}</span>' if i.get("cost") else ""
+            flag = ' data-cost="1"' if cost else ""
+            out.append(f'<label class="opt"><input type="checkbox" id="b-g-{esc(i["add"])}" value="{esc(i["add"])}" data-tokens="{i.get("tokens", 0)}"'
+                       f'{flag}> <span><b>{esc(i["pick"])}</b> <span class="muted small">{esc(i["add"])} · {size_text(i)}</span>{cost}</span></label>')
+    return "\n".join(out)
+
+
+def catalog_table(items: list) -> str:
+    rows = []
+    for i in items:
+        need = "" if i.get("needs", "-") in ("-", "") else f'<span class="need">필요: {esc(i["needs"])}</span>'
+        if i.get("skills"):
+            need += f'<span class="need">{size_text(i)}</span>'
+        if i.get("cost"):
+            need += f'<span class="need">요금 주의: {esc(i["cost"])}</span>'
+        href = i.get("url") or f'https://github.com/{i["repo"]}'
+        rows.append(f'<tr><td class="repo"><a href="{esc(href)}" rel="noopener">{esc(i.get("name") or i["repo"])}</a></td>'
+                    f'<td>{esc(i["label"])}{need}</td><td>{kind(i["claude"])}</td><td>{kind(i["codex"])}</td></tr>')
+    return ('<div class="table-wrap"><table><thead><tr><th scope="col">저장소</th><th scope="col">하는 일</th>'
+            '<th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
+
 def catalog_html(data: dict) -> str:
     out = []
     for prof in ("teacher", "creator", "dev", "gamify", "studio", "full"):
         items = [i for i in data["catalog"] if i["profile"] == prof]
-        rows = []
-        for i in items:
-            need = "" if i.get("needs", "-") in ("-", "") else f'<span class="need">필요: {esc(i["needs"])}</span>'
-            href = i.get("url") or f'https://github.com/{i["repo"]}'
-            rows.append(f'<tr><td class="repo"><a href="{esc(href)}" rel="noopener">{esc(i.get("name") or i["repo"])}</a></td>'
-                        f'<td>{esc(i["label"])}{need}</td><td>{kind(i["claude"])}</td><td>{kind(i["codex"])}</td></tr>')
-        table = ('<div class="table-wrap"><table><thead><tr><th scope="col">저장소</th><th scope="col">하는 일</th>'
-                 '<th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody>'
-                 + "".join(rows) + "</tbody></table></div>")
+        if prof == "gamify":
+            table = "".join(f'<h5 class="tier">{t}</h5>{catalog_table(gamify_items(data, k))}' for k, t in
+                            (("basic", "기본 설치 — gamify를 고르면 함께 깔립니다"),
+                             ("optional", "골라서 설치 — 표시한 것만 깔립니다"),
+                             ("guide", "안내만 — 필요할 때 직접 설치합니다")))
+        else:
+            table = catalog_table(items)
         head = (f'<h4><code>{esc(prof)}</code> {esc(data["profiles"][prof])}'
                 f' <span class="muted small">{len(items)}개</span></h4>')
         if prof == "teacher":
@@ -528,7 +571,9 @@ def main() -> None:
         "SKILL_COUNT": str(n_skills), "PLUGIN_COUNT": str(len(build.ORDER)),
         "TOOL_COUNT": str(len(data["catalog"])), "QR_SVG": qr_svg(SITE + "/"),
         "PLUGINS_HTML": plugins_html(data), "CATALOG_HTML": catalog_html(data),
-        "COUNT_TEACHER": str(counts["teacher"]), "COUNT_CREATOR": str(counts["creator"]), "COUNT_DEV": str(counts["dev"]), "COUNT_GAMIFY": str(counts["gamify"]),
+        "COUNT_TEACHER": str(counts["teacher"]), "COUNT_CREATOR": str(counts["creator"]), "COUNT_DEV": str(counts["dev"]), 
+        "COUNT_GAMIFY_BASIC": str(len(gamify_items(data, "basic"))), "COUNT_GAMIFY_MORE": str(len(gamify_items(data, "optional"))),
+        "GAMIFY_BASIC_TOKENS": f'{sum(i["tokens"] for i in gamify_items(data, "basic")):,}', "GAMIFY_OPTIONS_HTML": gamify_options_html(data),
         "COUNT_FULL": str(counts["full"]), "FULL_PARTNER_COUNT": str(full_counts()[0]), "FULL_MCP_COUNT": str(full_counts()[1]),
         "STUDIO_SOURCES": str(studio_sources), "STUDIO_PLUGINS": str(studio_plugins),
         "CHAT_LEAD_STD": esc(chat_lead()), "CHAT_LEAD_UNINSTALL": esc(CHAT_LEAD_UNINSTALL),

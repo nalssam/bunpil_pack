@@ -22,6 +22,7 @@
 #  옵션
 #   --profile teacher|creator|dev|gamify|studio|full|all   추천 묶음(쉼표로 여러 개, 기본 teacher). all = 여섯 다
 #   --claude | --codex                  한쪽에만 설치
+#   --gamify-add <이름,이름>            gamify에 도구 더하기(골라서 설치, 예: plinkfx,lesson-in-game). gamify 묶음은 기본 3개만 깐다
 #   --install-claude | --install-codex  없으면 Claude Code / Codex CLI까지 설치
 #   --with-tools                        Node.js·uv가 없으면 함께 설치 (brew 또는 공식 배포본)
 #   --bunpil-only  분필팩 6종만   --no-hwpx  한글 플러그인 빼기
@@ -33,6 +34,7 @@
 #   BUNPIL_REPO  GitHub 저장소(owner/repo)를 마켓플레이스로 직접 쓸 때
 #   BUNPIL_HOME  분필팩을 둘 폴더(기본 ~/.bunpil)
 #   BUNPIL_PROFILE · BUNPIL_ONLY(claude|codex) · BUNPIL_INSTALL_CLAUDE · BUNPIL_INSTALL_CODEX
+#   BUNPIL_GAMIFY_ADD  gamify에 골라서 더할 도구(쉼표로 여러 개, --gamify-add 와 같음)
 #   BUNPIL_WITH_TOOLS · BUNPIL_ASK · BUNPIL_RECS(0=분필팩만) · BUNPIL_HWPX(0=빼기) · BUNPIL_UNINSTALL  (값 1 = 켜기)
 #   BUNPIL_STUDIO_DIR  studio 설치 엔진 폴더(기본 ~/.bunpil/bunpil-pack/studio) · NALSSAM_PACK_ROOT  스튜디오 설치 기록 폴더(기본 ~/.local/share/nalssam-pack)
 #   BUNPIL_CONNECT  서비스 연결(GitHub·Vercel·Supabase·카카오 PlayMCP) 자동 연결 (1=연결 · 0=건너뛰기 · 비우면 터미널에서는 묻고, 채팅창에서는 연결)
@@ -55,6 +57,11 @@ SKILLS_CLI="skills@1.7.2"
 PLAYWRIGHT_MCP="@playwright/mcp@latest"
 FIRECRAWL_URL="https://mcp.firecrawl.dev/v2/mcp"      # 키 없이 쓰는 무료 구간(수집·검색·읽기 3종)
 GLIF_URL="https://glif.app/api/mcp"
+# gamify 묶음: 기본(BASE)만 자동으로 깔고, 선택(MORE·TOOLS)은 --gamify-add 로 고른 것만 깐다 (catalog/recommended.json의 tier와 같게 유지, tools/check.py가 점검)
+GAMIFY_REPO="nalssam/voxcel_Edugame_studio"; GAMIFY_MARKET="nalssam-voxel"
+GAMIFY_BASE="voxel-edu-kit voxel-edugame-studio pixel-art-sprites"
+GAMIFY_MORE="plinkfx lesson-in-game voxel-art voxel-modeling papercraft threejs-game-skills voxel-engine-kit game-perf gamedev-skills game-studio-agents agent-sprite-forge sprite-gen blender-voxel-export bevy-voxel"
+GAMIFY_TOOLS="godogen godot-mcp gamedev-full"   # 각 원 저장소에서 설치
 # full 묶음: 날쌤 Claude 앱(claude.ai)에 켜 둔 플러그인을 공개 마켓플레이스에서 그대로 설치한다
 KWP_REPO="anthropics/knowledge-work-plugins"; KWP_MARKET="knowledge-work-plugins"
 FULL_WORK="productivity enterprise-search cowork-plugin-management sales finance data legal marketing customer-support product-management bio-research engineering human-resources design operations small-business brand-voice pdf-viewer"
@@ -96,6 +103,7 @@ case "${BUNPIL_ONLY:-}" in claude) want_codex=0 ;; codex) want_claude=0 ;; esac
 [ "${BUNPIL_RECS:-1}" = 0 ] && recs=0
 [ "${BUNPIL_HWPX:-1}" = 0 ] && skip_hwpx=1
 [ "${BUNPIL_UNINSTALL:-0}" = 1 ] && uninstall=1
+gamify_add="${BUNPIL_GAMIFY_ADD:-}"   # gamify에 골라서 더할 도구
 connect="${BUNPIL_CONNECT:-}"   # 1=서비스 연결 · 0=건너뛰기 · 비우면 터미널에서는 묻고, 채팅창(AI)에서는 연결한다
 [ "${BUNPIL_NALSSAM:-0}" = 1 ] && legacy_studio=1   # 예전 이름(날쌤팩) 호환
 
@@ -103,12 +111,13 @@ usage() {
   cat <<'EOF'
 분필팩 설치 옵션
   --profile teacher|creator|dev|gamify|studio|full|all   추천 묶음(기본 teacher, 쉼표로 여러 개)
+  --gamify-add 이름,이름              gamify에 도구 더하기(골라서 설치). 이름: plinkfx 효과음 / lesson-in-game 반 전체 퀴즈 / 나머지는 사이트의 '골라서 더하기'
   --claude | --codex                  한쪽에만 설치
   --install-claude | --install-codex  Claude Code / Codex CLI까지 설치
   --with-tools                        Node.js·uv도 설치
   --connect | --no-connect            GitHub·Vercel·Supabase·카카오 PlayMCP 자동 연결 켜기·끄기(로그인은 처음 쓸 때)
   --bunpil-only  --no-hwpx  --ask  --uninstall
-묶음: teacher 한글·문서·자동화 / creator 웹·디자인·영상 / dev 개발자용 / gamify 게이미피케이션 개발 / studio 영상·모션·분석 도구(수 GB, 10~30분)
+묶음: teacher 한글·문서·자동화 / creator 웹·디자인·영상 / dev 개발자용 / gamify 게이미피케이션 개발(기본 3개, 나머지는 --gamify-add) / studio 영상·모션·분석 도구(수 GB, 10~30분)
       full 날쌤 Claude 앱의 플러그인·커넥터 전부(업무·디자인·금융·개발 등 50여 종, 계정이 필요한 것 포함)
 EOF
 }
@@ -128,6 +137,8 @@ while [ $# -gt 0 ]; do
     --nalssam) legacy_studio=1 ;;
     --profile) shift; profiles="${1:-teacher}" ;;
     --profile=*) profiles="${1#--profile=}" ;;
+    --gamify-add) shift; gamify_add="${1:-}" ;;
+    --gamify-add=*) gamify_add="${1#--gamify-add=}" ;;
     -h|--help) usage; exit 0 ;;
     *) echo "알 수 없는 옵션: $1 (무시합니다)" ;;
   esac
@@ -138,8 +149,16 @@ profiles=$(printf '%s' "$profiles" | tr -d ' \t' | tr 'A-Z' 'a-z')   # 공백·�
 [ "$legacy_studio" = 1 ] && profiles="$profiles,studio"
 case ",$profiles," in *,nalssam,*) profiles="$profiles,teacher,studio" ;; esac   # 예전 nalssam = 분필팩 기본(teacher) + 날쌤팩
 case ",$profiles," in *,all,*) profiles="teacher,creator,dev,gamify,studio,full" ;; esac
-bad_profiles=""; good_profiles=""
+gamify_more=""; gamify_tools=""; bad_gamify=""
 set -f
+for t in $(printf '%s' "$gamify_add" | tr 'A-Z,' 'a-z '); do
+  case " $GAMIFY_BASE $gamify_more $gamify_tools " in *" $t "*) continue ;; esac   # 기본에 있거나 이미 고른 것
+  case " $GAMIFY_MORE " in *" $t "*) gamify_more="${gamify_more:+$gamify_more }$t"; continue ;; esac
+  case " $GAMIFY_TOOLS " in *" $t "*) gamify_tools="${gamify_tools:+$gamify_tools }$t"; continue ;; esac
+  bad_gamify="$bad_gamify $t"
+done
+[ -n "$gamify_more$gamify_tools" ] && profiles="$profiles,gamify"   # 도구를 골랐으면 gamify 묶음도 고른 것으로 본다
+bad_profiles=""; good_profiles=""
 for t in $(printf '%s' "$profiles" | tr ',' ' '); do
   case "$t" in
     teacher|creator|dev|gamify|studio|full) case ",$good_profiles," in *",$t,"*) ;; *) good_profiles="${good_profiles:+$good_profiles,}$t" ;; esac ;;
@@ -249,6 +268,7 @@ say "${B}nalssam's 분필팩${N} — 선생님의 AI 조수를 한 줄로"
 say "누구도 소외되지 않는 기술, 혼자 닳지 않는 교사"
 say ""
 [ -n "$bad_profiles" ] && warn "알 수 없는 묶음 이름은 건너뜁니다:$bad_profiles  (teacher · creator · dev · gamify · studio · all 중에서 고르세요)"
+[ -n "$bad_gamify" ] && warn "gamify에 더할 수 없는 이름은 건너뜁니다:$bad_gamify  (고를 수 있는 이름: $GAMIFY_MORE $GAMIFY_TOOLS)"
 
 # ── 지우기 ───────────────────────────────────────────────────
 if [ "$uninstall" = 1 ]; then
@@ -731,6 +751,40 @@ bunpil_codex() {
 }
 
 # ── 추천 묶음 (catalog/recommended.json과 같게 유지) ─────────
+gamify_has() { case " $gamify_more $gamify_tools " in *" $1 "*) return 0 ;; esac; return 1; }
+recs_gamify() {  # recs_gamify <claude|codex> — 기본 3개를 깔고, 고른 도구가 있으면 그것만 더한다
+  g_host="$1"
+  say "  ${D}[gamify] 게이미피케이션 개발 — 기본 설치${N}"
+  # shellcheck disable=SC2086
+  if [ "$g_host" = claude ]; then c_plugins "$GAMIFY_REPO" "$GAMIFY_MARKET" "게이미피케이션 기본" $GAMIFY_BASE
+  else x_plugins "$GAMIFY_REPO" "$GAMIFY_MARKET" "게이미피케이션 기본" $GAMIFY_BASE; fi
+  if [ -z "$gamify_more$gamify_tools" ]; then
+    say "  ${D}  효과음·반 전체 퀴즈·그림 만들기 같은 도구는 필요할 때 골라 더합니다: $SITE/#gamify-more (또는 새 대화에서 \"게임 도구 골라줘\")${N}"
+    return 0
+  fi
+  say "  ${D}[gamify] 골라서 설치${N}"
+  g_list=""
+  for g_p in $gamify_more; do
+    if [ "$g_p" = game-studio-agents ] && [ "$g_host" = codex ]; then skip "게이미피케이션 선택 · $g_p — Claude Code 전용이라 Codex에서는 건너뜀"; continue; fi
+    if [ "$g_p" = sprite-gen ] && { in_profile creator || in_studio aldegad/sprite-gen; }; then skip "게이미피케이션 선택 · $g_p — 함께 고른 묶음에 들어 있어 건너뜀"; continue; fi
+    if [ "$g_p" = gamedev-skills ] && gamify_has gamedev-full; then skip "게이미피케이션 선택 · $g_p — gamedev-full에 들어 있어 건너뜀"; continue; fi
+    g_list="${g_list:+$g_list }$g_p"
+  done
+  # shellcheck disable=SC2086
+  if [ -n "$g_list" ]; then
+    if [ "$g_host" = claude ]; then c_plugins "$GAMIFY_REPO" "$GAMIFY_MARKET" "게이미피케이션 선택" $g_list
+    else x_plugins "$GAMIFY_REPO" "$GAMIFY_MARKET" "게이미피케이션 선택" $g_list; fi
+  fi
+  g_agent="$g_host"; [ "$g_host" = claude ] && g_agent=claude-code
+  if gamify_has godogen; then skills_add htdt/godogen "$g_agent" "말로 Godot 게임 만들기 · Godogen"; fi
+  if gamify_has gamedev-full; then skills_add gamedev-skills/awesome-gamedev-agent-skills "$g_agent" "게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills"; fi
+  if gamify_has godot-mcp; then
+    if [ "$HAS_NPX" = 1 ] && { has godot || has godot4; }; then mcp_add "$g_host" godot "Godot 편집기 연결(MCP) · godot-mcp" npx -y @coding-solo/godot-mcp
+    else skip "Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결"; fi
+  fi
+  if gamify_has agent-sprite-forge; then warn "agent-sprite-forge는 그림 API 키가 설정돼 있으면 그림마다 묻지 않고 요금을 씁니다. 쓰기 전에 키 설정을 확인하세요"; fi
+  if gamify_has sprite-gen; then warn "sprite-gen은 그림을 만들 때 ChatGPT 구독 사용량이나 API 요금을 씁니다"; fi
+}
 recs_claude() {
   if in_profile teacher; then
     say "  ${D}[teacher] 한글·문서·자동화·웹 수집·하네스${N}"
@@ -776,11 +830,7 @@ recs_claude() {
     c_market thedotmack/claude-mem thedotmack "세션 기억 · claude-mem"
   fi
   if in_profile gamify; then
-    say "  ${D}[gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결${N}"
-    skills_add gamedev-skills/awesome-gamedev-agent-skills claude-code "게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills"
-    skills_add htdt/godogen claude-code "말로 Godot 게임 만들기 · Godogen"
-    if [ "$HAS_NPX" = 1 ] && { has godot || has godot4; }; then mcp_add claude godot "Godot 편집기 연결(MCP) · godot-mcp" npx -y @coding-solo/godot-mcp
-    else skip "Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결"; fi
+    recs_gamify claude
   fi
   if in_profile full; then
     say "  ${D}[full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다${N}"
@@ -834,11 +884,7 @@ recs_codex() {
     x_market thedotmack/claude-mem claude-mem-local "세션 기억 · claude-mem"
   fi
   if in_profile gamify; then
-    say "  ${D}[gamify] 게이미피케이션 개발 — 게임 개발 스킬·Godot 연결${N}"
-    skills_add gamedev-skills/awesome-gamedev-agent-skills codex "게임 개발 스킬 82종 + 길잡이(router) · awesome-gamedev-agent-skills"
-    skills_add htdt/godogen codex "말로 Godot 게임 만들기 · Godogen"
-    if [ "$HAS_NPX" = 1 ] && { has godot || has godot4; }; then mcp_add codex godot "Godot 편집기 연결(MCP) · godot-mcp" npx -y @coding-solo/godot-mcp
-    else skip "Godot 편집기 연결(godot-mcp) — Godot 엔진(godotengine.org)을 설치한 뒤 같은 명령을 다시 실행하면 연결"; fi
+    recs_gamify codex
   fi
   if in_profile full; then
     say "  ${D}[full] 날쌤 Claude 앱의 플러그인·커넥터 전부 — 50여 종이라 몇 분 걸립니다. 계정이 있어야 쓰는 것도 들어 있습니다${N}"

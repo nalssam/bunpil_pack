@@ -18,7 +18,7 @@
 | bunpil-class (수업자료 팩) | `worksheet`, `lesson-plan`, `class-slides`, `nalssam-pptx`, `live-pptx`, `class-video`, `papercraft`, `coloring`, `rubric` | — | — |
 | bunpil-school (학교업무 팩) | `gongmun`, `newsletter`, `pumui`, `parent-survey`, `hwpx-doc` | 서브에이전트 5종(gongmun용) | — |
 | bunpil-builder (하네스빌더 팩) | `skill-maker`, `harness-fix`, `eval-run`, `share-skill`, `harness-gallery` | 서브에이전트 `skill-auditor` | — |
-| bunpil-gamify (게이미피케이션 개발 팩) | `gamify-plan`, `edu-game`, `voxel-world`, `game-studio` | — | — |
+| bunpil-gamify (게이미피케이션 개발 팩) | `gamify-plan`, `edu-game`, `voxel-world`, `game-tools` | — | — |
 | bunpil-connect (커넥터 팩) | `connect` | — | 원격 MCP 2종(Padlet·Canva) + 승인 뒤 등록 안내(GitHub·Vercel·Supabase·PlayMCP·구글) |
 
 ## 3. 공통 작성 규칙 (모든 SKILL.md)
@@ -120,5 +120,6 @@ bunpil-pack/
 | studio 엔진 | `studio/pack.py`의 install · plan · doctor · uninstall. 원본 저장소와 Claude 네이티브 플러그인 122개를 `pack.lock.json`의 커밋으로 고정한다. macOS·Linux·WSL2만 지원하고, Windows 한 줄 설치는 WSL2 안내만 보여 준다. |
 | 겹치는 도구 | studio 설치가 성공하면 분필팩은 같은 도구(hwpx_new, pptx_maker 등)의 설치를 건너뛰고, 실패하면 분필팩이 따로 설치한다. |
 | 옛 옵션 | `--nalssam` · `BUNPIL_NALSSAM=1` · `--profile nalssam`은 studio 묶음을 고른 것으로 받아들인다. `--profile all`은 네 묶음 모두다. |
+| gamify 기본·선택 | gamify 묶음은 기본 3개(`nalssam-voxel` 마켓의 voxel-edu-kit · voxel-edugame-studio · pixel-art-sprites)만 자동으로 깐다. 나머지는 `--gamify-add`(Windows `BUNPIL_GAMIFY_ADD`)로 고른 것만 깔고, 도구를 고르면 gamify도 고른 것으로 본다. 기본에는 요금이 드는 도구를 넣지 않는다. 원본은 `catalog/recommended.json`의 `tier`이며 `tools/check.py`가 설치 스크립트·사이트·`game-tools` 스킬과 같은지 본다. |
 | 바꾸지 않는 식별자 | 이미 설치한 환경과 이어지도록 `nalssam-pack`(명령), `~/.local/share/nalssam-pack`(설치 기록), 셸 설정의 `# 날쌤팩` 표시, `nalssam-*` MCP 이름, 설치기 이름 `installer-v1.0.1`은 그대로 둔다. 마켓플레이스 이름은 `bunpil`. |
 | 앱 설치 확인 범위 | 앱(Claude Code 탭, ChatGPT Codex) 화면 순서와 승인 버튼 이름은 공식 문서를 근거로 적었고 실제 앱에서 실행해 확인하지 않았다. 사이트와 문서는 버튼 이름을 "허락·허용·승인"처럼 넓게 쓴다. |
