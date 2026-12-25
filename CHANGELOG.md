@@ -1,5 +1,19 @@
 # 변경 기록
 
+## 0.11.0 — 2026-12-25
+- **6번째 팩 '분필 게이미피케이션 개발 팩'(`bunpil-gamify`)**: 게임을 만드는 팩이 아니라 배움에 게임 요소를 입히는 개발 팩. 스킬 4가지
+  - `gamify-plan` 수업·학급 게이미피케이션 설계(퀘스트·XP·배지·레벨 설계표, 학생용 퀘스트 카드, 감점·이름 순위표 없음)
+  - `edu-game` 교과 내용으로 인터넷 없이 열리는 HTML 하나짜리 웹 게임(퀴즈 쇼·방탈출·짝 맞추기·달리기·규칙 점프 게임). 게임 규칙 12가지와 캐릭터 움직임 12가지를 배움과 이어 고르는 표를 담았다
+  - `voxel-world` 복셀 스타일 3D 교육 월드(Three.js, 파일 하나, 퀴즈 문·블록 쌓기·관람)
+  - `game-tools` 기본 묶음으로 충분한지 먼저 보고, 모자란 게임 도구만 골라 설치 안내
+- **gamify 묶음을 기본 설치와 골라서 설치로 나눴다**
+  - 기본(자동, 요금 없음): nalssam/voxcel_Edugame_studio의 voxel-edu-kit, voxel-edugame-studio, pixel-art-sprites. 스킬 8개, 이름과 설명이 약 650토큰(글자 수로 어림)
+  - 골라서 설치 17가지: `--gamify-add`(Windows `BUNPIL_GAMIFY_ADD`)나 사이트의 'gamify 골라서 더하기'로 고른 것만 깐다. 그림 AI 도구(agent-sprite-forge, sprite-gen)는 요금 안내를 함께 보여 준다
+  - 안내만: Donchitos/Claude-Code-Game-Studios(템플릿), godotengine/godot, mrdoob/three.js, Zylann/godot_voxel, guillaumechereau/goxel(GPL-3.0), luanti-org/luanti
+  - `tools/check.py`가 설치 스크립트 두 개·사이트·추천 목록·스킬의 기본·선택 목록이 같은지 점검한다
+- 참고한 글: AI 대장간 자료실의 게임 규칙·적 움직임 글 두 편(문장을 옮기지 않고 새로 씀, `NOTICE`에 출처)
+- 분필팩 6종 · 스킬 27가지, `all`은 여섯 묶음(gamify는 기본만)
+
 ## 0.10.2 — 2026-12-06
 - dev 묶음에 **Orca**(stablyai/orca, MIT) 추가: Claude Code·Codex 같은 코딩 에이전트 여러 개를 각자 작업 폴더(git worktree)에서 나란히 돌리고 결과를 비교하는 데스크톱 앱. macOS는 brew가 있으면 `brew install --cask stablyai/orca/orca`, 없으면 dmg를 받아 `~/Applications`에 넣는다. Windows는 설치 파일을 조용히(`/S`) 실행하고, Linux는 AppImage를 `~/.bunpil/apps`에 두고 `orca` 명령으로 연결한다. 같은 설치 문장을 다시 붙여넣으면 최신으로 바뀐다
 

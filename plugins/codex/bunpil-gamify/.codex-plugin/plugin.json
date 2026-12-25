@@ -1,0 +1,36 @@
+{
+  "name": "bunpil-gamify",
+  "version": "0.11.0",
+  "description": "수업·학급 게이미피케이션 설계(gamify-plan), 교과 내용으로 바로 열리는 웹 게임과 게임 규칙·캐릭터 움직임 고르기(edu-game), 복셀 스타일 3D 교육 월드(voxel-world), 필요한 게임 도구만 골라 설치하기(game-tools). 게임을 만드는 팩이 아니라 배움에 게임 요소를 입히는 개발 팩입니다.",
+  "author": {
+    "name": "nalssam(날쌤) · 몽당분필",
+    "url": "https://nalssam-bunpil.vercel.app"
+  },
+  "homepage": "https://nalssam-bunpil.vercel.app",
+  "repository": "https://github.com/nalssam/bunpil_pack",
+  "license": "MIT",
+  "keywords": [
+    "teacher",
+    "gamification",
+    "game",
+    "voxel",
+    "education"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "분필 게이미피케이션 개발 팩",
+    "shortDescription": "수업 게이미피케이션 설계·교육용 게임 만들기",
+    "longDescription": "수업·학급 게이미피케이션 설계(gamify-plan), 교과 내용으로 바로 열리는 웹 게임과 게임 규칙·캐릭터 움직임 고르기(edu-game), 복셀 스타일 3D 교육 월드(voxel-world), 필요한 게임 도구만 골라 설치하기(game-tools). 게임을 만드는 팩이 아니라 배움에 게임 요소를 입히는 개발 팩입니다.",
+    "developerName": "nalssam(날쌤) · 몽당분필",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "우리 반 수학 시간을 퀘스트로 바꿔줘",
+      "분수 퀴즈를 복셀 탐험 게임으로 만들어줘"
+    ],
+    "brandColor": "#E8583A"
+  }
+}

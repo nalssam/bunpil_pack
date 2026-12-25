@@ -1,165 +1,186 @@
 {
   "name": "nalssam's 분필팩",
-  "version": "0.10.2",
-  "date": "2026-12-06",
+  "version": "0.11.0",
+  "date": "2026-12-25",
   "site": "https://nalssam-bunpil.vercel.app",
   "repo": "nalssam/bunpil_pack",
   "plugins": [
     "bunpil-builder",
     "bunpil-class",
     "bunpil-connect",
+    "bunpil-gamify",
     "bunpil-school",
     "bunpil-start"
   ],
-  "skills": 23,
+  "skills": 27,
   "files": {
     "VERSION": {
       "bytes": 7,
-      "sha256": "22b338099aa2f173dda116a3985f56aa3e61f8e35c3b2e7e1771bd2d33e7fad9"
+      "sha256": "795d6bc79574d2aec03ad9cfec404bb95083c9dd210e6521e0d4199772d28d44"
     },
     "app/bunpil-builder.zip": {
-      "bytes": 28012,
-      "sha256": "bcaa0d827f34c6c264dc854b1213012187e0ff0b46cb2e5f24cf514da71c08cf"
+      "bytes": 28011,
+      "sha256": "d94e708f782be26f9dc05fdaa326d10baac1c24622cc75d4c27d67c5b4ab26ed"
     },
     "app/bunpil-class.zip": {
-      "bytes": 149435,
-      "sha256": "f367e9c7ac334e184b1003b1b64bb3ff2cb73053789add17a4d693b96e0483ef"
+      "bytes": 149434,
+      "sha256": "0d73fff53e85d96c53fc80b859e39e12c7c571fa151df455f233bd9750860e3e"
     },
     "app/bunpil-connect.zip": {
-      "bytes": 9725,
-      "sha256": "fc4084a7ae9181436858cf178b7a74d35dc0445e9938de66b69e8dc4d0733020"
+      "bytes": 9724,
+      "sha256": "c8596ac474737f05568c8de09a494cd7b1c1bca0ea1ba0454e1faf2900aca414"
+    },
+    "app/bunpil-gamify.zip": {
+      "bytes": 15397,
+      "sha256": "831e571a6100e13cfadfc9adf7233a09e3a4889d781b181b5cebe7cb564ead18"
     },
     "app/bunpil-school.zip": {
-      "bytes": 41308,
-      "sha256": "52f8de15accc68badfc96d5cac730f5397b3616e622486fbd73a315a5f379611"
+      "bytes": 41307,
+      "sha256": "7486ea3bb4be1d98307e9f4722ea09611645c21e2fb16ee34a7d7e9bab8346cb"
     },
     "app/bunpil-start.zip": {
-      "bytes": 16231,
-      "sha256": "021bcc53d720aac7d62dae98223bc4ce74377c081d65030974a3ef0ce1eda5b0"
+      "bytes": 16230,
+      "sha256": "de1ac51a430ccd52bed7a0c0984f6901046f25e4f10c8c960144266ea510a714"
     },
     "app/skills/checkup.zip": {
       "bytes": 2925,
-      "sha256": "3aa36da2712b792cc4ae412fcd86244a5a8f3d310d48a9f9ba6e196f19450fa2"
+      "sha256": "421edbdcd9c1f65c5fefef3db6c5e40559e3fe9bd7398dd2f6e3c9bbe9325de8"
     },
     "app/skills/class-slides.zip": {
       "bytes": 7328,
-      "sha256": "f190a95f3a59b22311c519ed82e79bf85f148e6086d3d811b16057f17931b984"
+      "sha256": "768033d7a9fbe1ee63b91a0a2951ade8128d7da2065e904ed84c4d710c2d026f"
     },
     "app/skills/class-video.zip": {
       "bytes": 4560,
-      "sha256": "4848e93e4fc5bce1b5f35b876625d92d48e848274ea31d530ad8570d4f33b663"
+      "sha256": "61d1fc23c5f9c4c839eda800a924541cc750eebae728bb3f81d8216355611dd0"
     },
     "app/skills/coloring.zip": {
       "bytes": 7946,
-      "sha256": "b5a63e2dd5cb2ad6f5824ca8a9371819ecf8647342bc7e24f6678b8623f58c5c"
+      "sha256": "8ff7dac7338ddb889ce680134acb8a437c52eb6feb008189a0968db72029a471"
     },
     "app/skills/connect.zip": {
       "bytes": 8692,
-      "sha256": "f23caa32a95ad0f61571e5d68d1e82fb10c4fa1a4c19b22ae511a02baf141b7d"
+      "sha256": "ee0d1b7f1dffcebd631a4b7a583197095146ec0486d8849e1a082f5479a7b3b9"
+    },
+    "app/skills/edu-game.zip": {
+      "bytes": 6485,
+      "sha256": "b9480b47e9ffdea28e0c26ad3e75709f537f02b6c13a92df0995a4a50ad3b743"
     },
     "app/skills/eval-run.zip": {
       "bytes": 3696,
-      "sha256": "8ab8f6ebc9368bdf483c4ead74bec26064cbb7c125be7805dac6757ad20fba30"
+      "sha256": "560de7b8fa3cfe66372762b21e4a6801c1fbd3b60da98186ab032fc865480cca"
+    },
+    "app/skills/game-tools.zip": {
+      "bytes": 3554,
+      "sha256": "f65947a9361609540448f2f309d23ff63a2dcff5bf14288bf037ac5323724f1e"
+    },
+    "app/skills/gamify-plan.zip": {
+      "bytes": 1971,
+      "sha256": "9fef34c4e2592d8caf7b949cc9dd5b6ed4a66d895bd5de2ff84b81df09bbf648"
     },
     "app/skills/gongmun.zip": {
       "bytes": 8829,
-      "sha256": "a423ca8db535a6e9cc33bcaab47f0e2b1c8d80af79b45031337c5ed113af1bb6"
+      "sha256": "70b17e9098ea7d30abd1ef0e99075a5dd1159a5b3b9b802c6289356b5dc5e881"
     },
     "app/skills/harness-fix.zip": {
       "bytes": 3526,
-      "sha256": "5cb8a22f87bddea6748939a095a95c11b5d747c0681a015f6040de2568d9ee93"
+      "sha256": "0216374fb6c33100d0b3fa5c9466af9961812df018c78f8ac17506d0bba1c4a9"
     },
     "app/skills/harness-gallery.zip": {
       "bytes": 3927,
-      "sha256": "ef9d95a7666c4c012b062d751f53b09aa3ec993e3877c39475d06656ef2ae308"
+      "sha256": "961505d743930e848f283941022e6551afe9c2d3b101445ccab5b1364eb2b261"
     },
     "app/skills/hwpx-doc.zip": {
       "bytes": 4936,
-      "sha256": "1a933393a8dd76001ba7377fa50ea5661ce52dd38ab8bd95f8f2610261218e2e"
+      "sha256": "b552b90dd2bbc2b847fec2c993d368755479cc9ec87a5b0570f6f1d612b8bbc2"
     },
     "app/skills/lesson-plan.zip": {
       "bytes": 7024,
-      "sha256": "77488ec4a3204e3f174874ad269c3a52dca8518b32b5b1035688761b59dda35f"
+      "sha256": "fee6c227b19d654fa07e0fc1b9575afe09b142de1adcb6d9dc95385acbb2529b"
     },
     "app/skills/live-pptx.zip": {
       "bytes": 62868,
-      "sha256": "510b205dbb80d0389d168141413d14f2376af3727dd8ed03daace1340192aa50"
+      "sha256": "be08973a1a7e8dfb7a32c902481a4eafae81aba997b996c95d240fd1ae0f07f7"
     },
     "app/skills/nalssam-pptx.zip": {
       "bytes": 27584,
-      "sha256": "2919f56a0c1ee2d693b0912278923814bf1051b85c40be09a3cbd09b0c3e6353"
+      "sha256": "204a569f6aea22fa5dddb47bf773c960bc1b9ce9767381a96f0f4dcea8749c75"
     },
     "app/skills/newsletter.zip": {
       "bytes": 6346,
-      "sha256": "4214e3e3879effe6a2d5f85db391c93248925143d1ff5bfd28ec026fde7f8b99"
+      "sha256": "947a901ab7cbbe47736db626252d2426040c8c688fd44f4d5fa457206cfd19eb"
     },
     "app/skills/papercraft.zip": {
       "bytes": 14079,
-      "sha256": "b7d042d42fcf5b3627a9bc3d0f579d9f3edb19143c2682b2cb278082e3814747"
+      "sha256": "fcff1ce9a7ec82fbb988dbcd169fb84cc853c006265552772942829bb7f5b5af"
     },
     "app/skills/parent-survey.zip": {
       "bytes": 5048,
-      "sha256": "cf051e843b7d91a30006717da94cfdca2351ccaee3ea616f556a6cdbbe00fa4c"
+      "sha256": "3a733ba1ecef15ecdab4af6e85a31c32c20fb833ca1665a2c0c7d6c654a21cda"
     },
     "app/skills/privacy-guard.zip": {
       "bytes": 3778,
-      "sha256": "15c94c4e6f8152bdb891933e70bb8ddd089fd271a43725bc2823092ddf24ed5d"
+      "sha256": "1226f07fa0c66489d9f2a94a5e5b89896a58aafa12aa8bbbee96c1a2fe528c53"
     },
     "app/skills/pumui.zip": {
       "bytes": 6778,
-      "sha256": "b1715e5a08ada5a7b787236aa84adcfbeb6a99f409d302b890b8d18fe3831a62"
+      "sha256": "f4bbdb64548e2a06fc6ece5c59b6151ab7d7f77318a9ba1a692a5a780dba2322"
     },
     "app/skills/rubric.zip": {
       "bytes": 7692,
-      "sha256": "c38f5abea53c9ae23701b4928801535e59490066e15da88ad2d63ed63f2d6724"
+      "sha256": "90b390acc93ad6b268f8fe121e5479522953b1775f5fe288eb12e5748924f965"
     },
     "app/skills/setup.zip": {
       "bytes": 4084,
-      "sha256": "de312548400bd2edc9efd715e9a173957cdfe8c5ae88b2da59bee2f288b422ac"
+      "sha256": "df526d0800f27383d00bdd37d172fa86e2ad1f10459a1329288cf5a7c09dd0ee"
     },
     "app/skills/share-skill.zip": {
       "bytes": 4686,
-      "sha256": "5e86cb96ca66a2d3b2adc16252d20b37848ff2ac56e7160d1a3f6e270031846a"
+      "sha256": "035a9b9f9b4e7ff66b2608d045af5b3404973c7a30a9d5cea3d2b87465987c73"
     },
     "app/skills/skill-maker.zip": {
       "bytes": 7682,
-      "sha256": "9a5d0cdbb1ec68fcfb26a02ebc20e18de0520775e027c7d454e7a394291119a3"
+      "sha256": "369c83703916b78f6131940e62e5e718ad4c1517415afcd8f44cba0a83ecffff"
+    },
+    "app/skills/voxel-world.zip": {
+      "bytes": 2459,
+      "sha256": "314cf6e074cd3215403a9ce043db1e455c97b86b53206840a71c736720c3837d"
     },
     "app/skills/worksheet.zip": {
       "bytes": 8066,
-      "sha256": "7ca3d7efb3d45f9ce2380f15363dfcfaafee9a80a58872e00ab5adadecd3f6b6"
+      "sha256": "0039926e00cfdd2d48f582d13a16eb401e58938d660a6efb0ff6a0b46448f018"
     },
     "bunpil-pack.zip": {
-      "bytes": 644049,
-      "sha256": "8ba5a905a1039e4e4fbef7de9d49b2b3747d58934193e1162236bc3b1baaf301"
+      "bytes": 683213,
+      "sha256": "0b172b1e5bc61aef3165367ba19e3ffc7f55c42ceb4d3adc8daed46950141c46"
     },
     "claude.ps1": {
-      "bytes": 73196,
-      "sha256": "412ac747aa1b771e2fbd65cdb96b685ed3841170594d4d7a43c0d40e8ea3f3e8"
+      "bytes": 77766,
+      "sha256": "399e30e93db8add368063a368c9be1a7a58ce628df50a293712a93812d125296"
     },
     "claude.sh": {
-      "bytes": 67770,
-      "sha256": "eae55f309a6c10733288f7e0513571feb3d8651b7e6a9c08ee72d4ec28c5d762"
+      "bytes": 72863,
+      "sha256": "1b8d8dab9b06d94be1ab20870dba9d160e6e1111e99f728e5d376b72718a5495"
     },
     "codex.ps1": {
-      "bytes": 73191,
-      "sha256": "989aafd3547d7341e8c0955c9b42341fc572a6ee7717e27fc6ff5e2194cf31eb"
+      "bytes": 77761,
+      "sha256": "57076c016552e6ca0ccd0b33a0e31ed4eae62516631c3ee41ed73fdc82b329d7"
     },
     "codex.sh": {
-      "bytes": 67765,
-      "sha256": "14181a1dd439c73257bdf56a30b1170695e80ce3a82e4704d868c9154527109e"
+      "bytes": 72858,
+      "sha256": "1b4eda5194125ffa61eea2b57d77c2c701bd5ee6676e5ef74a5b99ecf5d398f0"
     },
     "favicon.svg": {
       "bytes": 347,
       "sha256": "b75b8def082deb4485201470a9e23b51583b3a9803ce6aef899446d2f0cc58cf"
     },
     "install.ps1": {
-      "bytes": 73075,
-      "sha256": "396f75532115a6072a34e886e8900b57fb2769d487c7f13931a57fcd1f6af255"
+      "bytes": 77645,
+      "sha256": "1ddd9865efd9969c2a7f927525e7444a8a7cb5f6223730bbd01d5eaa90a507e3"
     },
     "install.sh": {
-      "bytes": 67611,
-      "sha256": "493c3e1573dded0a8632b119585a881007192f7ef3ab1cbacfdb505773c01929"
+      "bytes": 72704,
+      "sha256": "50ff68b1b4149933ae95d807ce92d5f4ec861f70ff8bd0107f0c3d73cb968d15"
     },
     "live-html/app.html": {
       "bytes": 32957,
@@ -206,12 +227,12 @@
       "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
     },
     "uninstall.ps1": {
-      "bytes": 73101,
-      "sha256": "f011a6f2cb2d4d251457a807eaf43c16ab55b2abad553a5b6956aa75fb03d593"
+      "bytes": 77671,
+      "sha256": "f6ab6c66809370197bf694ef814e95ebbe2e46fe5161196b4209dcc78a147649"
     },
     "uninstall.sh": {
-      "bytes": 67651,
-      "sha256": "1fb7c293652b7d6d364fcb1d3ebff06306eb2a602f260c18b4f3d5ecb3fbaa65"
+      "bytes": 72744,
+      "sha256": "c877c016d051e406ae2d7d01b341235652bee3dc9736b9ce0295b9362d4f4e61"
     }
   }
 }
