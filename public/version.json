@@ -1,7 +1,7 @@
 {
   "name": "nalssam's 분필팩",
   "version": "0.11.0",
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "site": "https://nalssam-bunpil.vercel.app",
   "repo": "nalssam/bunpil_pack",
   "plugins": [
@@ -31,8 +31,8 @@
       "sha256": "c8596ac474737f05568c8de09a494cd7b1c1bca0ea1ba0454e1faf2900aca414"
     },
     "app/bunpil-gamify.zip": {
-      "bytes": 15397,
-      "sha256": "831e571a6100e13cfadfc9adf7233a09e3a4889d781b181b5cebe7cb564ead18"
+      "bytes": 17691,
+      "sha256": "0d65415d0be39b0032c25289e7b1365770304bd72949de9cc82211650529a448"
     },
     "app/bunpil-school.zip": {
       "bytes": 41307,
@@ -63,8 +63,8 @@
       "sha256": "ee0d1b7f1dffcebd631a4b7a583197095146ec0486d8849e1a082f5479a7b3b9"
     },
     "app/skills/edu-game.zip": {
-      "bytes": 6485,
-      "sha256": "b9480b47e9ffdea28e0c26ad3e75709f537f02b6c13a92df0995a4a50ad3b743"
+      "bytes": 8737,
+      "sha256": "41ad194b56c4246f6d2c74d85db39722cbf2c5616631d27b0938da8700d67386"
     },
     "app/skills/eval-run.zip": {
       "bytes": 3696,
@@ -151,8 +151,8 @@
       "sha256": "0039926e00cfdd2d48f582d13a16eb401e58938d660a6efb0ff6a0b46448f018"
     },
     "bunpil-pack.zip": {
-      "bytes": 683213,
-      "sha256": "0b172b1e5bc61aef3165367ba19e3ffc7f55c42ceb4d3adc8daed46950141c46"
+      "bytes": 687907,
+      "sha256": "2aa29b5982ce7f3c509b2fcad04d831d31aadf7e545e0cfd2d64c7d5db6a9d4f"
     },
     "claude.ps1": {
       "bytes": 77766,
