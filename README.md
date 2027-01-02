@@ -7,6 +7,10 @@
 
 **누구도 소외되지 않는 기술, 혼자 닳지 않는 교사.** — 날쌤(nalssam) · 몽당분필
 
+## 게임 개발 노하우
+
+[날쌤의 게임 개발 노하우 10장](src/plugins/bunpil-gamify/skills/edu-game/references/game-knowhow.md)은 분필 게이미피케이션 팩의 네 스킬과 분필팩 스튜디오에 기본으로 들어 있습니다. 압축을 풀고 `game-knowhow.md`를 찾거나 “게임 개발 노하우에서 레벨 설계와 난이도 시험 방법을 찾아줘”라고 요청하세요. 원본은 edu-game에 두고 빌드할 때 각 스킬로 복사합니다.
+
 ## 채팅창에 붙여넣어 설치하기
 
 터미널을 몰라도 됩니다. 앱의 채팅창에 아래 문장을 붙여넣으면 AI가 대신 설치합니다. 관리자로 실행할 필요는 없습니다(Windows에서 Git을 설치할 때 "이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?" 창이 뜨면 **예**).
@@ -66,7 +70,7 @@ Chat·Cowork만 쓰거나 명령 실행이 막힌 PC에서는 Claude 앱 → **�
 | **분필 학교업무 팩** `bunpil-school` | 공문 처리 하네스, 가정통신문, 품의 산출내역, 학부모 설문 분석, 한글 문서·기안문 | gongmun · newsletter · pumui · parent-survey · hwpx-doc |
 | **분필 하네스빌더 팩** `bunpil-builder` | 나만의 스킬 만들기, 실수를 규칙으로, 스킬 시험, 동료와 나누기, 하네스 예시 100종 가져오기 | skill-maker · harness-fix · eval-run · share-skill · harness-gallery |
 | **분필 커넥터 팩** `bunpil-connect` | 캔바·패들렛 연결, GitHub·Vercel·Supabase·PlayMCP·구글 자동 연결 안내 | connect |
-| **분필 게이미피케이션 개발 팩** `bunpil-gamify` | 수업·학급 게이미피케이션 설계, 교과 내용으로 웹 게임, 게임 규칙·캐릭터 움직임·효과 고르기와 화면 다듬기, 복셀 스타일 3D 교육 월드, 필요한 게임 도구만 골라 설치 | gamify-plan · edu-game · voxel-world · game-tools |
+| **분필 게이미피케이션 개발 팩** `bunpil-gamify` | 수업·학급 게이미피케이션 설계, 교과 내용으로 웹 게임, 게임 규칙·캐릭터 움직임 고르기, 복셀 스타일 3D 교육 월드, 필요한 게임 도구만 골라 설치 | gamify-plan · edu-game · voxel-world · game-tools |
 
 ## 묶음 고르기
 

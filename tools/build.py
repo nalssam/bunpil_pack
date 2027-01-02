@@ -34,6 +34,16 @@ def write_json(path: Path, data: dict) -> None:
 def copy_common(src: Path, dst: Path) -> None:
     if (src / "skills").is_dir():
         shutil.copytree(src / "skills", dst / "skills", ignore=IGNORE)
+    # 단독 스킬 ZIP도 다른 스킬 설치 없이 가이드를 열 수 있어야 한다.
+    if src.name == "bunpil-gamify":
+        guide = src / "skills/edu-game/references/game-knowhow.md"
+        for skill in (dst / "skills").glob("*/SKILL.md"):
+            target = skill.parent / "references" / guide.name
+            target.parent.mkdir(exist_ok=True)
+            shutil.copy2(guide, target)
+            text = skill.read_text(encoding="utf-8")
+            skill.write_text(text.replace("../edu-game/references/game-knowhow.md",
+                                          "references/game-knowhow.md"), encoding="utf-8")
     hooks = src / "hooks"
     if hooks.is_dir():
         (dst / "hooks").mkdir(parents=True, exist_ok=True)
@@ -134,6 +144,10 @@ def main() -> None:
     for d in (OUT_CLAUDE, OUT_CODEX, DIST):
         if d.exists():
             shutil.rmtree(d)
+    guide = SRC / "bunpil-gamify/skills/edu-game/references/game-knowhow.md"
+    studio_refs = ROOT / "studio/skills/nalssam-pack/references"
+    studio_refs.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(guide, studio_refs / guide.name)
     claude_entries, codex_entries = [], []
     metas = {}
     for name in ORDER:

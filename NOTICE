@@ -17,7 +17,7 @@ Copyright 2026 날쌤(nalssam) · 몽당분필 (사단법인 디지털미디어�
 참고한 글 (문장을 옮기지 않고 종류와 순서만 참고해 새로 씀)
 - edu-game 스킬의 게임 규칙·캐릭터 움직임 표: AI 대장간 자료실(인스타그램 @ai.forge.kr) "AI한테 시키는 게임 규칙 이름 12개"(2026-12-25), "적 움직임 이름 12개 + 붙여 넣는 문장"(2026-12-23)
 - edu-game 스킬의 게임 효과 안내: 인스타그램 @footholdgame 폭발 효과 분해 영상
-- edu-game 스킬의 게임 다듬기 안내: 날쌤(nalssam) 게임 개발 노트(2027-01), 인스타그램 @smallshopgaming·@pixelia_korea_ 의 게임 개발 영상과 글(2026-12). 영상·그림은 포함하지 않으며 저작권은 각 제작자에게 있다
+- 게임 개발 노하우 10장: 날쌤(nalssam) 게임 개발 노하우 노트(2027-01). 인스타그램 @footholdgame·@smallshopgaming·@pixelia_korea_·@woozoosstudio 등의 게임 개발 영상과 글, OTOY Octane 설명서를 참고했고 주소는 안내 본문에 있다. 영상·그림은 포함하지 않으며 저작권은 각 제작자에게 있다
 
 함께 쓰는 외부 프로젝트 (분필팩에 포함하지 않음 — 설치 스크립트가 각 원 저장소에서 직접 설치)
 - airmang/hwpx-plugins — Apache-2.0

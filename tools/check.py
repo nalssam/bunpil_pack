@@ -510,6 +510,27 @@ def check_live_html():
     live_unit_tests(sk / "scripts")
 
 
+def check_game_guide():
+    """설치 경로별로 독립 실행 가능한 노하우 파일이 들어가는지 확인한다."""
+    guide = "references/game-knowhow.md"
+    original = (SRC / "bunpil-gamify/skills/edu-game" / guide).read_bytes()
+    skills = ["edu-game", "voxel-world", "gamify-plan", "game-tools"]
+    paths = [f"bunpil-gamify/skills/{s}/{guide}" for s in skills]
+    archives = {
+        "app/bunpil-gamify.zip": paths,
+        "bunpil-pack.zip": [f"bunpil-pack/plugins/{host}/{path}"
+                            for host in ("claude", "codex") for path in paths]
+                           + [f"bunpil-pack/studio/skills/nalssam-pack/{guide}"],
+    }
+    for skill in skills:
+        archives[f"app/skills/{skill}.zip"] = [f"{skill}/{guide}"]
+    for archive, expected in archives.items():
+        with zipfile.ZipFile(ROOT / "public" / archive) as z:
+            for path in expected:
+                if path not in z.namelist() or z.read(path) != original:
+                    errors.append(f"{archive}: 노하우 누락 또는 불일치 {path}")
+
+
 def check_gamify():
     """gamify의 기본·선택 도구가 catalog/recommended.json, install.sh, install.ps1, 사이트, game-tools 스킬에서 같은지."""
     import json
@@ -557,6 +578,7 @@ def main():
     check_install_text()
     check_live_html()
     check_gamify()
+    check_game_guide()
     for w in warns:
         print("주의:", w)
     for e in errors:
