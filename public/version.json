@@ -1,7 +1,7 @@
 {
   "name": "nalssam's 분필팩",
   "version": "0.11.0",
-  "date": "2027-01-01",
+  "date": "2027-01-03",
   "site": "https://nalssam-bunpil.vercel.app",
   "repo": "nalssam/bunpil_pack",
   "plugins": [
@@ -31,8 +31,8 @@
       "sha256": "c8596ac474737f05568c8de09a494cd7b1c1bca0ea1ba0454e1faf2900aca414"
     },
     "app/bunpil-gamify.zip": {
-      "bytes": 17691,
-      "sha256": "0d65415d0be39b0032c25289e7b1365770304bd72949de9cc82211650529a448"
+      "bytes": 49525,
+      "sha256": "391a32a4af20635b95fe409a21086feaf20da2fae138371cacf157e4112d8bba"
     },
     "app/bunpil-school.zip": {
       "bytes": 41307,
@@ -63,20 +63,20 @@
       "sha256": "ee0d1b7f1dffcebd631a4b7a583197095146ec0486d8849e1a082f5479a7b3b9"
     },
     "app/skills/edu-game.zip": {
-      "bytes": 8737,
-      "sha256": "41ad194b56c4246f6d2c74d85db39722cbf2c5616631d27b0938da8700d67386"
+      "bytes": 16641,
+      "sha256": "02988c398cb52b2b286bab849d999149ccd5386a2f035dd90fe3ce47f9dddb0a"
     },
     "app/skills/eval-run.zip": {
       "bytes": 3696,
       "sha256": "560de7b8fa3cfe66372762b21e4a6801c1fbd3b60da98186ab032fc865480cca"
     },
     "app/skills/game-tools.zip": {
-      "bytes": 3554,
-      "sha256": "f65947a9361609540448f2f309d23ff63a2dcff5bf14288bf037ac5323724f1e"
+      "bytes": 11470,
+      "sha256": "7623b71b07c43431a2fbf7278d94ff7abf4f121ff2669ab3b5f09bfb59c2f143"
     },
     "app/skills/gamify-plan.zip": {
-      "bytes": 1971,
-      "sha256": "9fef34c4e2592d8caf7b949cc9dd5b6ed4a66d895bd5de2ff84b81df09bbf648"
+      "bytes": 9895,
+      "sha256": "11c223e4b166f2bedf72b7db0d8864dfc2cee2fbc5185fdc3d351db02b92503c"
     },
     "app/skills/gongmun.zip": {
       "bytes": 8829,
@@ -143,16 +143,16 @@
       "sha256": "369c83703916b78f6131940e62e5e718ad4c1517415afcd8f44cba0a83ecffff"
     },
     "app/skills/voxel-world.zip": {
-      "bytes": 2459,
-      "sha256": "314cf6e074cd3215403a9ce043db1e455c97b86b53206840a71c736720c3837d"
+      "bytes": 10382,
+      "sha256": "3ed18c0ba62ec22e0b84283ffe4a709aec0d6f6454f9eb05fa4700d97cc312f1"
     },
     "app/skills/worksheet.zip": {
       "bytes": 8066,
       "sha256": "0039926e00cfdd2d48f582d13a16eb401e58938d660a6efb0ff6a0b46448f018"
     },
     "bunpil-pack.zip": {
-      "bytes": 687907,
-      "sha256": "2aa29b5982ce7f3c509b2fcad04d831d31aadf7e545e0cfd2d64c7d5db6a9d4f"
+      "bytes": 760174,
+      "sha256": "31667655966882d280f07f1383e8e8941a03024b8eac58a0c9101f41af8e6210"
     },
     "claude.ps1": {
       "bytes": 77766,

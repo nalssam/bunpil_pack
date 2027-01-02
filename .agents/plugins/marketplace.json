@@ -71,7 +71,7 @@
     },
     {
       "name": "bunpil-gamify",
-      "version": "0.11.0",
+      "version": "0.11.1",
       "source": {
         "source": "local",
         "path": "./plugins/codex/bunpil-gamify"
